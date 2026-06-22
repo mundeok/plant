@@ -38,10 +38,10 @@
         .tile-cactus { background-color: transparent !important; background-image: url('static/sand.png'); background-size: cover; image-rendering: pixelated; border: none !important; position: relative; z-index: 5; }
         .tile-cactus::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('static/cactus.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; transform: scale(1.4); transform-origin: bottom center; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
         .tile-palmtree { background-image: url('static/palm_tree.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; transform: scale(1.8); z-index: 15; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.3)); }
-        .tile-snow { background-color: #f8fafc; background-image: url('static/snow.png'); background-size: cover; image-rendering: pixelated; border: none !important; }
-        .tile-snowtree { background-color: transparent !important; background-image: url('static/snow.png'); background-size: cover; position: relative; z-index: 15; border: none !important; }
-        .tile-snowtree::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('static/snow_tree.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; transform: scale(2.2); transform-origin: bottom center; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5)); }
-        .tile-igloo { background-color: transparent !important; background-image: url('static/snow.png'); background-size: cover; position: relative; z-index: 10; border: none !important; }
+        .tile-snow { background-color: #f8fafc; background-image: url('static/mountain.png'); background-size: cover; image-rendering: pixelated; border: none !important; }
+        .tile-snowtree { background-color: transparent !important; background-image: url('static/mountain.png'); background-size: cover; position: relative; z-index: 15; border: none !important; }
+        .tile-snowtree::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('static/mountain_tree.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; transform: scale(2.2); transform-origin: bottom center; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5)); }
+        .tile-igloo { background-color: transparent !important; background-image: url('static/mountain.png'); background-size: cover; position: relative; z-index: 10; border: none !important; }
         .tile-igloo::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('static/igloo.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; transform: scale(2.0); transform-origin: bottom center; filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.4)); }
         .tile-ice { background-color: #bae6fd; background-image: url('static/ice.png'); background-size: cover; image-rendering: pixelated; border: none !important; outline: none !important; box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.9), inset 2px 2px 5px rgba(0, 50, 150, 0.2); }
         .tile-lab-floor { background-color: transparent; background-image: url('static/lab_floor.png'); background-size: cover; image-rendering: pixelated; border: none !important; }
@@ -497,7 +497,7 @@
                 if (!user) return;
             }
             // ② 점수 유효성 검사 (조작 방지)
-            if (!entry.name || entry.score > 30000 || entry.caught > 50 || entry.quizScore > 8 || entry.shinyCount > 50) return;
+            if (!entry.name || entry.score > 50000 || entry.caught > 70 || entry.quizScore > 70 || entry.shinyCount > 50) return;
             try {
                 const ref = doc(db, "plant_rankings", entry.name);
                 const existing = await getDoc(ref);
@@ -732,7 +732,7 @@
     <div id="final-quiz-overlay">
         <div class="fq-container">
             <div class="fq-header">🏆 최종 탐험 시험</div>
-            <div class="fq-progress" id="fq-progress">1 / 7</div>
+            <div class="fq-progress" id="fq-progress">준비 중...</div>
             <div>
                 <div class="fq-habitat-badge" id="fq-habitat-badge">🌸 화단</div>
                 <br>
@@ -1025,7 +1025,7 @@
             const allCaught = caught === totalAnimals;
             const shinyCount = Object.keys(shinyDB || {}).length;
             const score = calcTotalScore();
-            if (score > 30000) return; // 클라이언트 1차 유효성 방어
+            if (score > 50000) return; // 클라이언트 1차 유효성 방어
             const now = new Date();
             const dateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
             const entry = { name: playerName, score, caught, level: pLevel, quizScore: finalQuizBestScore, allCaught, shinyCount, date: dateStr };
@@ -1046,7 +1046,7 @@
                 const medal = i < 3 ? medals[i] : `${i+1}위`;
                 const tags = [];
                 if (r.allCaught) tags.push('🏅완주');
-                if (r.quizScore > 0) tags.push(`퀴즈 ${r.quizScore}/7`);
+                if (r.quizScore > 0) tags.push(`퀴즈 ${r.quizScore}점`);
                 if (r.shinyCount > 0) tags.push(`✨×${r.shinyCount}`);
                 return `<div class="rank-row ${medalClass}${meClass}">
                     <div class="rank-num">${medal}</div>
@@ -1587,8 +1587,8 @@
                 locked = true; isMoving = true;
                 document.getElementById('fade-overlay').style.opacity = 1;
                 setTimeout(() => {
-                    if (mapName === 'garden' && t === 5) { mapName = 'lab'; curMap = lab; px = 7; py = 14; msg("과학실로 들어왔다."); }
-                    else if (mapName === 'lab' && t === 10) { mapName = 'garden'; curMap = garden; px = 7; py = 1; msg("들판으로 나왔다."); }
+                    if (mapName === 'garden' && t === 5) { mapName = 'lab'; curMap = lab; px = 7; py = 14; try { localStorage.setItem('visited_lab','1'); } catch(e) {} msg("과학실로 들어왔다."); }
+                    else if (mapName === 'lab' && t === 10) { mapName = 'garden'; curMap = garden; px = 7; py = 1; try { localStorage.setItem('visited_garden','1'); } catch(e) {} msg("들판으로 나왔다."); }
                     else if (mapName === 'pond' && t === 23) { mapName = 'underground'; curMap = underground; px = 7; py = 8; try { localStorage.setItem('visited_underground', '1'); } catch(e) {} updateMapProgress(); msg("물속으로 들어왔다!"); }
                     else if (mapName === 'underground' && t === 26) { mapName = 'pond'; curMap = pond; px = 7; py = 8; updateMapProgress(); msg("눈부신 햇살! 땅 위로 올라왔다."); }
                     else {
@@ -1757,8 +1757,8 @@
             if (bossName && animalDB[bossName] && (reEncounterMode || !animalDB[bossName].isCaught) && Math.random() < 0.001) { battle(bossName); return; }
 
             if (mapName === 'garden') {
-                if (t === 1)      a = ran < 0.11 ? "민들레" : (ran < 0.22 ? "강아지풀" : (ran < 0.33 ? "토끼풀" : (ran < 0.44 ? "봉선화" : (ran < 0.55 ? "제비꽃" : (ran < 0.66 ? "질경이" : (ran < 0.77 ? "쑥" : (ran < 0.88 ? "도꼬마리" : (ran < 0.94 ? "무궁화" : "옥수수"))))))));
-                else if (t === 2) a = ran < 0.3 ? "해바라기" : (ran < 0.55 ? "봉선화" : (ran < 0.72 ? "질경이" : (ran < 0.84 ? "쑥" : (ran < 0.93 ? "무궁화" : "옥수수"))));
+                if (t === 1)      a = ran < 0.11 ? "민들레" : (ran < 0.22 ? "강아지풀" : (ran < 0.33 ? "토끼풀" : (ran < 0.44 ? "봉선화" : (ran < 0.55 ? "제비꽃" : (ran < 0.66 ? "질경이" : (ran < 0.77 ? "쑥" : (ran < 0.88 ? "도꼬마리" : "무궁화")))))));
+                else if (t === 2) a = ran < 0.2 ? "해바라기" : (ran < 0.4 ? "봉선화" : (ran < 0.58 ? "질경이" : (ran < 0.72 ? "쑥" : (ran < 0.86 ? "무궁화" : "옥수수"))));
             }
             else if (mapName === 'underground' && (t === 6 || t === 28)) {
                 a = ran < 0.3 ? "나사말" : (ran < 0.6 ? "검정말" : (ran < 0.8 ? "물수세미" : "붕어마름"));
@@ -2859,9 +2859,13 @@
             { img: 'static/op_desert.png', label: '🏜️ 사막의 세계' },
             { img: 'static/op_polar.png',  label: '🏔️ 고산의 세계' },
             { img: 'static/op_sea.png',    label: '🌊 바닷가의 세계' },
+            { img: 'static/op_underground.png', label: '🌿 물속의 세계' },
+            { img: 'static/op_deepsea.png',     label: '🌴 열대의 세계' },
+            { img: 'static/op_carnivore.png',   label: '🪴 식충식물원의 세계' },
+            { img: 'static/op_jungle.png',      label: '🌲 숲의 세계' },
         ];
-        const OP_SLIDE_MS = 2600; // 슬라이드당 표시 시간
-        const OP_TITLE_MS = 2800; // 타이틀 표시 시간
+        const OP_SLIDE_MS = 1600; // 슬라이드당 표시 시간
+        const OP_TITLE_MS = 2000; // 타이틀 표시 시간
         let opTimer = null, opDone = false;
 
         function initOpeningScreen() {

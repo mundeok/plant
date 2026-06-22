@@ -2132,7 +2132,11 @@
             // ===== 박사 모드: 4지선다 생성 =====
             let displayOptions = [...q.o];
             let correctAnswerText = q.o[q.a];
-            currentHardModeCorrectQ = q.a; // 기본값
+            // 일반 모드 보기 셔플
+            const shuffleIdx = displayOptions.map((_, i) => i).sort(() => Math.random() - 0.5);
+            displayOptions = shuffleIdx.map(i => displayOptions[i]);
+            const normalCorrectPos = displayOptions.indexOf(correctAnswerText);
+            currentHardModeCorrectQ = normalCorrectPos; // 기본값 (셔플 후 정답 위치)
 
             if (hardMode) {
                 // 오답 보기 풀 수집
@@ -2164,7 +2168,7 @@
             let removedIdx = -1;
             if (isObserveBuffActive && !hardMode) {
                 let wrongIdx = [];
-                q.o.forEach((opt, idx) => { if (idx !== q.a) wrongIdx.push(idx); });
+                displayOptions.forEach((opt, idx) => { if (idx !== normalCorrectPos) wrongIdx.push(idx); });
                 if (wrongIdx.length > 0) removedIdx = wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
                 isObserveBuffActive = false;
             } else if (hardMode) { isObserveBuffActive = false; }
@@ -2177,7 +2181,7 @@
                     d.style.color = "#ccc";
                     d.style.pointerEvents = "none";
                 } else {
-                    const isCorrect = hardMode ? (i === currentHardModeCorrectQ) : (i === q.a);
+                    const isCorrect = (i === currentHardModeCorrectQ);
                     d._touchFn = () => ans(isCorrect ? q.a : -2); // -1=타이머, -2=오답클릭 (i 전달 시 q.a와 충돌 방지)
                     d.onclick = (e) => { e.stopPropagation(); runBattleSelect(d); };
                     d.innerText = `${i + 1}. ${o}`;

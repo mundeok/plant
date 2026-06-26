@@ -178,8 +178,18 @@
         #battle-view { background: rgba(0, 0, 0, 0.95); position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 200; display: none; justify-content: center; align-items: center; }
         .battle-container { width: min(800px, 95vw); height: min(600px, 92vh); background-color: #f8f8f8; border: 8px solid #1a1a1a; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
         .battle-field { flex: 1; min-height: 0; width: 100%; position: relative; background: #f8f8f8; border-bottom: 6px solid #1a1a1a; overflow: hidden; }
-        .battle-field::before { content: ''; position: absolute; bottom: 5%; left: 8%; width: min(280px, 72%); height: min(70px, 15%); background: #e2e8f0; border-radius: 50%; }
-        .battle-field::after { content: ''; position: absolute; bottom: 35%; right: 8%; width: min(220px, 58%); height: min(60px, 13%); background: #e2e8f0; border-radius: 50%; }
+        .battle-field::before { content: ''; position: absolute; bottom: 5%; left: 8%; width: min(280px, 72%); height: min(70px, 15%); background: rgba(0,0,0,0.08); border-radius: 50%; }
+        .battle-field::after { content: ''; position: absolute; bottom: 35%; right: 8%; width: min(220px, 58%); height: min(60px, 13%); background: rgba(0,0,0,0.08); border-radius: 50%; }
+        .battle-field.garden::before, .battle-field.garden::after { background: rgba(134,239,172,0.45); }
+        .battle-field.pond::before, .battle-field.pond::after { background: rgba(125,211,252,0.45); }
+        .battle-field.desert::before, .battle-field.desert::after { background: rgba(253,224,71,0.4); }
+        .battle-field.polar::before, .battle-field.polar::after { background: rgba(255,255,255,0.55); }
+        .battle-field.sea::before, .battle-field.sea::after { background: rgba(99,102,241,0.35); }
+        .battle-field.underground::before, .battle-field.underground::after { background: rgba(167,139,250,0.35); }
+        .battle-field.jungle::before, .battle-field.jungle::after { background: rgba(74,222,128,0.35); }
+        .battle-field.deepsea::before, .battle-field.deepsea::after { background: rgba(30,64,175,0.5); }
+        .battle-field.carnivore::before, .battle-field.carnivore::after { background: rgba(20,83,45,0.6); }
+        .battle-field.boss-battle::before, .battle-field.boss-battle::after { background: rgba(253,224,71,0.45); }
         .battle-field.garden { background: linear-gradient(to bottom, #d9f99d 0%, #ffffff 100%); }
         .battle-field.pond { background: linear-gradient(to bottom, #bae6fd 0%, #ffffff 100%); }
         .battle-field.desert { background: linear-gradient(to bottom, #fef08a 0%, #ffffff 100%); }
@@ -188,7 +198,47 @@
         .battle-field.underground { background: linear-gradient(to bottom, #8b5cf6 0%, #ffffff 100%); }
         .battle-field.jungle { background: linear-gradient(to bottom, #86efac 0%, #ffffff 100%); }
         .battle-field.deepsea { background: linear-gradient(to bottom, #1a237e 0%, #04072e 100%); }
+        .battle-field.carnivore { background: linear-gradient(to bottom, #14532d 0%, #1a3d1a 40%, #0d2b0d 100%); }
         .battle-field.boss-battle { background: linear-gradient(to bottom, #fef9c3 0%, #fde047 30%, #ffffff 100%) !important; }
+
+
+        .tile-invfloor { background-image: url('static/inv_floor.png'); background-size: cover; image-rendering: pixelated; border: none !important; }
+        .tile-invplant { background-image: url('static/inv_plant.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; color: transparent; transform: scale(1.5); transform-origin: bottom center; position: relative; z-index: 15; filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.7)); }
+        .battle-field.hidden { background: linear-gradient(to bottom, #7f1d1d 0%, #450a0a 60%, #1c0202 100%); }
+        .battle-field.hidden::before, .battle-field.hidden::after { background: rgba(127,29,29,0.5); }
+        /* ── 퀘스트 시스템 ── */
+        /* 퀘스트 탭 버튼 (항상 보임) */
+        #quest-tab-btn { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.75);
+            border: 3px solid #fbbf24; border-radius: 8px; padding: 5px 10px; z-index: 51;
+            color: #fbbf24; font-weight: 900; font-size: clamp(11px,2.2vmin,15px);
+            cursor: pointer; pointer-events: auto; user-select: none; letter-spacing: 1px; }
+        #quest-tab-btn:active { transform: scale(0.95); }
+        /* 퀘스트 패널 (토글) */
+        #quest-panel { position: absolute; top: 44px; left: 10px; background: rgba(0,0,0,0.88);
+            border: 3px solid #fbbf24; border-radius: 10px; padding: 8px 12px; z-index: 50;
+            min-width: 200px; max-width: 260px; color: #fff; font-size: clamp(11px,2.2vmin,15px);
+            pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+            transform-origin: top left; }
+        #quest-panel.qp-hidden { opacity: 0; transform: scale(0.92); pointer-events: none; display: none !important; }
+        #quest-panel .qp-title { color: #fbbf24; font-weight: 900; font-size: clamp(12px,2.4vmin,16px);
+            margin-bottom: 4px; letter-spacing: 1px; }
+        #quest-panel .qp-item { display: flex; align-items: center; gap: 6px; margin: 3px 0;
+            opacity: 0.9; }
+        #quest-panel .qp-item.done { color: #4ade80; text-decoration: line-through; opacity: 0.6; }
+        #quest-panel .qp-check { font-size: 13px; }
+        #quest-toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0);
+            background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1a1a;
+            border: 4px solid #1a1a1a; border-radius: 14px; padding: 18px 28px; z-index: 9999;
+            font-size: clamp(16px,4vmin,24px); font-weight: 900; text-align: center;
+            transition: transform 0.25s cubic-bezier(.34,1.56,.64,1); pointer-events: none;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+        #quest-toast.show { transform: translate(-50%,-50%) scale(1); }
+        /* 콤보 */
+        #combo-display { position: absolute; top: 8px; right: 10px; font-size: 1.1rem; font-weight: 900;
+            color: #f59e0b; text-shadow: 0 0 8px #fbbf24, 1px 1px 0 #000; z-index: 20;
+            transition: transform 0.15s; pointer-events: none; }
+        #combo-display.combo-pop { transform: scale(1.6); }
+        #combo-display.combo-hidden { opacity: 0; }
         .battle-container.is-boss { border-color: #dc2626 !important; animation: bossGlow 1.5s ease-in-out infinite; }
         @keyframes bossGlow { 0%,100%{box-shadow:0 0 0 4px rgba(220,38,38,0.25);} 50%{box-shadow:0 0 0 12px rgba(220,38,38,0.55);} }
         #boss-indicator { position:absolute; top:8px; left:50%; transform:translateX(-50%); background:#dc2626; color:#fff; font-size:clamp(10px,2vmin,13px); font-weight:bold; padding:4px 14px; border-radius:20px; z-index:20; display:none; white-space:nowrap; letter-spacing:0.5px; }
@@ -318,6 +368,8 @@
         /* ===== 정글 타일 ===== */
         .tile-jfloor { background-color: #166534; border: none !important; }
         .tile-jtree { background-color: #14532d; background-image: url('static/tree.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; color: transparent; transform: scale(1.4); transform-origin: bottom center; position: relative; z-index: 15; filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.5)) hue-rotate(20deg) saturate(1.3); }
+        .tile-tropfloor { background-color: #1a5e1a; background-image: url('static/tropical_floor.png'); background-size: cover; image-rendering: pixelated; border: none !important; }
+        .tile-troptree  { background-color: #145214; background-image: url('static/tropical_tree.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; color: transparent; transform: scale(1.4); transform-origin: bottom center; position: relative; z-index: 15; filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.5)); }
 
         /* 적 애니메이션 클래스 */
         .enemy-floating { animation: float 2s infinite ease-in-out; }
@@ -497,7 +549,7 @@
                 if (!user) return;
             }
             // ② 점수 유효성 검사 (조작 방지)
-            if (!entry.name || entry.score > 50000 || entry.caught > 70 || entry.quizScore > 70 || entry.shinyCount > 50) return;
+            if (!entry.name || entry.score > 50000 || entry.caught > 75 || entry.quizScore > 70 || entry.shinyCount > 50) return;
             try {
                 const ref = doc(db, "plant_rankings", entry.name);
                 const existing = await getDoc(ref);
@@ -589,6 +641,8 @@
                     <div id="weather-map-layer" class="wlayer-clear"></div>
                     <div id="night-overlay"></div>
                     <div id="time-indicator">☀️</div>
+                <div id="quest-tab-btn" onclick="toggleQuestPanel()">📋 퀘스트</div>
+                <div id="quest-panel" class="qp-hidden"></div>
                 </div>
             </div>
             
@@ -613,10 +667,11 @@
         
             </div>
         </div>
+        <div id="quest-toast"></div>
 
         <div id="battle-view" class="view-section">
             <div class="battle-container">
-                <div class="battle-field">
+                <div class="battle-field"><div id="combo-display" class="combo-hidden"></div>
                     <div id="boss-indicator">⚠️ 멸종위기종!</div>
                     <div class="enemy-status" id="enemy-hp-panel">
                         <span id="enemy-name" style="font-size:clamp(14px,2.8vmin,24px); font-weight:bold;">식물</span>
@@ -674,6 +729,7 @@
                     <button class="dex-filter-btn"        data-filter="열대"   onclick="setDexFilter('열대',this)">🌴열대</button>
                     <button class="dex-filter-btn"        data-filter="숲"     onclick="setDexFilter('숲',this)">🌲숲</button>
                     <button class="dex-filter-btn"        data-filter="식충식물원" onclick="setDexFilter('식충식물원',this)">🪴식충</button>
+                    <button class="dex-filter-btn"        data-filter="히든" onclick="setDexFilter('히든',this)">⚠️교란종</button>
                     <button class="dex-filter-btn"        data-filter="caught" onclick="setDexFilter('caught',this)">✅잡음</button>
                     <button class="dex-filter-btn"        data-filter="missing" onclick="setDexFilter('missing',this)">❓미발견</button>
                 </div>
@@ -838,6 +894,13 @@
             "감나무": { id: 71, icon: "🍂", isCaught: false, habitat: "숲", look: "넓고 두꺼운 잎, 주황빛 열매", move: "열매를 동물이 먹고 씨앗을 퍼뜨림", trait: "가을에 잎이 붉게 물들고 지는 낙엽수로, 달콤한 열매(감)가 열립니다.", q: [{ q: "감나무는 겨울에 잎이 어떻게 될까?", o: ["잎이 그대로 있다", "잎이 다 떨어진다(낙엽)", "잎이 파래진다"], a: 1 }, { q: "감나무 열매의 색깔은?", o: ["초록색", "파란색", "주황빛 빨간색"], a: 2 }, { q: "감나무 씨앗은 어떻게 퍼질까?", o: ["바람에 날아서", "동물이 열매를 먹고 씨앗을 퍼뜨린다", "물에 떠서"], a: 1 }, { q: "봄에 감나무는 어떤 모습일까?", o: ["열매가 가득 달린다", "새 잎과 작은 꽃이 핀다", "잎이 없어 앙상하다"], a: 1 }, { q: "감나무처럼 가을에 잎이 지는 나무를 뭐라 할까?", o: ["상록수", "낙엽수", "침엽수"], a: 1 }] },
             "대나무": { id: 72, icon: "🎋", isCaught: false, habitat: "숲", look: "속이 빈 원통 줄기, 마디가 있음", move: "땅속줄기(지하경)로 번식", trait: "나무처럼 보이지만 사실 벼과에 속하는 풀이며, 세상에서 가장 빠르게 자라는 식물 중 하나입니다.", q: [{ q: "대나무 줄기 안은 어떻게 생겼을까?", o: ["꽉 차 있다", "속이 비어있다", "물로 가득 차 있다"], a: 1 }, { q: "대나무는 풀일까, 나무일까?", o: ["나무", "풀(벼과)", "버섯"], a: 1 }, { q: "대나무는 주로 어떻게 번식할까?", o: ["씨앗으로", "땅속줄기(지하경)로", "꽃가루로"], a: 1 }, { q: "대나무가 특별한 이유는?", o: ["꽃이 매년 핀다", "세상에서 가장 빠르게 자라는 식물 중 하나다", "잎이 없다"], a: 1 }, { q: "대나무 줄기의 특징이 아닌 것은?", o: ["마디가 있다", "속이 비어 있다", "붉은색이다"], a: 2 }] },
             "옥수수": { id: 73, icon: "🌽", isCaught: false, habitat: "들판", look: "긴 잎, 수염 달린 노란 열매", move: "꽃가루가 바람에 날려 수분", trait: "수꽃이 위에서 꽃가루를 떨어뜨리면 아래의 암꽃(수염)에 닿아 열매가 맺힙니다.", q: [{ q: "옥수수 수꽃은 어디에 있을까?", o: ["뿌리 근처", "줄기 꼭대기", "잎 아래"], a: 1 }, { q: "옥수수는 꽃가루를 어떻게 옮길까?", o: ["벌이 옮긴다", "바람이 꽃가루를 날린다", "물이 옮긴다"], a: 1 }, { q: "옥수수 암꽃의 특징은?", o: ["수염처럼 생긴 암술이 있다", "꽃잎이 5장이다", "꽃이 파란색이다"], a: 0 }, { q: "옥수수처럼 바람으로 꽃가루가 퍼지는 식물이 아닌 것은?", o: ["소나무", "벼", "해바라기"], a: 2 }, { q: "옥수수는 한해살이일까, 여러해살이일까?", o: ["한해살이풀", "여러해살이풀", "나무"], a: 0 }] },
+            // ── 생태계 교란 식물 (히든맵) ──
+            "돼지풀":       { id: 74, icon: "⚠️", isCaught: false, isInvasive: true, habitat: "히든", look: "깊게 갈라진 깃털 모양 잎, 황록색 꽃가루", move: "꽃가루가 바람에 날아 퍼짐", trait: "환경부 지정 생태계 교란 식물로, 꽃가루가 알레르기를 유발하고 토종 식물을 밀어냅니다.", q: [{ q: "돼지풀이 사람에게 미치는 영향은?", o: ["음식이 된다", "꽃가루 알레르기를 유발한다", "약이 된다"], a: 1 }, { q: "돼지풀은 왜 생태계 교란 식물일까?", o: ["꽃이 예뻐서", "번식력이 강해 토종 식물을 밀어내기 때문", "씨앗이 없어서"], a: 1 }, { q: "돼지풀 씨앗은 어떻게 퍼질까?", o: ["동물 털에 붙어서", "바람에 꽃가루가 날아서", "물에 떠서"], a: 1 }] },
+            "단풍잎돼지풀": { id: 75, icon: "⚠️", isCaught: false, isInvasive: true, habitat: "히든", look: "단풍잎처럼 3갈래로 갈라진 큰 잎", move: "꽃가루가 바람에 대량 퍼짐", trait: "돼지풀보다 훨씬 크고 강한 생태계 교란 식물로, 하천변과 농경지를 빠르게 점령합니다.", q: [{ q: "단풍잎돼지풀과 돼지풀의 차이점은?", o: ["단풍잎돼지풀이 더 작다", "단풍잎돼지풀이 훨씬 크고 잎이 단풍잎 모양", "꽃 색깔이 다르다"], a: 1 }, { q: "단풍잎돼지풀이 주로 퍼지는 곳은?", o: ["깊은 바다", "하천변과 농경지 주변", "사막"], a: 1 }, { q: "생태계 교란 식물이 위험한 이유는?", o: ["독이 있어서", "토종 생태계를 파괴하기 때문", "꽃이 없어서"], a: 1 }] },
+            "가시박":       { id: 76, icon: "⚠️", isCaught: false, isInvasive: true, habitat: "히든", look: "덩굴 줄기, 별 모양 잎, 가시 열매 뭉치", move: "덩굴이 다른 식물을 뒤덮으며 퍼짐", trait: "환경부 지정 생태계 교란 식물로, 덩굴이 다른 식물을 완전히 뒤덮어 고사시킵니다.", q: [{ q: "가시박이 다른 식물에게 피해를 주는 방법은?", o: ["독을 뿌린다", "덩굴로 감싸 햇빛을 차단해 죽인다", "물을 빼앗는다"], a: 1 }, { q: "가시박은 어떤 식물일까?", o: ["나무", "덩굴 식물", "수생 식물"], a: 1 }, { q: "가시박 열매의 특징은?", o: ["크고 달콤하다", "가시가 많은 작은 열매 뭉치", "없다"], a: 1 }] },
+            "서양등골나물": { id: 77, icon: "⚠️", isCaught: false, isInvasive: true, habitat: "히든", look: "흰 꽃 뭉치, 마주나는 타원형 잎", move: "씨앗이 바람에 날아 퍼짐", trait: "독성이 있고 번식력이 강해 산기슭과 등산로를 점령하는 북미 원산 생태계 교란 식물입니다.", q: [{ q: "서양등골나물의 원산지는?", o: ["아프리카", "북아메리카", "호주"], a: 1 }, { q: "서양등골나물이 위험한 이유는?", o: ["꽃이 없어서", "독성이 있고 번식력이 강해 토종 식물을 위협해서", "열매가 없어서"], a: 1 }, { q: "서양등골나물의 꽃 색깔은?", o: ["노란색", "흰색", "파란색"], a: 1 }] },
+            "양미역취":     { id: 78, icon: "⚠️", isCaught: false, isInvasive: true, habitat: "히든", look: "황금빛 노란 꽃 이삭, 긴 잎", move: "씨앗이 바람에 날아 대규모 군락 형성", trait: "가을 하천변을 노랗게 뒤덮는 북미 원산 생태계 교란 식물로, 군락을 이뤄 토종 식물을 몰아냅니다.", q: [{ q: "양미역취의 꽃 색깔과 피는 계절은?", o: ["봄에 하얀 꽃", "가을에 황금빛 노란 꽃", "여름에 보라 꽃"], a: 1 }, { q: "양미역취가 주로 퍼지는 장소는?", o: ["깊은 바다", "하천변, 길가, 빈터", "사막"], a: 1 }, { q: "양미역취처럼 외국에서 들어온 식물을?", o: ["토종 식물", "외래 식물(외래종)", "멸종위기 식물"], a: 1 }] },
+            "환삼덩굴":     { id: 79, icon: "⚠️", isCaught: false, isInvasive: true, habitat: "히든", look: "거친 줄기, 5~7갈래 손 모양 잎, 가시 있음", move: "덩굴이 빠르게 자라며 주변을 뒤덮음", trait: "담장이나 하천변에서 흔히 볼 수 있는 생태계 교란 식물로, 여름에 폭발적으로 자라 모든 것을 뒤덮습니다.", q: [{ q: "환삼덩굴을 만지면 어떤 느낌일까?", o: ["부드럽다", "거칠고 까끌까끌하다", "끈적끈적하다"], a: 1 }, { q: "환삼덩굴을 주변에서 볼 수 있는 곳은?", o: ["깊은 바다속", "담장, 하천변, 빈터", "고산지대"], a: 1 }, { q: "환삼덩굴이 생태계에 미치는 영향은?", o: ["토종 식물에게 영양분을 준다", "빠르게 자라 다른 식물을 뒤덮어 피해를 준다", "아무런 영향이 없다"], a: 1 }] },
                         "광릉요강꽃": { id: 39, icon: "🌸", isCaught: false, isBoss: true, habitat: "숲", look: "요강 모양 분홍 꽃주머니", move: "벌을 이용해 꽃가루 전달", trait: "우리나라 멸종위기 1급 식물로 광릉 숲에서만 발견되는 희귀 난초과 식물입니다.", q: [{ q: "광릉요강꽃은 멸종위기 몇 급일까?", o: ["3급", "2급", "1급"], a: 2 }, { q: "광릉요강꽃의 이름 유래가 된 꽃의 모양은?", o: ["별 모양", "요강처럼 주머니 모양", "나팔 모양"], a: 1 }, { q: "광릉요강꽃이 줄어드는 이유는?", o: ["먹이가 없어서", "서식지 파괴와 무분별한 채집 때문", "물이 없어서"], a: 1 }, { q: "광릉요강꽃이 속하는 식물 분류는?", o: ["장미과", "난초과", "국화과"], a: 1 }, { q: "광릉요강꽃이 벌을 이용하는 방법은?", o: ["바람으로 꽃가루를 날림", "벌을 꽃주머니로 유인해 꽃가루를 묻힘", "스스로 꽃가루를 전달함"], a: 1 }] },
             "한란": { id: 40, icon: "🌸", isCaught: false, isBoss: true, habitat: "숲", look: "우아한 흰꽃, 광택 잎", move: "씨앗이 바람에 날아감", trait: "우리나라 멸종위기 1급 식물로 제주도 한라산 남쪽 숲에서만 자라는 희귀 난초입니다.", q: [{ q: "한란이 자라는 특별한 지역은?", o: ["서울 도시", "제주도 한라산 남쪽 숲", "뜨거운 사막"], a: 1 }, { q: "한란은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 0 }, { q: "한란이 희귀한 이유는?", o: ["독이 있어서", "우리나라 제주도에서만 자라기 때문에", "물속에서만 살아서"], a: 1 }, { q: "한란 씨앗의 특징은?", o: ["씨앗이 매우 크다", "씨앗이 아주 작고 가벼워 바람에 날아간다", "씨앗이 없다"], a: 1 }, { q: "한란 잎의 특징은?", o: ["잎이 없다", "광택이 있고 길쭉한 잎", "잎이 가시로 변했다"], a: 1 }] },
             "가시연꽃": { id: 41, icon: "🪷", isCaught: false, isBoss: true, habitat: "물가", look: "온몸에 가시, 거대한 잎", move: "씨앗이 물에 떠 퍼짐", trait: "우리나라 멸종위기 2급으로 연못에서 자라며 잎과 줄기에 가시가 가득합니다.", q: [{ q: "가시연꽃의 특이한 특징은?", o: ["꽃이 없다", "잎과 줄기 전체에 가시가 가득하다", "물속에만 산다"], a: 1 }, { q: "가시연꽃은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "가시연꽃이 자라는 환경은?", o: ["사막", "습지와 연못", "높은 산"], a: 1 }, { q: "가시연꽃이 줄어드는 이유는?", o: ["꽃이 예뻐서", "연못과 습지 개발로 서식지가 사라져서", "물이 많아서"], a: 1 }, { q: "가시연꽃과 일반 연꽃의 차이점은?", o: ["물에서 산다", "가시연꽃에는 온몸에 가시가 있다", "잎이 물 위에 뜬다"], a: 1 }] },
@@ -845,6 +908,8 @@
             "풍란": { id: 43, icon: "🌸", isCaught: false, isBoss: true, habitat: "바닷가", look: "흰 꽃, 납작한 뿌리", move: "공중 뿌리로 수분 흡수", trait: "나무 위나 바위에 붙어서 사는 착생식물로 우리나라 멸종위기 2급입니다.", q: [{ q: "풍란이 사는 방법은?", o: ["땅에 뿌리를 내리고 삶", "나무나 바위에 붙어 삶(착생)", "물속에 잠겨 삶"], a: 1 }, { q: "풍란처럼 다른 것에 붙어 사는 식물을 무엇이라 할까?", o: ["침수식물", "착생식물", "사막식물"], a: 1 }, { q: "풍란은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "풍란 뿌리의 특이한 점은?", o: ["뿌리가 없다", "뿌리가 공중에 드러나 공기 중 수분을 흡수한다", "뿌리가 물속에 있다"], a: 1 }, { q: "풍란이 위기에 처한 이유는?", o: ["물이 없어서", "아름다운 꽃 때문에 남획되고 서식지가 파괴되어서", "천적이 많아서"], a: 1 }] }
         };
         const fullFileMap = {
+            "돼지풀": "ragweed.png", "단풍잎돼지풀": "glant_ragweed.png", "가시박": "bur_cucumber.png",
+            "서양등골나물": "white_snakeroot.png", "양미역취": "goldenrod.png", "환삼덩굴": "japanese_hop.png",
             "민들레": "dandelion.png", "강아지풀": "foxtail.png", "봉선화": "balsam.png", "해바라기": "sunflower.png",
             "토끼풀": "clover.png", "제비꽃": "violet.png", "질경이": "pantain.png", "쑥": "mugwort.png",
             "나사말": "eelgrass.png", "검정말": "waterweed.png", "물수세미": "watermilfoil.png", "붕어마름": "hornwort.png",
@@ -879,6 +944,7 @@
             "bosscatch": { icon: "⚠️", name: "희귀식물 첫 발견", check: () => parseInt(localStorage.getItem('bossCatch')||'0') >= 1 },
             "bossmaster": { icon: "🌿", name: "희귀식물 수호자", check: () => ["광릉요강꽃","한란","가시연꽃","물부추","풍란"].every(n => animalDB[n]?.isCaught) },
             "explorer":   { icon: "🗺️", name: "세계 식물 탐구자", check: () => ['garden','underground','pond','desert','polar','sea','deepsea','jungle','carnivore'].every(m => localStorage.getItem('visited_'+m)) },
+            "invasive_hunter": { icon: "🚨", name: "교란종 감시단", check: () => ["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"].every(n => animalDB[n]?.isCaught) },
             "perfectbattle": { icon: "💯", name: "완벽한 탐구",  check: () => parseInt(localStorage.getItem('perfectBattle')||'0') >= 1 },
             "quiz50":     { icon: "📚", name: "퀴즈 박사",       check: () => parseInt(localStorage.getItem('quizCorrect')||'0') >= 50 },
             "lv5":        { icon: "⭐", name: "Lv.5 탐구자",     check: () => pLevel >= 5 }
@@ -894,8 +960,10 @@
         let isShinyBattle   = false;
         let isReviewBattle  = false; // ★ 복습 배틀 (이미 잡은 동물)
         let shinyDB = {};            // { "동물명": true } 색다른 표본 포획 기록
-        let battleCorrectCount = 0; // 현재 배틀에서 맞힌 퀴즈 수 (완벽한 배틀 배지용)
+        let battleCorrectCount = 0;
+        let comboCount = 0; comboCount = 0; // 현재 배틀에서 맞힌 퀴즈 수 (완벽한 배틀 배지용)
         let charFrame = 0, charDir = 0;
+        let playerChar = 'm'; // 'm' = 남자, 'f' = 여자
         let visualX = 7, visualY = 12;   // ★ 시각적 위치 (소수점 허용, 부드러운 이동용)
         let isMoving = false;            // 이동 애니메이션 진행 중 여부
         let heldDir = null;              // 현재 누르고 있는 방향
@@ -1089,7 +1157,7 @@
 
         /* ===== 맵 완료 알림 ===== */
         function checkMapComplete() {
-            const habitatMap = { garden:'들판', underground:'물속', pond:'물가', desert:'사막', polar:'고산', sea:'바닷가', deepsea:'열대', carnivore:'식충식물원', jungle:'숲' };
+            const habitatMap = { garden:'들판', underground:'물속', pond:'물가', desert:'사막', polar:'고산', sea:'바닷가', deepsea:'열대', carnivore:'식충식물원', jungle:'숲', hiddenMap:'교란종 구역' };
             const hab = habitatMap[mapName];
             if (!hab) return;
             const key = 'mapDone_' + mapName;
@@ -1199,10 +1267,175 @@
             no.onclick = () => { cleanup(); callback(false); };
         }
 
+
+        // ════════════════════════════════════════════════════════
+        //  퀘스트 시스템
+        // ════════════════════════════════════════════════════════
+        const QUESTS = {
+            garden: [
+                { id:'g1', label:'민들레 채집하기',       type:'catch', target:'민들레',   count:1, exp:150 },
+                { id:'g2', label:'들판 식물 5종 채집',    type:'catch_any', targets:["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수"], count:5, exp:300 },
+                { id:'g3', label:'해바라기 퀴즈 맞히기',  type:'quiz',  target:'해바라기',  count:1, exp:200 },
+            ],
+            pond: [
+                { id:'p1', label:'연꽃 채집하기',         type:'catch', target:'연꽃',     count:1, exp:150 },
+                { id:'p2', label:'수생식물 4종 채집',     type:'catch_any', targets:["연꽃","수련","부레옥잠","개구리밥","갈대","물상추","마름","부들","창포","생이가래"], count:4, exp:300 },
+                { id:'p3', label:'마름 퀴즈 맞히기',      type:'quiz',  target:'마름',     count:1, exp:200 },
+            ],
+            underground: [
+                { id:'u1', label:'검정말 채집하기',       type:'catch', target:'검정말',   count:1, exp:150 },
+                { id:'u2', label:'물속 식물 전부 채집',   type:'catch_any', targets:["나사말","검정말","물수세미","붕어마름"], count:4, exp:400 },
+            ],
+            desert: [
+                { id:'d1', label:'선인장 채집하기',       type:'catch', target:'선인장',   count:1, exp:150 },
+                { id:'d2', label:'사막 식물 3종 채집',    type:'catch_any', targets:["선인장","알로에","바오바브 나무"], count:3, exp:350 },
+            ],
+            polar: [
+                { id:'po1', label:'구상나무 채집하기',    type:'catch', target:'구상나무', count:1, exp:200 },
+                { id:'po2', label:'고산 식물 3종 채집',   type:'catch_any', targets:["눈향나무","한라솜다리","주목","구상나무"], count:3, exp:350 },
+            ],
+            sea: [
+                { id:'s1', label:'해당화 채집하기',       type:'catch', target:'해당화',   count:1, exp:150 },
+                { id:'s2', label:'바닷가 식물 3종 채집',  type:'catch_any', targets:["해당화","갯메꽃","순비기나무","퉁퉁마디","나문재"], count:3, exp:300 },
+                { id:'s3', label:'퉁퉁마디 퀴즈 맞히기', type:'quiz',  target:'퉁퉁마디', count:1, exp:200 },
+            ],
+            deepsea: [
+                { id:'t1', label:'야자나무 채집하기',     type:'catch', target:'야자나무', count:1, exp:150 },
+                { id:'t2', label:'열대 식물 3종 채집',    type:'catch_any', targets:["야자나무","열대 수련","바나나","맹그로브"], count:3, exp:350 },
+            ],
+            carnivore: [
+                { id:'c1', label:'파리지옥 채집하기',     type:'catch', target:'파리지옥', count:1, exp:150 },
+                { id:'c2', label:'식충식물 전부 채집',    type:'catch_any', targets:["파리지옥","끈끈이주걱","네펜데스","통발"], count:4, exp:500 },
+                { id:'c3', label:'네펜데스 퀴즈 맞히기',  type:'quiz',  target:'네펜데스', count:1, exp:200 },
+            ],
+            hiddenMap: [
+                { id:'h1', label:'교란 식물 3종 채집',    type:'catch_any', targets:["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"], count:3, exp:400 },
+                { id:'h2', label:'교란 식물 전부 채집',   type:'catch_any', targets:["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"], count:6, exp:800 },
+                { id:'h3', label:'돼지풀 퀴즈 맞히기',    type:'quiz',  target:'돼지풀',   count:1, exp:250 },
+            ],
+            jungle: [
+                { id:'j1', label:'소나무 채집하기',       type:'catch', target:'소나무',   count:1, exp:150 },
+                { id:'j2', label:'숲 식물 6종 채집',      type:'catch_any', targets:["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"], count:6, exp:400 },
+                { id:'j3', label:'은행나무 퀴즈 맞히기',  type:'quiz',  target:'은행나무', count:1, exp:200 },
+            ],
+        };
+
+        let completedQuests = new Set();   // id 집합
+        let questProgress   = {};          // { id: currentCount }
+
+        function saveQuestState() {
+            try {
+                localStorage.setItem('plantQuests', JSON.stringify([...completedQuests]));
+                localStorage.setItem('plantQuestProg', JSON.stringify(questProgress));
+            } catch(e) {}
+        }
+        function loadQuestState() {
+            try {
+                const cq = JSON.parse(localStorage.getItem('plantQuests') || '[]');
+                completedQuests = new Set(cq);
+                questProgress = JSON.parse(localStorage.getItem('plantQuestProg') || '{}');
+            } catch(e) {}
+        }
+
+        let questPanelOpen = false;
+        function toggleQuestPanel() {
+            const panel = document.getElementById('quest-panel');
+            const btn   = document.getElementById('quest-tab-btn');
+            if (!panel) return;
+            questPanelOpen = !questPanelOpen;
+            if (questPanelOpen) {
+                panel.classList.remove('qp-hidden');
+                btn.textContent = '📋 퀘스트 ▲';
+            } else {
+                panel.classList.add('qp-hidden');
+                btn.textContent = '📋 퀘스트';
+            }
+        }
+        function renderQuestPanel() {
+            const panel = document.getElementById('quest-panel');
+            const btn   = document.getElementById('quest-tab-btn');
+            if (!panel) return;
+            const qs = QUESTS[mapName];
+            // 퀘스트 없는 맵이면 탭 버튼 숨김
+            if (!qs || qs.length === 0) {
+                if (btn) btn.style.display = 'none';
+                panel.classList.add('qp-hidden');
+                return;
+            }
+            if (btn) btn.style.display = 'block';
+            // 내용만 갱신 (열림/닫힘 상태 유지)
+
+            const mapKo2 = {garden:'들판', pond:'물가', underground:'물속', desert:'사막',
+                            polar:'고산', sea:'바닷가', deepsea:'열대', carnivore:'식충식물원', jungle:'숲'};
+            let html = `<div class="qp-title">📋 ${mapKo2[mapName]||''} 퀘스트</div>`;
+            qs.forEach(q => {
+                const done = completedQuests.has(q.id);
+                const cur  = questProgress[q.id] || 0;
+                const prog = q.count > 1 && !done ? ` (${Math.min(cur, q.count)}/${q.count})` : '';
+                html += `<div class="qp-item${done ? ' done' : ''}">
+                    <span class="qp-check">${done ? '✅' : '⬜'}</span>
+                    <span>${q.label}${prog}</span>
+                    <span style="color:#fbbf24;margin-left:auto">+${q.exp}EXP</span>
+                </div>`;
+            });
+            panel.innerHTML = html;
+            // 열림 상태 유지
+            if (questPanelOpen) panel.classList.remove('qp-hidden');
+            else panel.classList.add('qp-hidden');
+        }
+
+        function showQuestToast(text) {
+            const t = document.getElementById('quest-toast');
+            if (!t) return;
+            t.innerHTML = text;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        function completeQuest(q) {
+            if (completedQuests.has(q.id)) return;
+            completedQuests.add(q.id);
+            saveQuestState();
+            gainExp(q.exp);
+            showQuestToast(`🎉 퀘스트 완료!<br><span style="font-size:0.8em">${q.label}</span><br>+${q.exp} EXP 획득!`);
+            renderQuestPanel();
+        }
+
+        // 식물 채집 시 퀘스트 진행 체크
+        function checkQuestOnCatch(plantName) {
+            const qs = QUESTS[mapName];
+            if (!qs) return;
+            qs.forEach(q => {
+                if (completedQuests.has(q.id)) return;
+                if (q.type === 'catch' && q.target === plantName) {
+                    completeQuest(q);
+                } else if (q.type === 'catch_any' && q.targets.includes(plantName)) {
+                    const cur = (questProgress[q.id] || 0) + 1;
+                    questProgress[q.id] = cur;
+                    saveQuestState();
+                    if (cur >= q.count) completeQuest(q);
+                    else renderQuestPanel();
+                }
+            });
+        }
+
+        // 퀴즈 정답 시 퀘스트 체크
+        function checkQuestOnQuiz(plantName) {
+            const qs = QUESTS[mapName];
+            if (!qs) return;
+            qs.forEach(q => {
+                if (completedQuests.has(q.id)) return;
+                if (q.type === 'quiz' && q.target === plantName) {
+                    completeQuest(q);
+                }
+            });
+        }
+
         function saveGame() {
             const caught = Object.keys(animalDB).filter(k => animalDB[k].isCaught);
             const data = { pLevel, pExp, maxExp, inventory, earnedBadges, playerName, isTutorialDone, hardMode, reEncounterMode, finalQuizBestScore, shinyDB,
-                           mapName, px, py, charDir }; // ★ 맵 위치 저장
+                           mapName, px, py, charDir, playerChar }; // ★ 맵 위치 저장
+            saveQuestState();
             localStorage.setItem('plantGame_animals', JSON.stringify(caught));
             localStorage.setItem('plantGame_player', JSON.stringify(data));
             updateRanking();
@@ -1232,7 +1465,7 @@
                     shinyDB            = sData.shinyDB            || {};
                     // ★ 맵 위치 복원
                     if (sData.mapName) {
-                        const mapLookup = { lab, garden, pond, desert, polar, sea, underground, jungle, deepsea };
+                        const mapLookup = { lab, garden, pond, desert, polar, sea, underground, jungle, deepsea, hiddenMap };
                         if (mapLookup[sData.mapName]) {
                             mapName = sData.mapName;
                             curMap  = mapLookup[sData.mapName];
@@ -1241,8 +1474,10 @@
                             charDir = sData.charDir ?? 0;
                         }
                     }
+                    if (sData.playerChar) playerChar = sData.playerChar;
                 }
             } catch (e) { localStorage.clear(); }
+            loadQuestState();
         }
 
         function resetGame() {
@@ -1330,8 +1565,15 @@
         function setPlayerFrame(frame, dir) {
             const inner = document.getElementById('player-inner');
             if (!inner) return;
-            // 개별 PNG → CSS contain으로 표시 (방향별 크기 달라도 항상 풀 캐릭터 표시)
-            inner.style.backgroundImage = `url('static/sprites/player_d${dir}_f${frame}.png')`;
+            const prefix = playerChar === 'f' ? 'player_f_d' : 'player_d';
+            inner.style.backgroundImage = `url('static/sprites/${prefix}${dir}_f${frame}.png')`;
+        }
+
+        function updateBattleSprite() {
+            const sp = document.getElementById('player-sprite');
+            if (sp) sp.style.backgroundImage = playerChar === 'f'
+                ? "url('static/player_back_f.png')"
+                : "url('static/player_back.png')";
         }
 
         // 나무/장애물 레이어 데이터 (draw()에서 채워짐)
@@ -1435,6 +1677,29 @@
         const desert = [[11, 11, 11, 11, 11, 11, 11, 5, 5, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11], [11, 12, 12, 12, 12, 13, 12, 0, 0, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 11], [11, 12, 12, 12, 13, 12, 12, 0, 0, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 11], [11, 12, 12, 13, 12, 12, 12, 0, 0, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 11], [11, 12, 13, 12, 12, 12, 12, 0, 0, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 11], [11, 13, 12, 12, 12, 12, 12, 0, 0, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 13, 0, 0, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 11], [11, 12, 12, 12, 12, 13, 12, 0, 0, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 11], [11, 12, 12, 12, 13, 12, 12, 0, 0, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 11], [11, 12, 12, 13, 12, 12, 12, 0, 0, 12, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 11], [11, 12, 12, 12, 12, 12, 12, 0, 0, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 12, 12, 12, 11], [11, 12, 13, 12, 12, 12, 12, 0, 0, 12, 12, 12, 12, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11], [11, 11, 11, 11, 11, 11, 11, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11]];
         const polar = [[15, 15, 15, 15, 15, 15, 15, 5, 5, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15], [15, 14, 16, 14, 14, 16, 14, 0, 0, 14, 14, 16, 14, 14, 16, 14, 14, 16, 14, 14, 16, 14, 14, 15], [15, 16, 14, 14, 16, 14, 14, 0, 0, 14, 16, 14, 14, 16, 14, 14, 16, 14, 14, 16, 14, 14, 16, 15], [15, 14, 14, 16, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 15], [15, 14, 16, 14, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 15], [15, 16, 14, 14, 16, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 16, 15], [15, 14, 14, 16, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 15], [15, 14, 16, 14, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 15], [15, 16, 14, 14, 16, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 16, 15], [15, 14, 14, 16, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 15], [15, 14, 16, 14, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 15], [15, 16, 14, 14, 16, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 16, 15], [15, 14, 14, 16, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 15], [15, 14, 16, 14, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 15], [15, 16, 14, 14, 16, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 16, 15], [15, 14, 14, 16, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 15], [15, 14, 16, 14, 14, 14, 14, 0, 0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 16, 14, 14, 15], [15, 16, 14, 14, 16, 14, 14, 0, 0, 14, 16, 14, 14, 16, 14, 14, 16, 14, 14, 16, 14, 14, 16, 15], [15, 14, 14, 16, 14, 14, 16, 0, 0, 16, 14, 14, 16, 14, 14, 16, 14, 14, 16, 14, 14, 16, 14, 15], [15, 15, 15, 15, 15, 15, 15, 10, 10, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]];
         const sea = [[3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], [3, 27, 27, 28, 27, 27, 27, 8, 8, 27, 28, 27, 27, 27, 27, 27, 27, 27, 28, 27, 27, 27, 27, 3], [3, 27, 27, 28, 27, 27, 27, 8, 8, 27, 28, 27, 27, 27, 27, 27, 27, 27, 28, 27, 27, 27, 27, 3], [3, 27, 27, 28, 27, 27, 27, 8, 8, 27, 28, 27, 27, 27, 27, 27, 27, 27, 28, 27, 27, 27, 27, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 29, 29, 28, 29, 29, 29, 8, 8, 29, 28, 29, 29, 29, 29, 29, 29, 29, 28, 29, 29, 29, 29, 3], [3, 27, 29, 28, 29, 27, 29, 8, 8, 27, 28, 27, 29, 27, 29, 27, 29, 27, 28, 27, 29, 27, 29, 3], [3, 29, 27, 28, 27, 29, 27, 8, 8, 29, 28, 29, 27, 29, 27, 29, 27, 29, 28, 29, 27, 29, 27, 3], [3, 3, 3, 3, 3, 3, 3, 10, 10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]];
+        // 히든맵: 생태계 교란 식물 구역 (해금 조건: 식충식물 4종 채집)
+        const hiddenMap = [
+            [ 3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,35,34,34,35,34,34,34,34,35,34,34,35,34,34,34,34,35,34,34,35,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,34,35,34,34,34,34,34,34,34,34,35,34,34,34,34,35,34,34,34,34,34, 3],
+            [ 3,34,34,34,34,35,34,34,34,34,34,34,34,34,34,35,34,34,34,34,35,34,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,35,34,34,34,35,34,34,34,34,35,34,34,35,34,34,34,35,34,34,34,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,34,35,34,34,34,34,34,34,34,34,34,35,34,34,34,34,34,35,34,34,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,35,34,34,35,34,34,34,34,35,34,34,34,35,34,34,34,34,35,34,35,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,34,34,35,34,34,34,34,34,34,35,34,34,34,34,35,34,34,34,34,34,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,35,34,34,35,34,34,34,34,35,34,34,35,34,34,34,34,35,34,34,35,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3,34,34,35,34,34,34,34,34,34,34,34,35,34,34,34,35,34,34,34,34,35,34, 3],
+            [ 3,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34, 3],
+            [ 3, 3, 3, 3, 3, 3, 3,10,10, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        ];
         const carnivore = [
             [ 3, 3, 3, 3, 3, 3, 3, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
             [ 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3],
@@ -1482,22 +1747,22 @@
         // ===== 바닷속 맵 (28=해초, 29=심해바닥, 6=물벽, 5=위포탈→바다, 10=아래포탈→정글) =====
         const deepsea = [
             [31,31,31,31,31,31,31, 5, 5,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31],
-            [31,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,31],
-            [31,29,28,29,29,28,29,29,29,29,28,29,29,28,29,29,29,29,28,29,29,28,29,31],
-            [31,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,31],
-            [31,29,29,28,29,29,29,29,29,29,29,29,28,29,29,29,29,28,29,29,29,29,29,31],
-            [31,28,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,28,31],
-            [31,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,31],
-            [31,29,28,29,29,28,29,29,29,29,29,29,28,29,29,29,28,29,29,29,28,29,29,31],
-            [31,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,31],
-            [31,29,29,29,28,29,29,29,29,29,29,29,29,29,29,28,29,29,29,29,28,29,29,31],
-            [31,28,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,28,31],
-            [31,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,31],
-            [31,29,28,29,29,28,29,29,29,29,29,28,29,29,29,28,29,29,29,28,29,29,29,31],
-            [31,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,31],
-            [31,29,29,29,28,29,29,29,29,29,29,29,29,29,29,29,29,28,29,29,29,29,28,31],
-            [31,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,31],
-            [31,29,28,29,29,29,28,29,29,29,28,29,29,29,28,29,29,29,28,29,29,28,29,31],
+            [31,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,31],
+            [31,32,33,32,32,33,32,32,32,32,33,32,32,33,32,32,32,32,33,32,32,33,32,31],
+            [31,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,31],
+            [31,32,32,33,32,32,32,32,32,32,32,32,33,32,32,32,32,33,32,32,32,32,32,31],
+            [31,33,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,33,31],
+            [31,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,31],
+            [31,32,33,32,32,33,32,32,32,32,32,32,33,32,32,32,33,32,32,32,33,32,32,31],
+            [31,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,31],
+            [31,32,32,32,33,32,32,32,32,32,32,32,32,32,32,33,32,32,32,32,33,32,32,31],
+            [31,33,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,33,31],
+            [31,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,31],
+            [31,32,33,32,32,33,32,32,32,32,32,33,32,32,32,33,32,32,32,33,32,32,32,31],
+            [31,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,31],
+            [31,32,32,32,33,32,32,32,32,32,32,32,32,32,32,32,32,33,32,32,32,32,33,31],
+            [31,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,31],
+            [31,32,33,32,32,32,33,32,32,32,33,32,32,32,33,32,32,32,33,32,32,33,32,31],
             [31,31,31,31,31,31,31,10,10,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31],
         ];
 
@@ -1547,9 +1812,9 @@
             grid.style.gridTemplateRows    = `repeat(${MAP_H}, 1fr)`;
             grid.style.width  = (MAP_W / VIEW * 100) + '%';
             grid.style.height = (MAP_H / VIEW * 100) + '%';
-            const bgMap = { garden: '#d2b48c', pond: '#60a5fa', desert: '#fcd34d', polar: '#f0fdfa', lab: '#94a3b8', underground: '#3e2723', sea: '#1a237e', deepsea: '#04072e', carnivore: '#1a3d1a', jungle: '#14532d' };
+            const bgMap = { garden: '#d2b48c', pond: '#60a5fa', desert: '#fcd34d', polar: '#f0fdfa', lab: '#94a3b8', underground: '#3e2723', sea: '#1a237e', deepsea: '#04072e', carnivore: '#1a3d1a', jungle: '#14532d', hiddenMap: '#450a0a' };
             document.getElementById('map-bg').style.backgroundColor = bgMap[mapName];
-            const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree'];
+            const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-tropfloor', 'tile-troptree', 'tile-invfloor', 'tile-invplant'];
             // 전경 레이어(플레이어 앞에 그려야 할 타일) 인덱스
             const FG_TILES = new Set([3, 11, 13, 15, 16, 21, 31]); // tree, rock, cactus, snowtree, igloo, npc, jtree
             _fgTiles = [];
@@ -1587,14 +1852,33 @@
                 locked = true; isMoving = true;
                 document.getElementById('fade-overlay').style.opacity = 1;
                 setTimeout(() => {
-                    if (mapName === 'garden' && t === 5) { mapName = 'lab'; curMap = lab; px = 7; py = 14; try { localStorage.setItem('visited_lab','1'); } catch(e) {} msg("과학실로 들어왔다."); }
-                    else if (mapName === 'lab' && t === 10) { mapName = 'garden'; curMap = garden; px = 7; py = 1; try { localStorage.setItem('visited_garden','1'); } catch(e) {} msg("들판으로 나왔다."); }
-                    else if (mapName === 'pond' && t === 23) { mapName = 'underground'; curMap = underground; px = 7; py = 8; try { localStorage.setItem('visited_underground', '1'); } catch(e) {} updateMapProgress(); msg("물속으로 들어왔다!"); }
-                    else if (mapName === 'underground' && t === 26) { mapName = 'pond'; curMap = pond; px = 7; py = 8; updateMapProgress(); msg("눈부신 햇살! 땅 위로 올라왔다."); }
+                    // ── 고정 포탈 ──
+                    if      (mapName === 'garden'     && t === 5)  { mapName = 'lab';         curMap = lab;         px = 7; py = 14; try { localStorage.setItem('visited_lab','1'); } catch(e) {} msg("과학실로 들어왔다."); }
+                    else if (mapName === 'lab'        && t === 10) { mapName = 'garden';      curMap = garden;      px = 7; py = 1;  try { localStorage.setItem('visited_garden','1'); } catch(e) {} msg("들판으로 나왔다."); }
+                    else if (mapName === 'pond'       && t === 23) { mapName = 'underground'; curMap = underground; px = 7; py = 8;  try { localStorage.setItem('visited_underground','1'); } catch(e) {} updateMapProgress(); msg("물속으로 들어왔다!"); }
+                    else if (mapName === 'underground'&& t === 26) { mapName = 'pond';        curMap = pond;        px = 7; py = 8;  updateMapProgress(); msg("눈부신 햇살! 땅 위로 올라왔다."); }
+                    // ── 히든맵 진입: 정글 맵 앞 포탈(t=10)에서 식충 4종 완료 시 ──
+                    else if (mapName === 'jungle' && t === 10) {
+                        const invasiveUnlocked = ["파리지옥","끈끈이주걱","네펜데스","통발"].every(n => animalDB[n]?.isCaught);
+                        if (invasiveUnlocked) {
+                            mapName = 'hiddenMap'; curMap = hiddenMap; px = 7; py = 18;
+                            try { localStorage.setItem('visited_hiddenMap','1'); } catch(e) {}
+                            updateMapProgress(); msg("⚠️ <b>생태계 교란 식물 구역</b>에 들어왔다!<br>이 식물들은 우리 생태계를 위협한다!");
+                        } else {
+                            // 미해금 시 일반 순환 (숲→들판 방향)
+                            mapName = 'garden'; curMap = garden; px = 7; py = 18;
+                            try { localStorage.setItem('visited_garden','1'); } catch(e) {}
+                            updateMapProgress(); msg("💡 식충식물원의 식물을 모두 채집하면 숨겨진 구역이 열린다...");
+                        }
+                    }
+                    // ── 히든맵 탈출 ──
+                    else if (mapName === 'hiddenMap'  && t === 5)  { mapName = 'jungle';      curMap = jungle;      px = 7; py = 18; updateMapProgress(); msg("숲으로 돌아왔다."); }
+                    // ── 일반 순환 포탈 ──
                     else {
-                        const seq = ['garden', 'pond', 'desert', 'polar', 'sea', 'deepsea', 'carnivore', 'jungle'];
-                        const maps = [garden, pond, desert, polar, sea, deepsea, carnivore, jungle];
+                        const seq  = ['garden', 'pond', 'desert', 'polar', 'sea', 'deepsea', 'carnivore', 'jungle'];
+                        const maps = [garden,    pond,   desert,   polar,   sea,   deepsea,   carnivore,   jungle];
                         let idx = seq.indexOf(mapName);
+                        if (idx === -1) idx = 0;
                         if (t === 10) { idx = (idx + 1) % 8; px = 7; py = 1; }
                         else if (t === 5) { idx = (idx - 1 + 8) % 8; px = 7; py = (idx === 0 ? 18 : 12); }
                         mapName = seq[idx]; curMap = maps[idx];
@@ -1781,7 +2065,7 @@
                     a = ran < 0.25 ? "해당화" : (ran < 0.5 ? "갯메꽃" : (ran < 0.7 ? "순비기나무" : (ran < 0.85 ? "퉁퉁마디" : "나문재")));
             }
             else if (mapName === 'deepsea') {
-                if (t === 28 || t === 29)
+                if (t === 32 || t === 33)
                     a = ran < 0.3 ? "야자나무" : (ran < 0.55 ? "열대 수련" : (ran < 0.75 ? "바나나" : "맹그로브"));
             }
             else if (mapName === 'carnivore') {
@@ -1790,6 +2074,10 @@
             }
             else if (mapName === 'jungle' && t === 30) {
                 a = ran < 0.11 ? "소나무" : (ran < 0.22 ? "단풍나무" : (ran < 0.33 ? "고사리" : (ran < 0.44 ? "참나무" : (ran < 0.55 ? "은행나무" : (ran < 0.64 ? "벚나무" : (ran < 0.73 ? "떡갈나무" : (ran < 0.81 ? "산철쭉" : (ran < 0.87 ? "이끼" : (ran < 0.92 ? "진달래" : (ran < 0.96 ? "감나무" : "대나무"))))))))));
+            }
+            else if (mapName === 'hiddenMap' && (t === 34 || t === 35)) {
+                const inv = ["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"];
+                a = inv[Math.floor(ran * inv.length)];
             }
 
             // 재조우 모드 OFF면 이미 잡은 동물 스킵
@@ -1835,6 +2123,7 @@
 
             document.getElementById('map-view').style.display = 'none';
             document.getElementById('battle-view').style.display = 'flex';
+            updateBattleSprite();
 
             const field = document.querySelector('.battle-field');
             field.className = 'battle-field ' + mapName;
@@ -1884,8 +2173,9 @@
             _unlockQuiz();
             document.getElementById('msg-box-battle').classList.remove('split');
 
-            // ★ 색다른 표본 판정 (1/200 확률, 보스 제외)
-            isShinyBattle = !isBossEncounter && Math.random() < 0.005;
+            // ★ 색다른 표본 판정 (기본 1/200, 야간 1/50, 히든맵 1/30)
+            const _shinyRate = mapName === 'hiddenMap' ? 0.033 : isNightTime() ? 0.02 : 0.005;
+            isShinyBattle = !isBossEncounter && Math.random() < _shinyRate;
             if (isShinyBattle) {
                 enemySprite.classList.add('shiny-enemy');
                 // ✨ 별 파티클 연출
@@ -2034,7 +2324,7 @@
             inQuizMode = false;
             lastBattleSelectAt = 0;
             isBossEncounter = false;
-            battleCorrectCount = 0;
+            battleCorrectCount = 0; comboCount = 0;
             const bossIndC = document.getElementById('boss-indicator');
             if (bossIndC) bossIndC.style.display = 'none';
             const containerC = document.querySelector('.battle-container');
@@ -2208,8 +2498,23 @@
             clearQuizTimer();
             _lockQuiz();
             if (i === currentBattleQuizzes[stg].a) {
-                document.getElementById('battle-text').innerText = hardMode ? "🔬 정답! 박사 실력이네!" : "정답이다! 분석도가 올랐다! ✅";
+                comboCount++;
+                const comboBonus = comboCount >= 5 ? 1.6 : comboCount >= 3 ? 1.3 : 1.0;
+                const comboEl = document.getElementById('combo-display');
+                if (comboEl) {
+                    if (comboCount >= 2) {
+                        const labels = {2:'2콤보! 🔥',3:'3콤보! 🔥🔥',4:'4콤보! 🔥🔥🔥',5:'MAX 콤보! ⚡'};
+                        comboEl.textContent = labels[Math.min(comboCount,5)] || `${comboCount}콤보! ⚡`;
+                        comboEl.classList.remove('combo-hidden','combo-pop');
+                        void comboEl.offsetWidth;
+                        comboEl.classList.add('combo-pop');
+                        setTimeout(() => comboEl.classList.remove('combo-pop'), 200);
+                    }
+                }
+                const comboMsg = comboCount >= 5 ? " ⚡MAX콤보!" : comboCount >= 3 ? ` ${comboCount}콤보!` : "";
+                document.getElementById('battle-text').innerText = hardMode ? "🔬 정답! 박사 실력이네!" + comboMsg : "정답이다! 분석도가 올랐다! ✅" + comboMsg;
                 battleCorrectCount++;
+                checkQuestOnQuiz(curA);
                 try { const qc = parseInt(localStorage.getItem('quizCorrect')||'0')+1; localStorage.setItem('quizCorrect', String(qc)); } catch(e) {}
 
                 const enemySprite = document.getElementById('enemy-sprite');
@@ -2221,7 +2526,8 @@
                 }
 
                 const totalQuizzes = currentBattleQuizzes.length;
-                const dmg = Math.floor(70 / totalQuizzes);
+                const baseDmg = Math.floor(70 / totalQuizzes);
+                const dmg = comboCount >= 3 ? Math.floor(baseDmg * 1.4) : baseDmg;
                 hp -= dmg;
 
                 const enemyHpBar = document.getElementById('enemy-hp');
@@ -2251,6 +2557,9 @@
                     const wk = 'wrongQ_' + curA + '_' + stg;
                     localStorage.setItem(wk, '1');
                 } catch(e) {}
+                comboCount = 0;
+                const comboEl2 = document.getElementById('combo-display');
+                if (comboEl2) comboEl2.classList.add('combo-hidden');
                 document.getElementById('battle-text').innerText = i === -1 ? "⏱️ 시간 초과!" : "틀렸어!";
                 setTimeout(() => {
                     if (isReviewBattle) {
@@ -2397,6 +2706,8 @@
         }
 
         function res(w) {
+            comboCount = 0;
+            const _ce = document.getElementById('combo-display'); if (_ce) _ce.classList.add('combo-hidden');
             const o = document.getElementById('result-overlay'), m = document.getElementById('result-msg');
             o.style.display = 'flex';
             const enemySprite = document.getElementById('enemy-sprite');
@@ -2404,6 +2715,7 @@
 
             if (w) {
                 animalDB[curA].isCaught = true;
+                setTimeout(() => checkQuestOnCatch(curA), 1500); // 퀘스트 체크 (결과 오버레이 후)
                 const hardBonus  = hardMode        ? '<br><span style="color:#a78bfa;font-size:16px">[🔬 박사 모드 채집!]</span>' : '';
                 const bossBonus  = isBossEncounter ? '<br><span style="color:#dc2626;font-size:16px">[⚠️ 희귀식물 기록 완료!]</span>' : '';
                 const shinyBonus = isShinyBattle   ? '<br><span style="color:#ffd700;font-size:16px">✨ 꽃 핀 표본 획득!</span>' : '';
@@ -2422,7 +2734,8 @@
                     saveGame();
                 }
                 const baseExp = isBossEncounter ? 150 : (hardMode ? 80 : 50);
-                const expGain = isShinyBattle ? Math.round(baseExp * 2.4) : baseExp; // ★ 색다른 표본 경험치 2.4배
+                const _comboMult = comboCount >= 5 ? 1.6 : comboCount >= 3 ? 1.3 : 1.0;
+                const expGain = isShinyBattle ? Math.round(baseExp * 2.4 * _comboMult) : Math.round(baseExp * _comboMult); // 콤보 보너스 반영
                 if (battleCorrectCount >= 3) { try { const pc = parseInt(localStorage.getItem('perfectBattle')||'0')+1; localStorage.setItem('perfectBattle',String(pc)); } catch(e) {} }
                 saveGame(); gainExp(expGain);
                 updateMapProgress();
@@ -2455,7 +2768,7 @@
             _unlockQuiz();
         }
 
-        function exitB() {
+        function exitB() { comboCount = 0; const _ce = document.getElementById("combo-display"); if(_ce) _ce.classList.add("combo-hidden");
             clearBattleRuntimeState();
             document.getElementById('battle-view').style.display = 'none';
             document.getElementById('map-view').style.display = 'flex';
@@ -2492,7 +2805,7 @@
             }
         }
 
-        function updateMapProgress() {
+        function updateMapProgress() { renderQuestPanel();
             const mapAnimals = {
                 'garden':     ["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수"],
                 'underground':["나사말","검정말","물수세미","붕어마름"],
@@ -2502,9 +2815,10 @@
                 'sea':        ["해당화","갯메꽃","순비기나무","퉁퉁마디","나문재"],
                 'deepsea':    ["야자나무","열대 수련","바나나","맹그로브"],
                 'carnivore':  ["파리지옥","끈끈이주걱","네펜데스","통발"],
-                'jungle':     ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"]
+                'jungle':     ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"],
+                'hiddenMap':  ["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"]
             };
-            const mapKo = {'garden':'들판','underground':'물속','pond':'물가','desert':'사막','polar':'고산','sea':'바닷가','deepsea':'열대','carnivore':'식충식물원','jungle':'숲'};
+            const mapKo = {'garden':'들판','underground':'물속','pond':'물가','desert':'사막','polar':'고산','sea':'바닷가','deepsea':'열대','carnivore':'식충식물원','jungle':'숲','hiddenMap':'⚠️교란종 구역'};
             const list = mapAnimals[mapName];
             const prog = document.getElementById('map-progress');
             if (!list || !prog) { if (prog) prog.style.display = 'none'; return; }
@@ -2743,7 +3057,7 @@
                 if (_rankBak2) localStorage.setItem('plantGame_rankings', _rankBak2);
                 Object.values(animalDB).forEach(d => d.isCaught = false);
                 inventory = { "모종삽": 0, "뜰채": 3, "영양제": 10, "관찰 노트": 10, "전문 채집도구": 0 };
-                pLevel = 1; pExp = 0; maxExp = 100; earnedBadges = [];
+                pLevel = 1; pExp = 0; maxExp = 100; earnedBadges = []; completedQuests = new Set(); questProgress = {}; saveQuestState();
                 mapName = 'lab'; px = 7; py = 12; charDir = 0; curMap = lab;
                 isTutorialDone = false;
                 hardMode = false;
@@ -2765,12 +3079,34 @@
                 if (isNew) {
                     showNamePrompt("과학실에 오신 것을 환영합니다!\n당신의 탐구자 이름을 입력하세요!", "홍길동", (nameInput) => {
                         playerName = (nameInput && nameInput.trim()) ? nameInput.trim() : "지우";
-                        saveGame();
-                        msg(`⚡ <b>오프닝 튜토리얼</b><br>화면 아무 곳이나 가고 싶은 방향으로 터치(클릭)해서 <b>[👨‍🔬 박사님]</b>께 말을 거세요!`);
+                        // 캐릭터 선택 모달
+                        const charModal = document.createElement('div');
+                        charModal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.88);z-index:10000;display:flex;justify-content:center;align-items:center;';
+                        charModal.innerHTML = `<div style="background:#fff;border:8px solid #1a1a1a;border-radius:16px;padding:30px 25px;width:90%;max-width:480px;text-align:center;font-family:'NeoDunggeunmo',monospace;">
+                            <p style="font-size:clamp(15px,4vmin,22px);margin-bottom:20px;line-height:1.8;">탐구자 캐릭터를 선택하세요!</p>
+                            <div style="display:flex;gap:20px;justify-content:center;margin-bottom:24px;">
+                                <div id="char-m" onclick="document.getElementById('char-m').style.border='6px solid #22c55e';document.getElementById('char-f').style.border='4px solid #ccc';_selChar='m';"
+                                    style="cursor:pointer;border:4px solid #ccc;border-radius:12px;padding:12px 18px;transition:border 0.2s;">
+                                    <img src="static/sprites/player_d0_f0.png" style="width:64px;height:64px;image-rendering:pixelated;display:block;margin:0 auto 8px;">
+                                    <span style="font-size:14px;">남자 탐구자</span>
+                                </div>
+                                <div id="char-f" onclick="document.getElementById('char-f').style.border='6px solid #22c55e';document.getElementById('char-m').style.border='4px solid #ccc';_selChar='f';"
+                                    style="cursor:pointer;border:4px solid #ccc;border-radius:12px;padding:12px 18px;transition:border 0.2s;">
+                                    <img src="static/sprites/player_f_d0_f0.png" style="width:64px;height:64px;image-rendering:pixelated;display:block;margin:0 auto 8px;">
+                                    <span style="font-size:14px;">여자 탐구자</span>
+                                </div>
+                            </div>
+                            <button onclick="playerChar=window._selChar||'m';document.body.removeChild(this.closest('[style*=fixed]'));setPlayerFrame(0,0);saveGame();msg('⚡ <b>오프닝 튜토리얼</b><br>화면 아무 곳이나 가고 싶은 방향으로 터치(클릭)해서 <b>[👨‍🔬 박사님]</b>께 말을 거세요!');"
+                                style="padding:14px 36px;background:#22c55e;color:white;border:5px solid #1a1a1a;border-radius:10px;font-size:clamp(16px,4.5vmin,24px);font-family:'NeoDunggeunmo',monospace;cursor:pointer;box-shadow:0 4px #1a1a1a;">
+                                선택 완료 ✓
+                            </button>
+                        </div>`;
+                        window._selChar = 'm';
+                        document.body.appendChild(charModal);
                     });
                 } else {
                     const _areas = { lab:'과학실', garden:'들판', underground:'물속', pond:'물가', desert:'사막', polar:'고산', sea:'바닷가', deepsea:'열대', carnivore:'식충식물원', jungle:'숲' };
-                    msg(`👦 <b>${playerName}</b> 탐구자님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
+                    renderQuestPanel(); msg(`👦 <b>${playerName}</b> 탐구자님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);
                 }
             }, 550);
         }
@@ -2953,7 +3289,10 @@
         window.onload = () => {
             // 스프라이트 사전 로드
             [0, 1, 3].forEach(dir => {
-                for (let f = 0; f < 4; f++) new Image().src = `static/sprites/player_d${dir}_f${f}.png`;
+                for (let f = 0; f < 4; f++) {
+                    new Image().src = `static/sprites/player_d${dir}_f${f}.png`;
+                    new Image().src = `static/sprites/player_f_d${dir}_f${f}.png`;
+                }
             });
             setPlayerFrame(charFrame, charDir);
             loadGame();

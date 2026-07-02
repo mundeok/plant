@@ -1880,8 +1880,17 @@
                 if (Math.abs(x - cx) > Math.abs(y - cy)) return (x - cx) > 0 ? 'right' : 'left';
                 else return (y - cy) > 0 ? 'down' : 'up';
             };
+            const isAdjacentToNPC = () => {
+                const curMap = MAPS[mapName];
+                if (!curMap) return false;
+                return [[0,-1],[0,1],[-1,0],[1,0]].some(([dy,dx]) => {
+                    const ny = py + dy, nx = px + dx;
+                    return ny >= 0 && ny < curMap.length && nx >= 0 && nx < curMap[0].length && curMap[ny][nx] === 21;
+                });
+            };
             const startScreenMove = (e) => {
                 if (e.target.closest('.btn-ui') || e.target.closest('.message-box-map') || e.target.closest('#dpad')) return;
+                if (mapName !== 'lab' && isAdjacentToNPC()) { e.preventDefault(); interactNPC(); return; }
                 const touch = e.touches ? e.touches[0] : e;
                 const dir = calcDir(touch.clientX, touch.clientY, screen.getBoundingClientRect());
                 if (currentDir !== dir) { currentDir = dir; dpadMove(dir); }

@@ -50,6 +50,27 @@
         .tile-desk::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('static/desk.png'); background-size: contain; background-repeat: no-repeat; background-position: center; image-rendering: pixelated; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.3)); transform: scale(1.3); z-index: 5; }
         .tile-npc { background-image: url('static/lab_floor.png'); background-size: cover; position: relative; border: none !important; color: transparent; }
         .tile-npc::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('static/npc_doc.png'); background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.4)); transform: scale(1.6); transform-origin: bottom center; z-index: 10; }
+        /* 맵별 NPC 이미지 오버라이드 */
+        .map-screen[data-map="garden"] .tile-npc { background-image: url('static/grass.png'); }
+        .map-screen[data-map="garden"] .tile-npc::after { background-image: url('static/npc_farmer.png'); }
+        .map-screen[data-map="pond"] .tile-npc { background-image: url('static/wetgrass.png'); }
+        .map-screen[data-map="pond"] .tile-npc::after { background-image: url('static/npc_fisher.png'); }
+        .map-screen[data-map="underground"] .tile-npc { background-image: url('static/deepdirt.png'); }
+        .map-screen[data-map="underground"] .tile-npc::after { background-image: url('static/npc_fisher.png'); }
+        .map-screen[data-map="desert"] .tile-npc { background-image: url('static/sand.png'); }
+        .map-screen[data-map="desert"] .tile-npc::after { background-image: url('static/npc_explorer.png'); }
+        .map-screen[data-map="polar"] .tile-npc { background-image: url('static/snow.png'); }
+        .map-screen[data-map="polar"] .tile-npc::after { background-image: url('static/npc_hiker.png'); }
+        .map-screen[data-map="sea"] .tile-npc { background-image: url('static/mud.png'); }
+        .map-screen[data-map="sea"] .tile-npc::after { background-image: url('static/npc_marine.png'); }
+        .map-screen[data-map="deepsea"] .tile-npc { background-image: url('static/tropfloor.png'); }
+        .map-screen[data-map="deepsea"] .tile-npc::after { background-image: url('static/npc_marine.png'); }
+        .map-screen[data-map="carnivore"] .tile-npc { background-image: url('static/jfloor.png'); }
+        .map-screen[data-map="carnivore"] .tile-npc::after { background-image: url('static/npc_botanist.png'); }
+        .map-screen[data-map="jungle"] .tile-npc { background-image: url('static/jfloor.png'); }
+        .map-screen[data-map="jungle"] .tile-npc::after { background-image: url('static/npc_botanist.png'); }
+        .map-screen[data-map="hiddenMap"] .tile-npc { background-image: url('static/invfloor.png'); }
+        .map-screen[data-map="hiddenMap"] .tile-npc::after { background-image: url('static/npc_ranger.png'); }
         .tile-deepdirt { background-color: transparent; background-image: url('static/deepdirt.png'); background-size: cover; image-rendering: pixelated; border: none !important; }
         .tile-root { background-color: transparent; background-image: url('static/root.png'); background-size: cover; image-rendering: pixelated; border: none !important; }
         .tile-hole { background-color: transparent; background-image: url('static/hole.png'); background-size: cover; border: none !important; box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8); border-radius: 50%; }
@@ -356,6 +377,60 @@
         .dex-quiz-item { padding: 5px 8px; margin: 3px 0; border-radius: 6px; font-size: 14px; line-height: 1.4; background: #f0fdf4; border: 2px solid #bbf7d0; }
         .dex-quiz-item.wrong { background: #fff1f2; border-color: #fecdd3; }
         .dex-q-ans { color: #166534; font-weight: bold; }
+        /* ===== 도감 카드 팝업 ===== */
+        #dex-card-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.82); z-index:9990; justify-content:center; align-items:center; }
+        #dex-card-modal.show { display:flex; }
+        .dex-card { background:#fff; border:8px solid #1a1a1a; border-radius:20px; width:90%; max-width:460px; max-height:90vh; overflow-y:auto; padding:20px; font-family:'NeoDunggeunmo',monospace; box-shadow:0 0 60px rgba(0,0,0,0.8); position:relative; }
+        .dex-card-close { position:absolute; top:10px; right:14px; font-size:24px; cursor:pointer; background:none; border:none; font-family:'NeoDunggeunmo',monospace; line-height:1; }
+        .dex-card-header { display:flex; gap:16px; align-items:flex-start; border-bottom:4px solid #1a1a1a; padding-bottom:14px; margin-bottom:14px; }
+        .dex-card-img { width:100px; height:100px; flex-shrink:0; background:#f3f4f6; border:4px solid #1a1a1a; border-radius:10px; background-size:contain; background-repeat:no-repeat; background-position:center; image-rendering:pixelated; }
+        .dex-card-meta h2 { font-size:clamp(18px,4vmin,24px); margin:0 0 6px; }
+        .dex-card-meta .dex-card-no { font-size:12px; color:#888; margin-bottom:4px; }
+        .dex-card-meta .dex-card-habitat { font-size:13px; color:#166534; font-weight:bold; margin-bottom:4px; }
+        .dex-card-meta .dex-card-danger { font-size:12px; color:#dc2626; font-weight:bold; }
+        .dex-card-row { display:flex; gap:8px; margin-bottom:8px; font-size:13px; }
+        .dex-card-label { background:#1a1a1a; color:#fff; padding:2px 8px; border-radius:6px; white-space:nowrap; font-size:12px; }
+        .dex-card-trait { font-size:13px; line-height:1.7; color:#333; background:#f0fdf4; border:2px solid #bbf7d0; border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+        .dex-card-quiz-title { font-weight:bold; color:#166534; font-size:13px; margin-bottom:6px; }
+        .dex-card-quiz-item { padding:5px 8px; margin:3px 0; border-radius:6px; font-size:12px; line-height:1.4; background:#f0fdf4; border:2px solid #bbf7d0; }
+        .dex-card-quiz-item.wrong { background:#fff1f2; border-color:#fecdd3; }
+        .dex-card-unknown { text-align:center; padding:30px; color:#999; font-size:16px; }
+        /* ===== NPC 대화창 (메이플 스타일) ===== */
+        #npc-dialog-overlay { display:none; position:fixed; bottom:0; left:0; width:100%; z-index:8000; padding:12px; box-sizing:border-box; pointer-events:none; }
+        #npc-dialog-overlay.show { display:block; pointer-events:all; }
+        #npc-dialog-box { background:#fff; border:4px solid #4a90d9; border-radius:14px; box-shadow:0 0 0 2px #aad4f5, 0 6px 32px rgba(0,0,0,0.45); max-width:700px; margin:0 auto; font-family:'NeoDunggeunmo',monospace; overflow:hidden; }
+        #npc-dialog-header { background:linear-gradient(135deg,#5ba3e8,#3a7bd5); padding:6px 14px; display:flex; align-items:center; gap:8px; }
+        #npc-dialog-npcname { color:#fff; font-size:clamp(13px,2.2vmin,16px); font-weight:bold; text-shadow:1px 1px 2px rgba(0,0,0,0.4); }
+        #npc-dialog-body { display:flex; gap:0; min-height:110px; }
+        #npc-dialog-portrait { width:100px; flex-shrink:0; background:#e8f4fd; border-right:3px solid #aad4f5; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:0; overflow:hidden; }
+        #npc-dialog-portrait img { width:90px; height:110px; object-fit:contain; object-position:bottom; image-rendering:pixelated; display:block; }
+        #npc-dialog-text-area { flex:1; padding:12px 14px 8px; display:flex; flex-direction:column; gap:8px; }
+        #npc-dialog-text { font-size:clamp(12px,2vmin,15px); line-height:1.75; color:#1a1a1a; min-height:48px; }
+        #npc-dialog-quests { border-top:2px dashed #aad4f5; padding-top:8px; }
+        .npc-quest-header { font-size:12px; font-weight:bold; margin-bottom:5px; }
+        .npc-quest-header.available { color:#d97706; }
+        .npc-quest-header.inprog { color:#2563eb; }
+        .npc-quest-header.done { color:#16a34a; }
+        .npc-quest-item { display:flex; align-items:center; gap:6px; padding:4px 8px; border-radius:8px; font-size:clamp(11px,1.9vmin,14px); cursor:pointer; margin-bottom:3px; transition:background 0.15s; }
+        .npc-quest-item:hover { background:#e0f0ff; }
+        .npc-quest-item.done-item { color:#888; cursor:default; }
+        .npc-quest-item.done-item:hover { background:none; }
+        .npc-quest-arrow { color:#f59e0b; font-size:14px; }
+        .npc-quest-exp { margin-left:auto; color:#f59e0b; font-size:11px; white-space:nowrap; }
+        #npc-dialog-footer { background:#f0f8ff; border-top:2px solid #aad4f5; padding:7px 12px; display:flex; justify-content:space-between; align-items:center; }
+        #npc-dialog-close-btn { background:#e2e8f0; border:2px solid #94a3b8; border-radius:8px; padding:5px 14px; font-family:'NeoDunggeunmo',monospace; font-size:clamp(11px,1.9vmin,13px); cursor:pointer; color:#334155; }
+        #npc-dialog-close-btn:hover { background:#cbd5e1; }
+        /* ===== NPC 퀘스트 상세 팝업 ===== */
+        #npc-quest-detail { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; border:5px solid #4a90d9; border-radius:16px; box-shadow:0 0 0 3px #aad4f5,0 8px 40px rgba(0,0,0,0.5); max-width:420px; width:90%; z-index:8100; font-family:'NeoDunggeunmo',monospace; padding:20px; }
+        #npc-quest-detail.show { display:block; }
+        #npc-quest-detail h3 { margin:0 0 10px; font-size:16px; color:#1e40af; }
+        #npc-quest-detail .qd-story { font-size:13px; line-height:1.8; color:#333; background:#f0f8ff; border-radius:8px; padding:10px 12px; margin-bottom:12px; }
+        #npc-quest-detail .qd-target { font-size:13px; margin-bottom:12px; }
+        #npc-quest-detail .qd-reward { font-size:12px; color:#16a34a; background:#f0fdf4; border:2px solid #bbf7d0; border-radius:8px; padding:8px 12px; margin-bottom:14px; }
+        #npc-quest-detail .qd-btns { display:flex; gap:10px; justify-content:flex-end; }
+        #npc-quest-detail .qd-btn { padding:8px 18px; border-radius:8px; border:3px solid #1a1a1a; font-family:'NeoDunggeunmo',monospace; font-size:13px; cursor:pointer; }
+        .qd-btn.accept { background:#22c55e; color:#fff; }
+        .qd-btn.cancel { background:#e2e8f0; color:#333; }
         /* ===== 박사 모드 ===== */
         #hard-mode-btn { background: #7c3aed !important; }
         #hard-mode-btn.active { background: #dc2626 !important; animation: hardPulse 1.5s ease-in-out infinite; }
@@ -374,6 +449,11 @@
         /* 적 애니메이션 클래스 */
         .enemy-floating { animation: float 2s infinite ease-in-out; }
         .enemy-entrance { animation: enemyEntrance 0.75s cubic-bezier(0.15, 0.85, 0.3, 1.1) forwards; }
+        /* 보스 글로우 효과 */
+        .sprite-enemy.boss-glow { filter: drop-shadow(0 0 10px #4ade80) drop-shadow(0 0 22px #22c55e); animation: float 2s infinite ease-in-out, bossGlowPulse 1.8s infinite ease-in-out; }
+        .sprite-enemy.boss-glow-gold { filter: drop-shadow(0 0 10px #fbbf24) drop-shadow(0 0 22px #f59e0b); animation: float 2s infinite ease-in-out, bossGlowGoldPulse 1.8s infinite ease-in-out; }
+        @keyframes bossGlowPulse { 0%,100% { filter: drop-shadow(0 0 8px #4ade80) drop-shadow(0 0 18px #22c55e); } 50% { filter: drop-shadow(0 0 16px #86efac) drop-shadow(0 0 32px #4ade80); } }
+        @keyframes bossGlowGoldPulse { 0%,100% { filter: drop-shadow(0 0 8px #fbbf24) drop-shadow(0 0 18px #f59e0b); } 50% { filter: drop-shadow(0 0 16px #fde68a) drop-shadow(0 0 32px #fbbf24); } }
         @keyframes enemyEntrance { 0% { opacity:0; transform:translateX(180px) scale(0.65); } 55% { opacity:1; transform:translateX(-12px) scale(1.07); } 78% { transform:translateX(6px) scale(0.97); } 100% { opacity:1; transform:translateX(0) scale(1); } }
 
         /* 피격 효과 - 빨간 번쩍 + 강한 흔들기 */
@@ -730,6 +810,7 @@
                     <button class="dex-filter-btn"        data-filter="숲"     onclick="setDexFilter('숲',this)">🌲숲</button>
                     <button class="dex-filter-btn"        data-filter="식충식물원" onclick="setDexFilter('식충식물원',this)">🪴식충</button>
                     <button class="dex-filter-btn"        data-filter="히든" onclick="setDexFilter('히든',this)">⚠️교란종</button>
+                    <button class="dex-filter-btn"        data-filter="던전" onclick="setDexFilter('던전',this)">🏆던전보스</button>
                     <button class="dex-filter-btn"        data-filter="caught" onclick="setDexFilter('caught',this)">✅잡음</button>
                     <button class="dex-filter-btn"        data-filter="missing" onclick="setDexFilter('missing',this)">❓미발견</button>
                 </div>
@@ -770,6 +851,46 @@
             <p id="modal-name-msg" style="font-size:clamp(15px,4vmin,22px); margin-bottom:20px; line-height:1.8; white-space:pre-line;"></p>
             <input id="modal-name-input" type="text" maxlength="8" style="width:100%; font-size:clamp(18px,5vmin,28px); padding:12px; border:5px solid #1a1a1a; border-radius:10px; font-family:'NeoDunggeunmo',monospace; text-align:center; margin-bottom:20px; box-sizing:border-box;" placeholder="이름 입력 (최대 8글자)">
             <button id="modal-name-ok" style="padding:14px 36px; background:#22c55e; color:white; border:5px solid #1a1a1a; border-radius:10px; font-size:clamp(16px,4.5vmin,24px); font-family:'NeoDunggeunmo',monospace; cursor:pointer; box-shadow:0 4px #1a1a1a;">확인 ✓</button>
+        </div>
+    </div>
+
+    <!-- NPC 대화창 -->
+    <div id="npc-dialog-overlay">
+        <div id="npc-dialog-box">
+            <div id="npc-dialog-header">
+                <span id="npc-dialog-npcname">NPC</span>
+            </div>
+            <div id="npc-dialog-body">
+                <div id="npc-dialog-portrait">
+                    <img id="npc-dialog-img" src="" alt="NPC">
+                </div>
+                <div id="npc-dialog-text-area">
+                    <div id="npc-dialog-text"></div>
+                    <div id="npc-dialog-quests"></div>
+                </div>
+            </div>
+            <div id="npc-dialog-footer">
+                <button id="npc-dialog-close-btn" onclick="closeNPCDialog()">대화 그만하기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NPC 퀘스트 상세 -->
+    <div id="npc-quest-detail">
+        <h3 id="qd-title"></h3>
+        <div class="qd-story" id="qd-story"></div>
+        <div class="qd-target" id="qd-target"></div>
+        <div class="qd-reward" id="qd-reward"></div>
+        <div class="qd-btns">
+            <button class="qd-btn cancel" onclick="closeQuestDetail()">닫기</button>
+        </div>
+    </div>
+
+    <!-- 도감 카드 팝업 -->
+    <div id="dex-card-modal" onclick="if(event.target===this)closeDexCard()">
+        <div class="dex-card" id="dex-card-inner">
+            <button class="dex-card-close" onclick="closeDexCard()">✕</button>
+            <div id="dex-card-content"></div>
         </div>
     </div>
 
@@ -905,7 +1026,19 @@
             "한란": { id: 40, icon: "🌸", isCaught: false, isBoss: true, habitat: "숲", look: "우아한 흰꽃, 광택 잎", move: "씨앗이 바람에 날아감", trait: "우리나라 멸종위기 1급 식물로 제주도 한라산 남쪽 숲에서만 자라는 희귀 난초입니다.", q: [{ q: "한란이 자라는 특별한 지역은?", o: ["서울 도시", "제주도 한라산 남쪽 숲", "뜨거운 사막"], a: 1 }, { q: "한란은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 0 }, { q: "한란이 희귀한 이유는?", o: ["독이 있어서", "우리나라 제주도에서만 자라기 때문에", "물속에서만 살아서"], a: 1 }, { q: "한란 씨앗의 특징은?", o: ["씨앗이 매우 크다", "씨앗이 아주 작고 가벼워 바람에 날아간다", "씨앗이 없다"], a: 1 }, { q: "한란 잎의 특징은?", o: ["잎이 없다", "광택이 있고 길쭉한 잎", "잎이 가시로 변했다"], a: 1 }] },
             "가시연꽃": { id: 41, icon: "🪷", isCaught: false, isBoss: true, habitat: "물가", look: "온몸에 가시, 거대한 잎", move: "씨앗이 물에 떠 퍼짐", trait: "우리나라 멸종위기 2급으로 연못에서 자라며 잎과 줄기에 가시가 가득합니다.", q: [{ q: "가시연꽃의 특이한 특징은?", o: ["꽃이 없다", "잎과 줄기 전체에 가시가 가득하다", "물속에만 산다"], a: 1 }, { q: "가시연꽃은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "가시연꽃이 자라는 환경은?", o: ["사막", "습지와 연못", "높은 산"], a: 1 }, { q: "가시연꽃이 줄어드는 이유는?", o: ["꽃이 예뻐서", "연못과 습지 개발로 서식지가 사라져서", "물이 많아서"], a: 1 }, { q: "가시연꽃과 일반 연꽃의 차이점은?", o: ["물에서 산다", "가시연꽃에는 온몸에 가시가 있다", "잎이 물 위에 뜬다"], a: 1 }] },
             "물부추": { id: 42, icon: "🌿", isCaught: false, isBoss: true, habitat: "물속", look: "부추처럼 가는 잎, 물속 생활", move: "홀씨로 번식", trait: "우리나라 멸종위기 1급으로 물속에 잠겨 사는 매우 희귀한 수생 양치식물입니다.", q: [{ q: "물부추는 멸종위기 몇 급일까?", o: ["3급", "2급", "1급"], a: 2 }, { q: "물부추가 사는 환경은?", o: ["사막", "물속에 잠겨서", "높은 산"], a: 1 }, { q: "물부추는 씨앗이 없이 무엇으로 번식할까?", o: ["꽃", "홀씨", "열매"], a: 1 }, { q: "물부추가 줄어드는 이유는?", o: ["먹이가 없어서", "물 오염과 습지 개발로 서식지가 파괴되어서", "날씨가 추워서"], a: 1 }, { q: "물부추가 양치식물인 이유는?", o: ["꽃이 핀다", "씨앗 없이 홀씨로 번식하기 때문에", "뿌리가 없어서"], a: 1 }] },
-            "풍란": { id: 43, icon: "🌸", isCaught: false, isBoss: true, habitat: "바닷가", look: "흰 꽃, 납작한 뿌리", move: "공중 뿌리로 수분 흡수", trait: "나무 위나 바위에 붙어서 사는 착생식물로 우리나라 멸종위기 2급입니다.", q: [{ q: "풍란이 사는 방법은?", o: ["땅에 뿌리를 내리고 삶", "나무나 바위에 붙어 삶(착생)", "물속에 잠겨 삶"], a: 1 }, { q: "풍란처럼 다른 것에 붙어 사는 식물을 무엇이라 할까?", o: ["침수식물", "착생식물", "사막식물"], a: 1 }, { q: "풍란은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "풍란 뿌리의 특이한 점은?", o: ["뿌리가 없다", "뿌리가 공중에 드러나 공기 중 수분을 흡수한다", "뿌리가 물속에 있다"], a: 1 }, { q: "풍란이 위기에 처한 이유는?", o: ["물이 없어서", "아름다운 꽃 때문에 남획되고 서식지가 파괴되어서", "천적이 많아서"], a: 1 }] }
+            "풍란": { id: 43, icon: "🌸", isCaught: false, isBoss: true, habitat: "바닷가", look: "흰 꽃, 납작한 뿌리", move: "공중 뿌리로 수분 흡수", trait: "나무 위나 바위에 붙어서 사는 착생식물로 우리나라 멸종위기 2급입니다.", q: [{ q: "풍란이 사는 방법은?", o: ["땅에 뿌리를 내리고 삶", "나무나 바위에 붙어 삶(착생)", "물속에 잠겨 삶"], a: 1 }, { q: "풍란처럼 다른 것에 붙어 사는 식물을 무엇이라 할까?", o: ["침수식물", "착생식물", "사막식물"], a: 1 }, { q: "풍란은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "풍란 뿌리의 특이한 점은?", o: ["뿌리가 없다", "뿌리가 공중에 드러나 공기 중 수분을 흡수한다", "뿌리가 물속에 있다"], a: 1 }, { q: "풍란이 위기에 처한 이유는?", o: ["물이 없어서", "아름다운 꽃 때문에 남획되고 서식지가 파괴되어서", "천적이 많아서"], a: 1 }] },
+            // ══ 도전 던전 전용 보스 ══
+            "미선나무": { id: 80, icon: "🌿", isCaught: false, isBoss: true, isDungeonBoss: true, habitat: "던전", look: "흰 꽃, 부채 모양 열매", move: "씨앗이 바람에 날아 퍼짐", trait: "세계에서 오직 우리나라에만 있는 1속 1종 특산 식물입니다. 충청북도 일대에 자생합니다.", q: [{ q: "미선나무가 특별한 이유는?", o: ["꽃이 파란색이라", "세계에서 우리나라에만 있는 1속 1종 식물이라", "물속에서 자라서"], a: 1 }, { q: "미선나무 열매의 모양은?", o: ["둥근 공 모양", "부채 모양", "별 모양"], a: 1 }, { q: "미선나무 꽃의 색깔은?", o: ["노란색", "빨간색", "흰색"], a: 2 }, { q: "미선나무가 주로 자라는 곳은?", o: ["바닷가 모래밭", "충청북도 석회암 지대", "높은 산 꼭대기"], a: 1 }, { q: "미선나무처럼 우리나라에만 있는 식물을 무엇이라 할까?", o: ["외래 식물", "한국 특산 식물", "귀화 식물"], a: 1 }] },
+            "노랑무늬붓꽃": { id: 81, icon: "🌼", isCaught: false, isBoss: true, isDungeonBoss: true, habitat: "던전", look: "노란 꽃잎에 보라 무늬", move: "씨앗이 바람과 물에 퍼짐", trait: "한라산 고지대에만 자라는 멸종위기 1급 식물로, 노란 꽃잎에 보라색 무늬가 아름답습니다.", q: [{ q: "노랑무늬붓꽃이 자라는 곳은?", o: ["서울 도심", "한라산 고지대", "바닷속"], a: 1 }, { q: "노랑무늬붓꽃의 꽃 색깔은?", o: ["파란 꽃잎에 흰 무늬", "노란 꽃잎에 보라 무늬", "빨간 꽃잎에 노란 무늬"], a: 1 }, { q: "노랑무늬붓꽃은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 0 }, { q: "노랑무늬붓꽃이 속하는 과는?", o: ["장미과", "붓꽃과", "국화과"], a: 1 }, { q: "노랑무늬붓꽃이 줄어드는 이유는?", o: ["물이 너무 많아서", "기후 변화와 서식지 파괴, 불법 채취 때문에", "천적이 많아서"], a: 1 }] },
+            "제비동자꽃": { id: 82, icon: "🌺", isCaught: false, isBoss: true, isDungeonBoss: true, habitat: "던전", look: "제비 꼬리 같은 빨간 꽃잎", move: "씨앗이 바람에 날아 퍼짐", trait: "멸종위기 2급으로 고산 습지에 자라며, 꽃잎이 제비 꼬리처럼 깊게 갈라집니다.", q: [{ q: "제비동자꽃의 꽃잎 모양은?", o: ["둥근 원 모양", "제비 꼬리처럼 깊게 갈라진 모양", "별 모양"], a: 1 }, { q: "제비동자꽃이 자라는 환경은?", o: ["따뜻한 사막", "고산 습지와 냇가", "깊은 바닷속"], a: 1 }, { q: "제비동자꽃 꽃의 색깔은?", o: ["파란색", "흰색", "빨간색"], a: 2 }, { q: "제비동자꽃은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "제비동자꽃이 줄어드는 주된 이유는?", o: ["씨앗이 없어서", "습지 개발과 기후 변화로 서식지가 파괴되어서", "꽃이 없어서"], a: 1 }] },
+            "대청부채": { id: 83, icon: "🌾", isCaught: false, isBoss: true, isDungeonBoss: true, habitat: "던전", look: "부채 모양 잎, 보라 점박이 꽃", move: "씨앗이 바람에 날아 퍼짐", trait: "인천 대청도에서만 자라는 한국 특산 붓꽃과 식물로 멸종위기 2급입니다.", q: [{ q: "대청부채가 자라는 특별한 곳은?", o: ["제주도", "인천 대청도", "독도"], a: 1 }, { q: "대청부채 잎의 모양은?", o: ["뾰족한 침 모양", "부채처럼 납작하게 펼쳐진 모양", "둥근 하트 모양"], a: 1 }, { q: "대청부채의 꽃 색깔은?", o: ["빨간색", "노란색", "보라색 점이 있는 연보라색"], a: 2 }, { q: "대청부채는 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "대청부채처럼 특정 섬에서만 사는 식물을?", o: ["외래 식물", "섬 특산 식물", "귀화 식물"], a: 1 }] },
+            "섬개야광나무": { id: 84, icon: "🌳", isCaught: false, isBoss: true, isDungeonBoss: true, habitat: "던전", look: "흰 꽃과 빨간 열매 덤불", move: "새가 열매를 먹고 씨앗을 퍼뜨림", trait: "울릉도에서만 자라는 한국 특산 멸종위기 2급 식물로, 흰 꽃과 빨간 열매가 특징입니다.", q: [{ q: "섬개야광나무가 자라는 곳은?", o: ["제주도 한라산", "울릉도", "독도"], a: 1 }, { q: "섬개야광나무 열매의 색깔은?", o: ["파란색", "노란색", "빨간색"], a: 2 }, { q: "섬개야광나무 씨앗을 퍼뜨리는 것은?", o: ["바람", "새가 열매를 먹고 퍼뜨림", "물"], a: 1 }, { q: "섬개야광나무는 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "섬개야광나무처럼 울릉도에만 사는 식물을?", o: ["외래 식물", "울릉도 특산 식물", "귀화 식물"], a: 1 }] },
+            // ══ 맵 보스 희귀종 ══
+            "금호선인장": { id: 85, icon: "🌵", isCaught: false, isBoss: true, habitat: "사막", look: "둥근 공 모양 몸통, 날카로운 가시", move: "새가 열매를 먹고 씨앗을 퍼뜨림", trait: "멕시코 원산 선인장으로 몸통에 물을 저장합니다. 국내 관상용으로 들여왔으나 자생지에서는 멸종 위기에 처해 있습니다.", q: [{ q: "선인장이 사막에서 살아남는 비결은?", o: ["잎에 물을 저장한다", "줄기에 물을 저장한다", "뿌리에만 물을 저장한다"], a: 1 }, { q: "선인장의 가시는 원래 무엇이 변한 것일까?", o: ["줄기", "잎", "뿌리"], a: 1 }, { q: "선인장은 어느 기후에 잘 적응한 식물일까?", o: ["열대 우림", "건조한 사막", "극지방"], a: 1 }, { q: "금호선인장 씨앗을 퍼뜨리는 방법은?", o: ["바람", "새가 먹고 배설", "물"], a: 1 }, { q: "선인장 줄기 속 물 저장 조직은?", o: ["형성층", "유조직(저수조직)", "표피"], a: 1 }] },
+            "한계령풀": { id: 86, icon: "🌿", isCaught: false, isBoss: true, habitat: "극지", look: "넓은 초록 잎, 작고 노란 꽃", move: "씨앗이 바람에 날아 퍼짐", trait: "설악산 한계령에서 처음 발견된 한국 특산식물로 멸종위기 2급입니다. 이른 봄 눈 녹은 자리에서 노란 꽃을 피웁니다.", q: [{ q: "한계령풀이 처음 발견된 곳은?", o: ["지리산", "설악산 한계령", "한라산"], a: 1 }, { q: "한계령풀은 언제 꽃을 피울까?", o: ["한여름", "이른 봄 눈 녹은 자리", "늦가을"], a: 1 }, { q: "한계령풀의 꽃 색깔은?", o: ["흰색", "보라색", "노란색"], a: 2 }, { q: "한계령풀은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "한계령풀처럼 우리나라에만 있는 식물을?", o: ["외래 식물", "한국 특산 식물", "귀화 식물"], a: 1 }] },
+            "자주땅귀개": { id: 87, icon: "🌸", isCaught: false, isBoss: true, habitat: "식충식물원", look: "자주빛 작은 꽃, 땅속에 포충낭", move: "씨앗이 물에 떠서 퍼짐", trait: "통발과의 식충식물로 땅속 작은 주머니(포충낭)로 토양 속 미소동물을 잡아 영양분을 얻습니다. 멸종위기 2급.", q: [{ q: "자주땅귀개가 먹이를 잡는 곳은?", o: ["꽃잎 위", "땅속 포충낭", "줄기에 붙은 털"], a: 1 }, { q: "자주땅귀개는 어느 과 식물일까?", o: ["파리지옥과", "통발과", "국화과"], a: 1 }, { q: "자주땅귀개 꽃의 색깔은?", o: ["흰색", "노란색", "자주색"], a: 2 }, { q: "자주땅귀개가 식충식물인 이유는?", o: ["물속에 살아서", "질소가 부족한 땅에서 살아 곤충으로 보충해서", "꽃이 예뻐서"], a: 1 }, { q: "자주땅귀개는 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }] },
+            "나도풍란": { id: 88, icon: "🌺", isCaught: false, isBoss: true, habitat: "바닷가", look: "납작한 공기 뿌리, 흰 꽃잎에 붉은 입술", move: "씨앗이 바람에 날려 퍼짐", trait: "제주도·남해안 바위나 나무에 붙어 자라는 착생 난초로 멸종위기 1급입니다. 봄에 향기로운 흰 꽃을 피웁니다.", q: [{ q: "나도풍란이 사는 방법은?", o: ["땅에 뿌리를 내리고 삶", "바위나 나무에 붙어 삶(착생)", "물속에 잠겨 삶"], a: 1 }, { q: "나도풍란은 어디서 주로 볼 수 있을까?", o: ["강원도 설악산", "제주도와 남해안", "경기도 도심"], a: 1 }, { q: "나도풍란 꽃의 특징은?", o: ["파란 꽃잎에 노란 반점", "흰 꽃잎에 붉은 입술꽃잎", "노란 꽃잎에 보라 줄무늬"], a: 1 }, { q: "나도풍란은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 0 }, { q: "나도풍란의 뿌리는 무엇을 흡수할까?", o: ["토양 속 영양분", "공기 중 수분과 산소", "물속 미네랄"], a: 1 }] },
+            "매화마름": { id: 89, icon: "🌼", isCaught: false, isBoss: true, habitat: "들판", look: "물 위에 뜨는 흰 꽃, 실처럼 가는 잎", move: "씨앗이 물에 떠서 퍼짐", trait: "논밭 주변 물웅덩이에 자라는 멸종위기 2급 식물로, 봄에 흰 꽃을 피웁니다. 농약과 개발로 급격히 줄어들고 있습니다.", q: [{ q: "매화마름이 사는 곳은?", o: ["높은 산 정상", "논밭 주변 물웅덩이", "깊은 바닷속"], a: 1 }, { q: "매화마름 꽃의 색깔은?", o: ["노란색", "파란색", "흰색"], a: 2 }, { q: "매화마름이 씨앗을 퍼뜨리는 방법은?", o: ["바람", "동물 털에 붙어", "물에 떠서"], a: 2 }, { q: "매화마름은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "매화마름이 줄어드는 주된 이유는?", o: ["천적이 많아서", "농약 사용과 서식지 개발로", "씨앗이 없어서"], a: 1 }] }
         };
         const fullFileMap = {
             "돼지풀": "ragweed.png", "단풍잎돼지풀": "glant_ragweed.png", "가시박": "bur_cucumber.png",
@@ -923,7 +1056,12 @@
             "소나무": "pine.png", "단풍나무": "maple.png", "고사리": "fern.png", "참나무": "oak.png",
             "은행나무": "ginkgo.png", "벚나무": "cherry.png", "떡갈나무": "deokcal.png", "산철쭉": "azalea.png",
             "도꼬마리": "cocklebur.png", "생이가래": "salvinia.png", "무궁화": "hibiscus.png", "진달래": "azalea2.png", "감나무": "persimmon.png", "대나무": "bamboo.png", "옥수수": "corn.png", "구상나무": "koreafir.png", "광릉요강꽃": "cyprpedium.png", "한란": "coelogyne.png",
-            "가시연꽃": "gorseonflower.png", "물부추": "isoetes.png", "풍란": "neofinetia.png"
+            "가시연꽃": "gorseonflower.png", "물부추": "isoetes.png", "풍란": "neofinetia.png",
+            "미선나무": "miseon.png", "노랑무늬붓꽃": "yellowiris.png", "제비동자꽃": "campion.png",
+            "대청부채": "daecheongfan.png", "섬개야광나무": "ulleungcotoneaster.png",
+            "금호선인장": "geumho.png", "한계령풀": "hangyetyeong.png",
+            "자주땅귀개": "utricularia.png", "나도풍란": "nadopungran.png",
+            "매화마름": "maehwamarum.png"
         };
 
         const badgeDB = {
@@ -946,6 +1084,7 @@
             "explorer":   { icon: "🗺️", name: "세계 식물 탐구자", check: () => ['garden','underground','pond','desert','polar','sea','deepsea','jungle','carnivore'].every(m => localStorage.getItem('visited_'+m)) },
             "invasive_hunter": { icon: "🚨", name: "교란종 감시단", check: () => ["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"].every(n => animalDB[n]?.isCaught) },
             "perfectbattle": { icon: "💯", name: "완벽한 탐구",  check: () => parseInt(localStorage.getItem('perfectBattle')||'0') >= 1 },
+            "dungeon_clear": { icon: "🏆", name: "전설의 탐구자", check: () => earnedBadges.includes('dungeon_clear') },
             "quiz50":     { icon: "📚", name: "퀴즈 박사",       check: () => parseInt(localStorage.getItem('quizCorrect')||'0') >= 50 },
             "lv5":        { icon: "⭐", name: "Lv.5 탐구자",     check: () => pLevel >= 5 }
         };
@@ -1271,52 +1410,125 @@
         // ════════════════════════════════════════════════════════
         //  퀘스트 시스템
         // ════════════════════════════════════════════════════════
+        const NPC_NAMES  = { garden:'농부 아저씨', pond:'낚시꾼 아저씨', underground:'잠수부 아저씨', desert:'탐험가', polar:'등산객', sea:'해양연구원', deepsea:'해양연구원', carnivore:'식물학자', jungle:'식물학자', hiddenMap:'환경부 레인저' };
+        const NPC_IMAGES = { garden:'static/npc_farmer.png', pond:'static/npc_fisher.png', underground:'static/npc_fisher.png', desert:'static/npc_explorer.png', polar:'static/npc_hiker.png', sea:'static/npc_marine.png', deepsea:'static/npc_marine.png', carnivore:'static/npc_botanist.png', jungle:'static/npc_botanist.png', hiddenMap:'static/npc_ranger.png' };
+
         const QUESTS = {
             garden: [
-                { id:'g1', label:'민들레 채집하기',       type:'catch', target:'민들레',   count:1, exp:150 },
-                { id:'g2', label:'들판 식물 5종 채집',    type:'catch_any', targets:["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수"], count:5, exp:300 },
-                { id:'g3', label:'해바라기 퀴즈 맞히기',  type:'quiz',  target:'해바라기',  count:1, exp:200 },
+                { id:'g1', label:'찍찍이 원료 — 도꼬마리 채집',
+                  story:'안녕하세요! 저는 신소재를 연구하는 연구소에 납품 중이에요. 찍찍이(벨크로)가 <b>도꼬마리 씨앗의 갈고리</b>에서 아이디어를 얻어 발명된 거 알고 있나요? 도꼬마리 1개만 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🎉 자연에서 아이디어를 얻어 발명하는 걸 <b>생체모방(바이오미미크리)</b>이라고 해요. 도꼬마리 → 벨크로처럼 자연이 최고의 선생님이랍니다!',
+                  type:'catch', target:'도꼬마리', count:1, exp:200, rewardItem:{'영양제':3} },
+                { id:'g2', label:'방수 우비 연구 — 연꽃 채집',
+                  story:'방수 소재 연구소에서 일하고 있어요! <b>연꽃 잎은 물방울이 굴러 떨어지는 방수 효과</b>가 있어요. 이 원리로 방수 우비를 만들려는데, 연꽃을 채집해다 줄 수 있어요?',
+                  rewardStory:'고마워요! 💧 연잎 표면의 미세한 돌기가 물을 튕겨내는 걸 <b>연잎 효과(Lotus Effect)</b>라고 해요. 실제로 방수 옷감·자동 세척 유리에 응용되고 있답니다!',
+                  type:'catch', target:'연꽃', count:1, exp:200, rewardItem:{'뜰채':3} },
+                { id:'g3', label:'해바라기 기름 연구 — 해바라기 채집',
+                  story:'식용유 연구소에서 일해요! <b>해바라기 씨앗</b>에서 짜낸 해바라기유는 올리브유처럼 건강에 좋은 기름이에요. 해바라기를 채집해다 줄 수 있어요?',
+                  rewardStory:'감사합니다! 🌻 해바라기유는 불포화지방산이 풍부해서 심장 건강에 좋아요. 씨앗 하나에서 이런 유용한 자원이 나온다니 식물은 정말 대단하죠!',
+                  type:'catch', target:'해바라기', count:1, exp:150, rewardItem:{'모종삽':5} },
             ],
             pond: [
-                { id:'p1', label:'연꽃 채집하기',         type:'catch', target:'연꽃',     count:1, exp:150 },
-                { id:'p2', label:'수생식물 4종 채집',     type:'catch_any', targets:["연꽃","수련","부레옥잠","개구리밥","갈대","물상추","마름","부들","창포","생이가래"], count:4, exp:300 },
-                { id:'p3', label:'마름 퀴즈 맞히기',      type:'quiz',  target:'마름',     count:1, exp:200 },
+                { id:'p1', label:'수질 정화 실험 — 부레옥잠 채집',
+                  story:'수질 정화 연구소에서 일해요! <b>부레옥잠</b>은 뿌리로 물속 오염 물질과 질소·인을 흡수해서 물을 깨끗하게 만들어요. 실험용으로 부레옥잠을 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 💧 부레옥잠은 하천 정화에 실제로 활용돼요. 하지만 번식력이 너무 강해 외래침입종이 되기도 해서 관리가 필요하답니다!',
+                  type:'catch', target:'부레옥잠', count:1, exp:200, rewardItem:{'뜰채':3} },
+                { id:'p2', label:'천연 돗자리 제작 — 갈대 채집',
+                  story:'전통 공예 연구소에서 일해요! 옛날부터 <b>갈대 줄기</b>로 돗자리, 지붕, 악기(갈대피리)를 만들어왔어요. 갈대를 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🌾 갈대는 인류가 오래전부터 활용해온 식물이에요. 갈대 피리 소리는 들어본 적 있나요? 자연 그대로의 악기랍니다!',
+                  type:'catch', target:'갈대', count:1, exp:150, rewardItem:{'관찰 노트':3} },
+                { id:'p3', label:'수생식물 4종 채집',
+                  story:'수생식물 표본집을 만들고 있어요! 연꽃·수련·마름·부들처럼 다양한 수생식물을 모아야 해요. 4종을 채집해다 줄 수 있어요?',
+                  rewardStory:'완벽해요! 📚 수생식물은 뿌리가 있는 위치에 따라 침수·부엽·부수·정수식물로 나뉘어요. 표본집에 잘 담아둘게요!',
+                  type:'catch_any', targets:["연꽃","수련","마름","부들","창포","생이가래","개구리밥","물상추"], count:4, exp:350, rewardItem:{'영양제':3} },
             ],
             underground: [
-                { id:'u1', label:'검정말 채집하기',       type:'catch', target:'검정말',   count:1, exp:150 },
-                { id:'u2', label:'물속 식물 전부 채집',   type:'catch_any', targets:["나사말","검정말","물수세미","붕어마름"], count:4, exp:400 },
+                { id:'u1', label:'천연 수세미 연구 — 물수세미 채집',
+                  story:'친환경 생활용품 연구소예요! <b>물수세미</b>는 잎이 빗 모양으로 갈라져 그물처럼 생겼어요. 천연 수세미 소재로 연구 중인데 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🧹 물수세미의 섬세한 잎 구조는 세균막을 물리적으로 제거하기에 딱 좋아요. 플라스틱 수세미 대신 천연 소재를 쓰면 환경에도 좋답니다!',
+                  type:'catch', target:'물수세미', count:1, exp:200, rewardItem:{'뜰채':3} },
+                { id:'u2', label:'수질 지표 조사 — 물속 식물 전부 채집',
+                  story:'환경 모니터링 팀이에요! <b>침수식물의 종류</b>로 물의 오염도를 알 수 있어요. 나사말·검정말·물수세미·붕어마름 4종을 모두 채집해다 주세요!',
+                  rewardStory:'완벽해요! 🔬 수생식물이 다양하게 사는 물은 깨끗하다는 증거예요. 반대로 오염된 물에는 특정 식물만 살아요. 식물이 환경 지표가 된답니다!',
+                  type:'catch_any', targets:["나사말","검정말","물수세미","붕어마름"], count:4, exp:450, rewardItem:{'관찰 노트':5} },
             ],
             desert: [
-                { id:'d1', label:'선인장 채집하기',       type:'catch', target:'선인장',   count:1, exp:150 },
-                { id:'d2', label:'사막 식물 3종 채집',    type:'catch_any', targets:["선인장","알로에","바오바브 나무"], count:3, exp:350 },
+                { id:'d1', label:'화장품 원료 연구 — 알로에 채집',
+                  story:'화장품 연구소에서 일해요! <b>알로에 잎 속 투명한 젤</b>은 피부 보습과 화상 치료에 탁월해요. 선크림, 로션에도 들어간답니다. 알로에를 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 💆 알로에 젤의 주성분 아세만난은 염증을 줄이고 상처를 빨리 낫게 해요. 식물이 의약품과 화장품 원료가 된다니 신기하죠?',
+                  type:'catch', target:'알로에', count:1, exp:200, rewardItem:{'영양제':4} },
+                { id:'d2', label:'물 저장 구조 연구 — 사막 식물 3종',
+                  story:'건축 연구소에서 물 절약 건물을 설계 중이에요! 선인장·알로에·바오바브처럼 <b>물을 저장하는 식물의 구조</b>를 건물 설계에 응용하려 해요. 3종을 채집해다 줄 수 있어요?',
+                  rewardStory:'완벽해요! 🏗️ 선인장의 주름진 몸통은 물이 차면 팽창하는 구조예요. 이 원리로 물 탱크 건물을 설계한 건축가도 있답니다!',
+                  type:'catch_any', targets:["선인장","알로에","바오바브 나무"], count:3, exp:400, rewardItem:{'모종삽':5,'영양제':2} },
             ],
             polar: [
-                { id:'po1', label:'구상나무 채집하기',    type:'catch', target:'구상나무', count:1, exp:200 },
-                { id:'po2', label:'고산 식물 3종 채집',   type:'catch_any', targets:["눈향나무","한라솜다리","주목","구상나무"], count:3, exp:350 },
+                { id:'po1', label:'크리스마스트리 원조 탐구 — 구상나무 채집',
+                  story:'산림 연구소에서 일해요! 전 세계 크리스마스트리의 원조가 <b>우리나라 구상나무</b>라는 거 알고 있나요? 지금은 기후변화로 위기에 처해 있어요. 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🎄 구상나무(Abies koreana)는 1900년대 초 서양에 소개된 후 전 세계에서 크리스마스트리로 재배돼요. 원산지인 우리나라 산에서는 오히려 사라지고 있어요!',
+                  type:'catch', target:'구상나무', count:1, exp:250, rewardItem:{'영양제':4} },
+                { id:'po2', label:'천연 보온재 연구 — 이끼 채집',
+                  story:'친환경 소재 연구소예요! <b>이끼</b>는 공기층을 품어 뛰어난 보온·방음 효과가 있어요. 친환경 벽 단열재로 연구 중인데 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🌿 이끼 벽(Moss Wall)은 도시 빌딩에 실제로 설치돼요. 보온·방음·공기 정화까지 한 번에! 플라스틱 단열재보다 훨씬 친환경적이랍니다!',
+                  type:'catch', target:'이끼', count:1, exp:200, rewardItem:{'관찰 노트':3} },
             ],
             sea: [
-                { id:'s1', label:'해당화 채집하기',       type:'catch', target:'해당화',   count:1, exp:150 },
-                { id:'s2', label:'바닷가 식물 3종 채집',  type:'catch_any', targets:["해당화","갯메꽃","순비기나무","퉁퉁마디","나문재"], count:3, exp:300 },
-                { id:'s3', label:'퉁퉁마디 퀴즈 맞히기', type:'quiz',  target:'퉁퉁마디', count:1, exp:200 },
+                { id:'s1', label:'해안 모래 고정 — 순비기나무 채집',
+                  story:'해안 복원 프로젝트 팀이에요! <b>순비기나무</b>는 뿌리로 모래를 붙잡아 바람에 모래가 날리는 걸 막아줘요. 해안사구 복원에 꼭 필요한 식물이랍니다. 채집해다 줄 수 있어요?',
+                  rewardStory:'고마워요! 🏖️ 해안사구를 지키는 식물들이 없으면 모래가 내륙으로 밀려들어와요. 식물이 자연 방어벽 역할을 하는 거예요!',
+                  type:'catch', target:'순비기나무', count:1, exp:200, rewardItem:{'모종삽':4} },
+                { id:'s2', label:'천연 소금 연구 — 퉁퉁마디 채집',
+                  story:'건강식품 연구소예요! <b>퉁퉁마디(함초)</b>는 줄기에 소금기를 저장하는 특이한 식물이에요. 천연 소금과 건강 보조 식품 원료로 각광받고 있어요. 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🧂 퉁퉁마디는 혈압 조절에 도움이 되는 미네랄이 풍부해요. 갯벌 식물이 건강식품 원료가 된다니 신기하죠?',
+                  type:'catch', target:'퉁퉁마디', count:1, exp:200, rewardItem:{'관찰 노트':3} },
             ],
             deepsea: [
-                { id:'t1', label:'야자나무 채집하기',     type:'catch', target:'야자나무', count:1, exp:150 },
-                { id:'t2', label:'열대 식물 3종 채집',    type:'catch_any', targets:["야자나무","열대 수련","바나나","맹그로브"], count:3, exp:350 },
+                { id:'t1', label:'친환경 섬유 연구 — 바나나 채집',
+                  story:'친환경 패션 연구소예요! <b>바나나 줄기의 섬유</b>로 옷감을 만들 수 있어요. 바나나 섬유는 가볍고 강하며 생분해가 돼서 플라스틱 섬유를 대체할 수 있답니다. 채집해줄 수 있어요?',
+                  rewardStory:'감사해요! 👕 바나나 섬유 옷은 이미 시장에 나와 있어요! 필리핀 전통 옷감 "피냐"도 바나나과 식물 섬유로 만들어요. 먹고 입고 — 바나나 최고!',
+                  type:'catch', target:'바나나', count:1, exp:200, rewardItem:{'영양제':3} },
+                { id:'t2', label:'해안 생태 복원 — 맹그로브 채집',
+                  story:'해양 생태 복원 팀이에요! <b>맹그로브 숲</b>은 어류·새우의 산란지이자 태풍으로부터 해안을 보호해요. 탄소 흡수 능력도 일반 숲의 4배! 채집해다 줄 수 있어요?',
+                  rewardStory:'완벽해요! 🌊 맹그로브를 심는 것만으로 해안 침식을 막고 탄소도 줄일 수 있어요. 지금 전 세계에서 맹그로브 복원 프로젝트가 진행 중이랍니다!',
+                  type:'catch', target:'맹그로브', count:1, exp:250, rewardItem:{'뜰채':3,'영양제':2} },
             ],
             carnivore: [
-                { id:'c1', label:'파리지옥 채집하기',     type:'catch', target:'파리지옥', count:1, exp:150 },
-                { id:'c2', label:'식충식물 전부 채집',    type:'catch_any', targets:["파리지옥","끈끈이주걱","네펜데스","통발"], count:4, exp:500 },
-                { id:'c3', label:'네펜데스 퀴즈 맞히기',  type:'quiz',  target:'네펜데스', count:1, exp:200 },
-            ],
-            hiddenMap: [
-                { id:'h1', label:'교란 식물 3종 채집',    type:'catch_any', targets:["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"], count:3, exp:400 },
-                { id:'h2', label:'교란 식물 전부 채집',   type:'catch_any', targets:["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"], count:6, exp:800 },
-                { id:'h3', label:'돼지풀 퀴즈 맞히기',    type:'quiz',  target:'돼지풀',   count:1, exp:250 },
+                { id:'c1', label:'생체모방 로봇 연구 — 파리지옥 채집',
+                  story:'로봇공학 연구소예요! <b>파리지옥</b>의 잎이 0.1초 만에 닫히는 원리를 로봇 집게에 적용하려 해요. 빠른 반응 구조를 연구 중이에요. 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🤖 파리지옥의 원리로 만든 소형 로봇은 물속에서 먹이를 잡는 생물을 모방해요. 식물이 최첨단 로봇의 선생님이 된다니 놀랍죠?',
+                  type:'catch', target:'파리지옥', count:1, exp:200, rewardItem:{'영양제':3} },
+                { id:'c2', label:'천연 접착제 연구 — 끈끈이주걱 채집',
+                  story:'접착제 연구소예요! <b>끈끈이주걱의 점액</b>은 곤충을 붙잡을 만큼 강력하면서도 부드러운 특성이 있어요. 이 점액의 단백질 구조를 의료용 접착제에 응용하려 해요!',
+                  rewardStory:'감사해요! 🩺 끈끈이주걱 점액은 수술 후 상처를 붙이는 의료용 접착제 연구에 활용돼요. 독성이 없고 생분해가 되는 게 장점이랍니다!',
+                  type:'catch', target:'끈끈이주걱', count:1, exp:200, rewardItem:{'관찰 노트':4} },
+                { id:'c3', label:'식충식물 전부 채집',
+                  story:'식충식물 박물관을 만들고 있어요! 파리지옥·끈끈이주걱·네펜데스·통발 — 4종을 모두 채집해다 줄 수 있어요? 전시 표본이 필요해요!',
+                  rewardStory:'완벽해요! 🏛️ 식충식물들은 질소가 부족한 땅에서 곤충을 잡아 영양분을 보충해요. 각자 다른 방법으로 곤충을 잡는 지혜가 정말 대단하죠!',
+                  type:'catch_any', targets:["파리지옥","끈끈이주걱","네펜데스","통발"], count:4, exp:500, rewardItem:{'전문 채집도구':1} },
             ],
             jungle: [
-                { id:'j1', label:'소나무 채집하기',       type:'catch', target:'소나무',   count:1, exp:150 },
-                { id:'j2', label:'숲 식물 6종 채집',      type:'catch_any', targets:["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"], count:6, exp:400 },
-                { id:'j3', label:'은행나무 퀴즈 맞히기',  type:'quiz',  target:'은행나무', count:1, exp:200 },
+                { id:'j1', label:'친환경 빨대 제작 — 대나무 채집',
+                  story:'친환경 제품 회사예요! <b>대나무</b>로 만든 빨대·칫솔·컵은 플라스틱을 대체할 수 있어요. 대나무는 1년에 1미터씩 자라는 엄청난 성장 속도도 자랑이에요! 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🎋 대나무 제품은 이미 전 세계에서 팔리고 있어요. 플라스틱 빨대 대신 대나무 빨대를 쓰면 바다 생물을 지킬 수 있답니다!',
+                  type:'catch', target:'대나무', count:1, exp:200, rewardItem:{'모종삽':4} },
+                { id:'j2', label:'혈액순환 연구 — 은행나무 채집',
+                  story:'한방 의약 연구소예요! <b>은행나무 잎 추출물</b>은 혈액순환을 돕는 약에 쓰여요. 전 세계에서 많이 팔리는 건강보조제 성분이랍니다. 은행나무를 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 💊 은행나무 추출물(징코 빌로바)은 기억력·집중력 향상에도 도움이 된다고 알려져 있어요. 수억 년을 살아온 나무의 지혜가 담겨 있답니다!',
+                  type:'catch', target:'은행나무', count:1, exp:200, rewardItem:{'영양제':4} },
+                { id:'j3', label:'숲 식물 6종 채집',
+                  story:'생태 교육 연구소에서 숲 도감을 만들고 있어요! 소나무·단풍나무·고사리·참나무·벚나무·감나무 등 6종을 채집해다 줄 수 있어요?',
+                  rewardStory:'훌륭해요! 🌲 숲속 식물들은 서로 뿌리와 균사로 연결돼 영양분을 나누는 "균근 네트워크"를 이루고 있어요. 숲은 살아있는 하나의 생명체랍니다!',
+                  type:'catch_any', targets:["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"], count:6, exp:400, rewardItem:{'관찰 노트':5} },
+            ],
+            hiddenMap: [
+                { id:'h1', label:'생태 교란 식물 조사 — 3종 채집',
+                  story:'⚠️ 환경부 레인저예요! 생태계 교란 식물은 외래에서 들어와 토종 식물을 밀어내고 있어요. 실태 조사를 위해 3종을 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🌿 채집 데이터를 환경부에 전달했어요. 여러분 같은 시민 탐구자의 조사가 생태계 보호에 큰 힘이 된답니다!',
+                  type:'catch_any', targets:["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"], count:3, exp:400, rewardItem:{'관찰 노트':5} },
+                { id:'h2', label:'교란 식물 전부 퇴치 — 6종 채집',
+                  story:'⚠️ 생태계 교란 식물 6종을 전부 채집해서 퇴치 작전에 참여해줄 수 있어요? 이 식물들이 없어지면 토종 식물들이 돌아올 수 있어요!',
+                  rewardStory:'🏆 대단해요! 생태계 교란 식물 6종 퇴치 완료! 덕분에 이 구역의 토종 식물들이 숨 쉴 공간이 생겼어요. 진정한 환경 탐구자예요!',
+                  type:'catch_any', targets:["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"], count:6, exp:800, rewardItem:{'전문 채집도구':1,'영양제':5} },
             ],
         };
 
@@ -1397,7 +1609,17 @@
             completedQuests.add(q.id);
             saveQuestState();
             gainExp(q.exp);
-            showQuestToast(`🎉 퀘스트 완료!<br><span style="font-size:0.8em">${q.label}</span><br>+${q.exp} EXP 획득!`);
+            // 아이템 보상
+            if (q.rewardItem) {
+                Object.entries(q.rewardItem).forEach(([item, cnt]) => {
+                    if (inventory[item] !== undefined) inventory[item] += cnt;
+                });
+                saveGame();
+            }
+            const itemText = q.rewardItem
+                ? '<br>' + Object.entries(q.rewardItem).map(([k,v])=>`${k} ×${v}`).join(' · ')
+                : '';
+            showQuestToast(`🎉 퀘스트 완료!<br><span style="font-size:0.8em">${q.label}</span><br>+${q.exp} EXP${itemText}`);
             renderQuestPanel();
         }
 
@@ -1609,6 +1831,10 @@
                 d.className = 'tile ' + cls;
                 d.style.cssText = `position:absolute;left:${vx.toFixed(3)}%;top:${vy.toFixed(3)}%;width:${tw.toFixed(3)}%;height:${tw.toFixed(3)}%;`;
                 if (emoji) d.innerText = emoji;
+                if (cls === 'tile-npc' && mapName !== 'lab') {
+                    d.style.cursor = 'pointer';
+                    d.onclick = (e) => { e.stopPropagation(); interactNPC(); };
+                }
                 fg.appendChild(d);
             });
         }
@@ -1768,8 +1994,32 @@
 
         let curMap = lab;
 
+        // NPC 타일(21) 배치 — 각 맵 접근 가능한 위치
+        garden[8][15] = 21;
+        pond[8][15] = 21;
+        underground[4][11] = 21;
+        desert[8][15] = 21;
+        polar[8][15] = 21;
+        sea[8][15] = 21;
+        deepsea[8][15] = 21;
+        carnivore[8][15] = 21;
+        jungle[8][15] = 21;
+        hiddenMap[8][11] = 21;
+
+        function getPlayerTitle() {
+            const caught = Object.values(animalDB).filter(d => d.isCaught && !d.isDungeonBoss).length;
+            if (earnedBadges.includes('dungeon_clear')) return '🏆전설의 탐구자';
+            if (Object.values(animalDB).every(d => d.isCaught))  return '🌟완전한 식물 박사';
+            if (caught >= 50 || pLevel >= 15) return '👑식물 박사';
+            if (caught >= 35 || pLevel >= 10) return '🔬식물 연구원';
+            if (caught >= 20 || pLevel >= 7)  return '🌿숙련 탐구자';
+            if (caught >= 10 || pLevel >= 4)  return '🌱탐구자';
+            return '🐣초보 탐구자';
+        }
+
         function updatePlayerUI() {
-            document.getElementById('player-name-level').innerText = `${playerName} Lv.${pLevel}`; 
+            const title = getPlayerTitle();
+            document.getElementById('player-name-level').innerText = `${playerName} Lv.${pLevel} [${title}]`;
             document.getElementById('player-exp').style.width = `${(pExp / maxExp) * 100}%`;
         }
         function giveLevelUpReward(lv) {
@@ -1814,6 +2064,7 @@
             grid.style.height = (MAP_H / VIEW * 100) + '%';
             const bgMap = { garden: '#d2b48c', pond: '#60a5fa', desert: '#fcd34d', polar: '#f0fdfa', lab: '#94a3b8', underground: '#3e2723', sea: '#1a237e', deepsea: '#04072e', carnivore: '#1a3d1a', jungle: '#14532d', hiddenMap: '#450a0a' };
             document.getElementById('map-bg').style.backgroundColor = bgMap[mapName];
+            document.querySelector('.map-screen').dataset.map = mapName;
             const cls = ['tile-dirt', 'tile-grass', 'tile-flower', 'tile-tree', 'tile-school', 'tile-door', 'tile-water', 'tile-lilypad', 'tile-bridge', 'tile-wetgrass', 'tile-portal', 'tile-rock', 'tile-sand', 'tile-cactus', 'tile-snow', 'tile-snowtree', 'tile-igloo', 'tile-ice', 'tile-lab-floor', 'tile-wall', 'tile-desk', 'tile-npc', 'tile-board', 'tile-hole', 'tile-deepdirt', 'tile-root', 'tile-ladder', 'tile-mud', 'tile-seaweed', 'tile-deepsea', 'tile-jfloor', 'tile-jtree', 'tile-tropfloor', 'tile-troptree', 'tile-invfloor', 'tile-invplant'];
             // 전경 레이어(플레이어 앞에 그려야 할 타일) 인덱스
             const FG_TILES = new Set([3, 11, 13, 15, 16, 21, 31]); // tree, rock, cactus, snowtree, igloo, npc, jtree
@@ -1892,6 +2143,15 @@
                 }, 400);
                 return;
             }
+            // NPC 타일: 이동 차단 + 방향 전환 + 하단 인사 메시지
+            if (t === 21 && mapName !== 'lab') {
+                charDir = dy < 0 ? 3 : (dy > 0 ? 0 : (dx > 0 ? 1 : 2));
+                setPlayerFrame(0, charDir);
+                const _hints = NPC_HINTS[mapName] || [];
+                const _hint = (_hints[Math.floor(Math.random() * _hints.length)] || '').replace(/^.+?:\s?/, '');
+                msg(`💬 <b>${NPC_NAMES[mapName]||'NPC'}</b>: ${_hint} <span style="color:#94a3b8;font-size:0.85em">(클릭하면 퀘스트 확인)</span>`);
+                return;
+            }
             if ([3, 4, 11, 16, 19, 22, 31].includes(t)) return;
                         if (t === 6 && mapName !== 'underground' && !(animalDB["연꽃"]?.isCaught)) {
                 msg("물이 너무 깊어! '연꽃'을 발견하면 수생식물 조사 구역으로 들어갈 수 있을 것 같아.");
@@ -1928,6 +2188,154 @@
                 }
             }
             requestAnimationFrame(animStep);
+        }
+
+        const NPC_HINTS = {
+            garden:    ["👩‍🌾 농부 아줌마: 안녕, 꼬마 탐구자! <b>민들레·강아지풀·토끼풀</b>은 뿌리·줄기·잎이 확실한 <b>속씨식물</b>이란다!", "👩‍🌾 농부 아줌마: <b>도꼬마리</b>는 씨앗에 갈고리가 있어서 동물 털에 붙어 퍼져 — 이걸 '동물 전파'라고 해!", "👩‍🌾 농부 아줌마: <b>해바라기</b> 꽃처럼 보이는 부분이 사실 수백 개의 작은 꽃의 집합이야!"],
+            pond:      ["🎣 낚시꾼 아저씨: 연꽃·수련은 물에 잎을 띄우는 <b>부엽식물</b>이야!", "🎣 낚시꾼 아저씨: <b>부레옥잠</b>은 줄기 속이 스펀지처럼 부풀어 물에 떠 — 이런 걸 <b>부수식물</b>이라고 해!", "🎣 낚시꾼 아저씨: <b>갈대·부들</b>은 뿌리는 물속, 줄기·잎은 물 위로 솟은 <b>정수식물</b>이야!"],
+            underground:["🎣 잠수부 아저씨: <b>검정말·나사말·물수세미</b>는 완전히 잠긴 <b>침수식물</b>이야!", "🎣 잠수부 아저씨: <b>나사말</b> 잎은 나선형으로 꼬여서 이름이 나사말이래!", "🎣 잠수부 아저씨: <b>물부추</b>는 도롱뇽이 사는 맑은 물에서만 볼 수 있는 희귀식물이야!"],
+            desert:    ["🗺️ 탐험가 씨: <b>선인장</b>은 줄기에 물을 저장하고 잎이 가시로 변해 수분 증발을 막아!", "🗺️ 탐험가 씨: <b>알로에</b> 잎 속 젤이 화상·피부 치료에 쓰여!", "🗺️ 탐험가 씨: <b>바오바브 나무</b>는 줄기 자체가 거대한 물탱크야!"],
+            polar:     ["🏔️ 등산객 씨: <b>눈향나무</b>는 강풍을 피해 땅에 납작하게 붙어서 자라!", "🏔️ 등산객 씨: <b>구상나무</b>는 한라산·지리산에만 사는 <b>한국 특산식물</b>!", "🏔️ 등산객 씨: <b>주목</b>은 수천 년을 사는 장수 나무야!"],
+            sea:       ["🌊 해양연구원: <b>염생식물</b>들은 소금기 많은 땅에서도 살 수 있게 특별 적응했어!", "🌊 해양연구원: <b>풍란</b>은 나무나 바위에 붙어 사는 <b>착생식물</b>이야!", "🌊 해양연구원: <b>순비기나무</b>는 모래밭에서 뿌리로 모래를 붙잡아 해안선을 지켜!"],
+            deepsea:   ["🤿 해양연구원: 열대 식물들은 대부분 잎이 크고 두꺼워! 강한 햇빛을 최대 활용!", "🤿 해양연구원: <b>한란</b>은 제주도 깊은 숲에서만 사는 멸종위기 난초야!", "🤿 해양연구원: <b>맹그로브</b>는 뿌리가 물 위로 솟아 '호흡근'으로 산소를 흡수해!"],
+            carnivore: ["🌿 식물학자: 식충식물들은 곤충을 잡아먹어 부족한 <b>질소</b>를 보충해!", "🌿 식물학자: <b>파리지옥</b>의 잎은 0.1초 만에 '딱!' 닫혀!", "🌿 식물학자: <b>네펜데스</b>는 주머니 속 소화액으로 벌레를 녹인단다!"],
+            jungle:    ["🌿 식물학자: <b>광릉요강꽃</b>은 국내에 500개체도 안 남은 멸종위기 1급이야!", "🌿 식물학자: 숲속 식물들은 균사로 연결돼 영양분을 나눠 — '<b>균근 네트워크</b>'야!", "🌿 식물학자: <b>이끼</b>는 뿌리·줄기·잎의 구별이 없는 <b>선태식물</b>이야!"],
+            hiddenMap: ["🌲 환경부 레인저: ⚠️ 이곳 식물들은 외래에서 들어와 우리 생태계를 위협해!", "🌲 환경부 레인저: <b>돼지풀</b> 꽃가루는 심한 알레르기를 일으켜! 번식력이 엄청나지.", "🌲 환경부 레인저: 생태계 교란 식물 발견 시 '외래생물신고센터' 앱으로 신고해줘!"],
+        };
+
+        function interactNPC() {
+            stopAllMovement();
+            locked = true;
+
+            const qs = QUESTS[mapName] || [];
+
+            // NPC에게 말 걸었을 때 — 완료 가능한 퀘스트 우선 처리
+            const readyQuests = qs.filter(q => {
+                if (completedQuests.has(q.id)) return false;
+                if (q.type === 'catch')     return !!animalDB[q.target]?.isCaught;
+                if (q.type === 'catch_any') return (q.targets||[]).filter(n=>animalDB[n]?.isCaught).length >= q.count;
+                return false;
+            });
+
+            if (readyQuests.length > 0) {
+                // 보상 대화창 먼저 표시
+                const q = readyQuests[0];
+                openNPCDialog(
+                    q.rewardStory + `<br><br>🎁 <b>보상: +${q.exp} EXP` +
+                    (q.rewardItem ? ' · ' + Object.entries(q.rewardItem).map(([k,v])=>`${k} ×${v}`).join(', ') : '') + '</b>',
+                    true
+                );
+                setTimeout(() => {
+                    readyQuests.forEach(rq => completeQuest(rq));
+                }, 400);
+                return;
+            }
+
+            // 일반 힌트 + 퀘스트 목록 대화창
+            const hints = NPC_HINTS[mapName] || [];
+            const hint = hints[Math.floor(Math.random() * hints.length)] || '';
+            // 이름 앞 이모지 제거 (대화창에 별도 표시)
+            const cleanHint = hint.replace(/^[^\s:]+\s[^\s:]+:\s?/, '');
+            openNPCDialog(cleanHint, false);
+        }
+
+        function openNPCDialog(text, hideQuests) {
+            const overlay = document.getElementById('npc-dialog-overlay');
+            const img     = document.getElementById('npc-dialog-img');
+            const nameEl  = document.getElementById('npc-dialog-npcname');
+            const textEl  = document.getElementById('npc-dialog-text');
+            const questEl = document.getElementById('npc-dialog-quests');
+
+            img.src      = NPC_IMAGES[mapName] || '';
+            nameEl.textContent = NPC_NAMES[mapName] || 'NPC';
+            textEl.innerHTML   = text;
+
+            if (hideQuests) {
+                questEl.innerHTML = '';
+            } else {
+                renderNPCQuests(questEl);
+            }
+
+            overlay.classList.add('show');
+        }
+
+        function renderNPCQuests(el) {
+            const qs = QUESTS[mapName] || [];
+            if (qs.length === 0) { el.innerHTML = ''; return; }
+
+            const available = [], inprog = [], done = [];
+            qs.forEach(q => {
+                if (completedQuests.has(q.id)) { done.push(q); return; }
+                let cur = 0;
+                if (q.type === 'catch')     cur = animalDB[q.target]?.isCaught ? 1 : 0;
+                if (q.type === 'catch_any') cur = (q.targets||[]).filter(n=>animalDB[n]?.isCaught).length;
+                if (cur > 0) inprog.push({q, cur}); else available.push(q);
+            });
+
+            let html = '';
+            if (available.length > 0) {
+                html += `<div class="npc-quest-header available">💡 수행 가능한 퀘스트</div>`;
+                available.forEach(q => {
+                    html += `<div class="npc-quest-item" onclick="showQuestDetail('${q.id}')">
+                        <span class="npc-quest-arrow">▶</span>
+                        <span>${q.label}</span>
+                        <span class="npc-quest-exp">+${q.exp} EXP</span>
+                    </div>`;
+                });
+            }
+            if (inprog.length > 0) {
+                html += `<div class="npc-quest-header inprog" style="margin-top:6px">🔄 수행 중인 퀘스트</div>`;
+                inprog.forEach(({q, cur}) => {
+                    const total = q.type === 'catch' ? 1 : q.count;
+                    html += `<div class="npc-quest-item" onclick="showQuestDetail('${q.id}')">
+                        <span class="npc-quest-arrow">▶</span>
+                        <span>${q.label}</span>
+                        <span class="npc-quest-exp">${Math.min(cur,total)}/${total}</span>
+                    </div>`;
+                });
+            }
+            if (done.length > 0) {
+                html += `<div class="npc-quest-header done" style="margin-top:6px">✅ 완료한 퀘스트</div>`;
+                done.forEach(q => {
+                    html += `<div class="npc-quest-item done-item">
+                        <span>✅</span><span>${q.label}</span>
+                    </div>`;
+                });
+            }
+            el.innerHTML = html;
+        }
+
+        function showQuestDetail(qid) {
+            let found = null;
+            Object.values(QUESTS).forEach(arr => arr.forEach(q => { if (q.id === qid) found = q; }));
+            if (!found) return;
+
+            document.getElementById('qd-title').textContent = found.label;
+            document.getElementById('qd-story').innerHTML   = found.story;
+
+            let targetText = '';
+            if (found.type === 'catch')     targetText = `📦 채집 목표: <b>${found.target}</b> 1개`;
+            if (found.type === 'catch_any') {
+                const cur = (found.targets||[]).filter(n=>animalDB[n]?.isCaught).length;
+                targetText = `📦 채집 목표: ${Math.min(cur, found.count)}/${found.count}종 완료`;
+            }
+            document.getElementById('qd-target').innerHTML = targetText;
+
+            const rewardParts = [`✨ EXP +${found.exp}`];
+            if (found.rewardItem) Object.entries(found.rewardItem).forEach(([k,v]) => rewardParts.push(`${k} ×${v}`));
+            document.getElementById('qd-reward').innerHTML = '🎁 보상: ' + rewardParts.join(' · ');
+
+            document.getElementById('npc-quest-detail').classList.add('show');
+        }
+
+        function closeQuestDetail() {
+            document.getElementById('npc-quest-detail').classList.remove('show');
+        }
+
+        function closeNPCDialog() {
+            document.getElementById('npc-dialog-overlay').classList.remove('show');
+            document.getElementById('npc-quest-detail').classList.remove('show');
+            locked = false;
         }
 
         function check(t) {
@@ -1968,7 +2376,14 @@
 
                 { const _normalTot = Object.values(animalDB).filter(d => !d.isBoss).length;
                 if (normalCaught >= _normalTot) {
-                    msg(`👨‍🔬 박사: 세상에! 일반 식물 ${_normalTot}종을 모두 발견했군!<br>자네야말로 진정한 <span style='color:#ef4444;'>[식물 마스터]</span>일세!!`);
+                    const dungeonDone = earnedBadges.includes('dungeon_clear');
+                    if (!dungeonDone) {
+                        msg(`👨‍🔬 박사: 세상에! 일반 식물 ${_normalTot}종을 모두 발견했군!<br>자네야말로 진정한 <span style='color:#ef4444;'>[식물 마스터]</span>일세!!<br>🏟️ 이제 <b>한국 특산식물 도전 던전</b>에 도전해보게!<br><span style='color:#fbbf24;'>※ 도망 불가! 5종 연속 채집 도전!</span>`);
+                        setTimeout(() => startDungeon(), 3000);
+                    } else {
+                        msg(`👨‍🔬 박사: 이미 던전을 클리어한 전설의 탐구자일세! 🏆<br>다시 도전하고 싶다면 말만 하게!`);
+                        setTimeout(() => startDungeon(), 2000);
+                    }
                     return;
                 } }
 
@@ -2011,6 +2426,8 @@
                 return;
             }
             
+            // NPC 대화는 doMove에서 처리 (interactNPC)
+
             if (mapName !== 'lab' && t !== 10 && t !== 5 && Math.random() < 0.04) {
                 // 맵별 바닥 아이템: 수생 맵엔 뜰채, 육상 맵엔 모종삽 위주
                 let foundItem = "모종삽";
@@ -2036,8 +2453,9 @@
             if (px === 7 || px === 8) return;
 
             // 보스(희귀식물) 조우: 맵당 0.1% 확률
-            const bossEncMap = {'underground':'물부추','pond':'가시연꽃','sea':'풍란','jungle':'광릉요강꽃','deepsea':'한란'};
-            const bossName = bossEncMap[mapName];
+            const bossEncMap = {'underground':'물부추','pond':'가시연꽃','sea':'__sea__','jungle':'광릉요강꽃','deepsea':'한란','desert':'금호선인장','polar':'한계령풀','carnivore':'자주땅귀개','garden':'매화마름'};
+            let bossName = bossEncMap[mapName];
+            if (bossName === '__sea__') bossName = Math.random() < 0.5 ? '풍란' : '나도풍란';
             if (bossName && animalDB[bossName] && (reEncounterMode || !animalDB[bossName].isCaught) && Math.random() < 0.001) { battle(bossName); return; }
 
             if (mapName === 'garden') {
@@ -2058,11 +2476,11 @@
             else if (mapName === 'polar') {
                 if (t === 14)      a = ran < 0.35 ? "눈향나무" : (ran < 0.65 ? "주목" : "구상나무");
                 else if (t === 15) a = ran < 0.4 ? "한라솜다리" : (ran < 0.7 ? "주목" : "구상나무");
-                else if (t === 17) a = ran < 0.3 ? "눈향나무" : (ran < 0.55 ? "한라솜다리" : (ran < 0.75 ? "주목" : "구상나무"));
+                else if (t === 17) a = ran < 0.25 ? "눈향나무" : (ran < 0.48 ? "한라솜다리" : (ran < 0.67 ? "주목" : (ran < 0.83 ? "구상나무" : "이끼")));
             }
             else if (mapName === 'sea') {
                 if (t === 27 || t === 28 || t === 29)
-                    a = ran < 0.25 ? "해당화" : (ran < 0.5 ? "갯메꽃" : (ran < 0.7 ? "순비기나무" : (ran < 0.85 ? "퉁퉁마디" : "나문재")));
+                    a = ran < 0.22 ? "해당화" : (ran < 0.44 ? "갯메꽃" : (ran < 0.63 ? "순비기나무" : (ran < 0.78 ? "퉁퉁마디" : "나문재")));
             }
             else if (mapName === 'deepsea') {
                 if (t === 32 || t === 33)
@@ -2073,7 +2491,7 @@
                     a = ran < 0.35 ? "파리지옥" : (ran < 0.65 ? "끈끈이주걱" : (ran < 0.82 ? "네펜데스" : "통발"));
             }
             else if (mapName === 'jungle' && t === 30) {
-                a = ran < 0.11 ? "소나무" : (ran < 0.22 ? "단풍나무" : (ran < 0.33 ? "고사리" : (ran < 0.44 ? "참나무" : (ran < 0.55 ? "은행나무" : (ran < 0.64 ? "벚나무" : (ran < 0.73 ? "떡갈나무" : (ran < 0.81 ? "산철쭉" : (ran < 0.87 ? "이끼" : (ran < 0.92 ? "진달래" : (ran < 0.96 ? "감나무" : "대나무"))))))))));
+                a = ran < 0.10 ? "소나무" : (ran < 0.20 ? "단풍나무" : (ran < 0.30 ? "고사리" : (ran < 0.40 ? "참나무" : (ran < 0.50 ? "은행나무" : (ran < 0.59 ? "벚나무" : (ran < 0.68 ? "떡갈나무" : (ran < 0.76 ? "산철쭉" : (ran < 0.82 ? "이끼" : (ran < 0.88 ? "진달래" : (ran < 0.94 ? "감나무" : "대나무"))))))))));
             }
             else if (mapName === 'hiddenMap' && (t === 34 || t === 35)) {
                 const inv = ["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"];
@@ -2142,10 +2560,16 @@
             enemySprite.style.backgroundImage = `url('static/${fullFileMap[a] || "ant.png"}')`;
             enemySprite.style.animation = '';   // 인라인 스타일 초기화
             enemySprite.style.opacity = '1';
-            enemySprite.classList.remove('enemy-entrance', 'enemy-floating', 'monster-hit', 'monster-caught');
+            enemySprite.classList.remove('enemy-entrance', 'enemy-floating', 'monster-hit', 'monster-caught', 'boss-glow', 'boss-glow-gold');
             void enemySprite.offsetWidth;       // reflow → 애니메이션 재시작
             enemySprite.classList.add('enemy-entrance');
-            setTimeout(() => { enemySprite.classList.remove('enemy-entrance'); enemySprite.classList.add('enemy-floating'); }, 820);
+            setTimeout(() => {
+                enemySprite.classList.remove('enemy-entrance');
+                enemySprite.classList.add('enemy-floating');
+                if (isBossEncounter) {
+                    enemySprite.classList.add(animalDB[curA]?.isDungeonBoss ? 'boss-glow-gold' : 'boss-glow');
+                }
+            }, 820);
             document.getElementById('enemy-name').innerText = isBossEncounter ? `⚠️ 멸종위기 ${a}` : `야생의 ${a}`;
 
             const weatherLayer = document.getElementById('weather-layer');
@@ -2705,6 +3129,43 @@
             }, 1000);
         }
 
+        // ════════════════════════════════════════
+        //  도전 던전 시스템
+        // ════════════════════════════════════════
+        const DUNGEON_BOSSES = ["미선나무","제비동자꽃","대청부채","섬개야광나무","노랑무늬붓꽃"];
+        let isDungeonMode = false;
+        let dungeonQueue = [];
+        let dungeonIndex = 0;
+
+        function startDungeon() {
+            const allNormal = Object.values(animalDB).filter(d => !d.isDungeonBoss).every(d => d.isCaught);
+            if (!allNormal) {
+                msg("👨‍🔬 박사: 아직 모든 식물을 채집하지 못했네!<br>일반 식물과 희귀 보스 식물을 전부 채집한 후에 도전할 수 있다네!");
+                return;
+            }
+            isDungeonMode = true;
+            dungeonQueue = [...DUNGEON_BOSSES];
+            dungeonIndex = 0;
+            // 던전 보스 채집 초기화 (재도전 시)
+            DUNGEON_BOSSES.forEach(n => { if (animalDB[n]) animalDB[n].isCaught = false; });
+            msg("👨‍🔬 박사: 드디어 <b>한국 특산식물 도전 던전</b>에 도전하는군!<br>⚠️ 도망 불가! 5종의 전설 식물을 연속으로 채집하라!<br>🏆 전부 채집하면 특별 배지를 주겠네!");
+            setTimeout(() => nextDungeonBattle(), 2500);
+        }
+
+        function nextDungeonBattle() {
+            if (dungeonIndex >= dungeonQueue.length) {
+                isDungeonMode = false;
+                earnedBadges.push('dungeon_clear');
+                saveGame(); checkBadges();
+                showQuestToast("🏆 던전 클리어!<br><span style='font-size:0.8em'>한국 특산식물 5종 채집 완료!</span><br>✨ 전설의 탐구자 배지 획득!");
+                setTimeout(() => msg("👨‍🔬 박사: 믿기 힘들군…! 5종의 전설 특산식물을 전부 채집하다니!<br>자네야말로 진정한 <span style='color:#fbbf24;font-weight:bold'>[전설의 식물 탐구자]</span>일세!! 🏆"), 2000);
+                return;
+            }
+            const bossName = dungeonQueue[dungeonIndex];
+            dungeonIndex++;
+            setTimeout(() => battle(bossName), 500);
+        }
+
         function res(w) {
             comboCount = 0;
             const _ce = document.getElementById('combo-display'); if (_ce) _ce.classList.add('combo-hidden');
@@ -2746,14 +3207,28 @@
 
             setTimeout(() => {
                 o.style.display = 'none';
-                msgBox.classList.add('split'); 
-                if (enemySprite) enemySprite.style.opacity = "1"; 
-                exitB(); 
+                msgBox.classList.add('split');
+                if (enemySprite) enemySprite.style.opacity = "1";
+                if (isDungeonMode && w) {
+                    nextDungeonBattle();
+                } else {
+                    if (isDungeonMode && !w) {
+                        isDungeonMode = false;
+                        exitB();
+                        setTimeout(() => msg("👨‍🔬 박사: 아쉽군... 다시 도전하고 싶다면 언제든 오게!"), 500);
+                    } else {
+                        exitB();
+                    }
+                }
             }, 2000);
         }
 
         function runAway(e) {
             e.stopPropagation();
+            if (isDungeonMode) {
+                document.getElementById('battle-text').innerText = "⚠️ 던전에서는 도망칠 수 없다!";
+                return;
+            }
             document.getElementById('battle-text').innerText = "도망쳤다!";
             setTimeout(() => { exitB(); }, 1000);
         }
@@ -2843,6 +3318,45 @@
         }
         function filterDex() { renderDexList(); }
 
+        function showDexCard(k) {
+            const d = animalDB[k];
+            const content = document.getElementById('dex-card-content');
+            if (!d.isCaught) {
+                content.innerHTML = `<div class="dex-card-unknown">❓<br><br>아직 발견하지 못한 식물이에요!<br>야생에서 찾아보세요.</div>`;
+            } else {
+                const conserve = d.isBoss ? '🔴 멸종위기종' : '🟢 일반';
+                let wrongCount = 0;
+                (d.q || []).forEach((q, qi) => { try { if (localStorage.getItem('wrongQ_' + k + '_' + qi)) wrongCount++; } catch(e) {} });
+                const quizHTML = (d.q || []).map((q, qi) => {
+                    let wasWrong = false;
+                    try { wasWrong = !!localStorage.getItem('wrongQ_' + k + '_' + qi); } catch(e) {}
+                    return `<div class="dex-card-quiz-item${wasWrong?' wrong':''}">
+                        ${wasWrong?'❌':'✅'} <b>Q${qi+1}.</b> ${q.q}<br>
+                        <span style="color:#166534;font-weight:bold;">→ ${q.o[q.a]}</span>
+                    </div>`;
+                }).join('');
+                content.innerHTML = `
+                    <div class="dex-card-header">
+                        <div class="dex-card-img" style="background-image:url('static/${fullFileMap[k] || 'ant.png'}')"></div>
+                        <div class="dex-card-meta">
+                            <div class="dex-card-no">No. ${String(d.id).padStart(3,'0')}</div>
+                            <h2>${d.icon} ${k}</h2>
+                            <div class="dex-card-habitat">📍 서식지: ${d.habitat}</div>
+                            <div class="dex-card-danger">${conserve}</div>
+                        </div>
+                    </div>
+                    <div class="dex-card-row"><span class="dex-card-label">생김새</span> ${d.look}</div>
+                    <div class="dex-card-row"><span class="dex-card-label">씨앗퍼뜨리기</span> ${d.move}</div>
+                    <div class="dex-card-trait">💡 ${d.trait}</div>
+                    ${d.q ? `<div class="dex-card-quiz-title">📝 학습 문제 (${d.q.length}개${wrongCount>0?' · ❌'+wrongCount+'개 오답':' · ✅ 완벽'})</div>${quizHTML}` : ''}
+                `;
+            }
+            document.getElementById('dex-card-modal').classList.add('show');
+        }
+        function closeDexCard() {
+            document.getElementById('dex-card-modal').classList.remove('show');
+        }
+
         function renderDexList() {
             const l = document.getElementById('dex-list');
             l.innerHTML = '';
@@ -2861,6 +3375,7 @@
                     document.querySelectorAll('.dex-item').forEach(el => el.classList.remove('active'));
                     i.classList.add('active');
                     showDex(k);
+                    showDexCard(k);
                 };
                 const shinyMark = shinyDB[k] ? '✨' : '';
                 const dispName  = d.isBoss ? `⚠️ ${k}` : k;

@@ -189,13 +189,53 @@
 
         /* ================= 가로모드 레이아웃 ================= */
         @media (orientation: landscape) and (max-height: 500px) {
-            #map-view { padding-bottom: 0; padding-right: calc(min(20dvh, 120px) + 4vmin + env(safe-area-inset-right, 0px)); display: flex; align-items: center; justify-content: center; height: 100dvh; }
-            .map-wrapper { width: calc(96dvh * 14 / 9); max-width: calc(100dvw - min(20dvh, 120px) - 8vmin); height: 96dvh; aspect-ratio: 14/9; }
-            .map-ui-bottom { flex-direction: column-reverse; align-items: flex-end; bottom: auto; left: auto; right: calc(env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); width: auto; max-width: none; gap: 1vmin; }
-            .message-box-map { width: min(20dvh, 120px); height: calc(100dvh - min(20dvh, 120px) - 4vmin - 50px); font-size: clamp(10px, 1.6vh, 15px); padding: 5px 7px; }
-            .ui-buttons-container { flex-direction: column; gap: 0.8vmin; }
-            .btn-ui { font-size: clamp(10px, 1.6vh, 14px); padding: 0.8vmin 1.5vmin; }
-            #dpad { position: fixed; bottom: 50%; right: calc(env(safe-area-inset-right, 0px) + 1vmin); left: auto; transform: translateY(50%); width: min(20dvh, 120px); height: min(20dvh, 120px); }
+            /* 맵: 좌(dpad) 우(UI) 여백 확보 후 중앙 배치 */
+            #map-view {
+                padding: 0;
+                padding-left: calc(min(22dvh, 140px) + 3vmin + env(safe-area-inset-left, 0px));
+                padding-right: calc(min(26dvh, 160px) + 3vmin + env(safe-area-inset-right, 0px));
+                display: flex; align-items: center; justify-content: center; height: 100dvh;
+            }
+            .map-wrapper {
+                height: 96dvh;
+                width: calc(96dvh * 14 / 9);
+                max-width: 100%;
+                aspect-ratio: 14/9;
+            }
+            /* D-PAD: 왼쪽 하단 */
+            #dpad {
+                position: fixed;
+                left: calc(env(safe-area-inset-left, 0px) + 2vmin);
+                bottom: 3vmin;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: min(22dvh, 140px);
+                height: min(22dvh, 140px);
+            }
+            /* 우측 UI 패널: 메시지창(크게) + 버튼 */
+            .map-ui-bottom {
+                position: fixed;
+                right: calc(env(safe-area-inset-right, 0px) + 2vmin);
+                top: 2vmin;
+                bottom: 2vmin;
+                left: auto;
+                transform: none;
+                width: min(26dvh, 160px);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1.5vmin;
+            }
+            .message-box-map {
+                flex: 1;
+                width: 100%;
+                height: auto;
+                font-size: clamp(12px, 2vh, 17px);
+                padding: 8px 10px;
+                line-height: 1.6;
+            }
+            .ui-buttons-container { flex-direction: column; gap: 1vmin; flex-shrink: 0; }
+            .btn-ui { font-size: clamp(11px, 1.8vh, 15px); padding: 1vmin 1.5vmin; }
             .status-bar { font-size: clamp(9px, 1.5vh, 13px); padding: 3px 6px; }
         }
         .dpad-btn { display: flex; align-items: center; justify-content: center; background: rgba(20,20,20,0.65); border: 3px solid rgba(255,255,255,0.55); border-radius: 8px; color: white; font-size: min(6vmin, 28px); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: none; box-shadow: 0 3px 8px rgba(0,0,0,0.5); transition: background 0.1s, transform 0.1s; }

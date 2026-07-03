@@ -171,7 +171,7 @@
             pointer-events: none;
         }
 
-        #player { position: absolute; width: calc(100% / 9 * 1.0); height: calc(100% / 9 * 1.4); margin-top: calc(-100% / 9 * 0.4); margin-left: 0; z-index: 20; }
+        #player { position: absolute; width: calc(100% / var(--view-w, 9) * 1.0); height: calc(100% / var(--view-h, 9) * 1.4); margin-top: calc(-100% / var(--view-h, 9) * 0.4); margin-left: 0; z-index: 20; }
         #map-foreground { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; overflow: hidden; }
         #player-inner { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: contain; background-repeat: no-repeat; background-position: bottom center; image-rendering: pixelated; }
 
@@ -189,14 +189,14 @@
 
         /* ================= 가로모드 레이아웃 ================= */
         @media (orientation: landscape) and (max-height: 500px) {
-            #map-view { padding-bottom: 0; padding-right: calc(min(22vh, 130px) + 6vmin + env(safe-area-inset-right, 0px)); display: flex; align-items: center; justify-content: center; height: 100dvh; }
-            .map-wrapper { width: min(92dvh, 92dvh); max-width: none; height: min(92dvh, 92dvh); }
-            .map-ui-bottom { flex-direction: column-reverse; align-items: flex-end; bottom: auto; left: auto; right: calc(env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); width: auto; max-width: none; gap: 1.5vmin; }
-            .message-box-map { width: min(22vh, 130px); height: calc(100dvh - min(22vh, 130px) - 5vmin - 60px); font-size: clamp(11px, 1.8vh, 16px); padding: 6px 8px; }
-            .ui-buttons-container { flex-direction: column; gap: 1vmin; }
-            .btn-ui { font-size: clamp(11px, 1.8vh, 15px); padding: 1vmin 2vmin; }
-            #dpad { position: fixed; bottom: 50%; right: calc(env(safe-area-inset-right, 0px) + 1vmin); left: auto; transform: translateY(50%); width: min(22vh, 130px); height: min(22vh, 130px); }
-            .status-bar { font-size: clamp(9px, 1.6vh, 14px); padding: 3px 6px; }
+            #map-view { padding-bottom: 0; padding-right: calc(min(20dvh, 120px) + 4vmin + env(safe-area-inset-right, 0px)); display: flex; align-items: center; justify-content: center; height: 100dvh; }
+            .map-wrapper { width: calc(96dvh * 14 / 9); max-width: calc(100dvw - min(20dvh, 120px) - 8vmin); height: 96dvh; aspect-ratio: 14/9; }
+            .map-ui-bottom { flex-direction: column-reverse; align-items: flex-end; bottom: auto; left: auto; right: calc(env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); width: auto; max-width: none; gap: 1vmin; }
+            .message-box-map { width: min(20dvh, 120px); height: calc(100dvh - min(20dvh, 120px) - 4vmin - 50px); font-size: clamp(10px, 1.6vh, 15px); padding: 5px 7px; }
+            .ui-buttons-container { flex-direction: column; gap: 0.8vmin; }
+            .btn-ui { font-size: clamp(10px, 1.6vh, 14px); padding: 0.8vmin 1.5vmin; }
+            #dpad { position: fixed; bottom: 50%; right: calc(env(safe-area-inset-right, 0px) + 1vmin); left: auto; transform: translateY(50%); width: min(20dvh, 120px); height: min(20dvh, 120px); }
+            .status-bar { font-size: clamp(9px, 1.5vh, 13px); padding: 3px 6px; }
         }
         .dpad-btn { display: flex; align-items: center; justify-content: center; background: rgba(20,20,20,0.65); border: 3px solid rgba(255,255,255,0.55); border-radius: 8px; color: white; font-size: min(6vmin, 28px); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: none; box-shadow: 0 3px 8px rgba(0,0,0,0.5); transition: background 0.1s, transform 0.1s; }
         .dpad-btn:active { background: rgba(255,255,255,0.35); transform: scale(0.88); }
@@ -1814,34 +1814,42 @@
         let _fgTiles = [];
 
         // ★ 시각 위치 → CSS 반영 (카메라 + 플레이어 동시 업데이트)
+        function getViewDims() {
+            const landscape = window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches;
+            return landscape ? { w: 14, h: 9 } : { w: 9, h: 9 };
+        }
         function updateVisualPos() {
-            const VIEW = 9, MAP_W = curMap[0].length, MAP_H = curMap.length;
-            const vCamX = Math.max(0, Math.min(visualX - 4, MAP_W - VIEW));
-            const vCamY = Math.max(0, Math.min(visualY - 4, MAP_H - VIEW));
+            const { w: VIEW_W, h: VIEW_H } = getViewDims();
+            const MAP_W = curMap[0].length, MAP_H = curMap.length;
+            const vCamX = Math.max(0, Math.min(visualX - Math.floor(VIEW_W / 2), MAP_W - VIEW_W));
+            const vCamY = Math.max(0, Math.min(visualY - Math.floor(VIEW_H / 2), MAP_H - VIEW_H));
             const grid = document.getElementById('map-grid');
             const p    = document.getElementById('player');
+            const ms   = document.querySelector('.map-screen');
             if (!grid || !p) return;
-            p.style.left = ((visualX - vCamX) / VIEW * 100).toFixed(4) + '%';
-            p.style.top  = ((visualY - vCamY) / VIEW * 100).toFixed(4) + '%';
+            if (ms) { ms.style.setProperty('--view-w', VIEW_W); ms.style.setProperty('--view-h', VIEW_H); }
+            p.style.left = ((visualX - vCamX) / VIEW_W * 100).toFixed(4) + '%';
+            p.style.top  = ((visualY - vCamY) / VIEW_H * 100).toFixed(4) + '%';
             grid.style.transform = `translate(${-(vCamX / MAP_W * 100).toFixed(4)}%, ${-(vCamY / MAP_H * 100).toFixed(4)}%)`;
-            renderForeground(vCamX, vCamY, VIEW);
+            renderForeground(vCamX, vCamY, VIEW_W, VIEW_H);
         }
 
         // 플레이어 앞에 있어야 할 장애물 타일을 foreground 레이어에 다시 그림
-        function renderForeground(vCamX, vCamY, VIEW) {
+        function renderForeground(vCamX, vCamY, VIEW_W, VIEW_H) {
             const fg = document.getElementById('map-foreground');
             if (!fg) return;
             fg.innerHTML = '';
             const playerTileY = Math.floor(visualY);
-            const tw = 100 / VIEW; // 타일 1칸 = % 단위
+            const tw = 100 / VIEW_W;
+            const th = 100 / VIEW_H;
             _fgTiles.forEach(({cls, x, y, emoji}) => {
-                if (y < playerTileY) return;          // 플레이어보다 위 → 뒤에 있음, 스킵
+                if (y < playerTileY) return;
                 const vx = (x - vCamX) * tw;
-                const vy = (y - vCamY) * tw;
-                if (vx < -tw || vx > 100 || vy < -tw || vy > 100) return; // 화면 밖
+                const vy = (y - vCamY) * th;
+                if (vx < -tw || vx > 100 || vy < -th || vy > 100) return;
                 const d = document.createElement('div');
                 d.className = 'tile ' + cls;
-                d.style.cssText = `position:absolute;left:${vx.toFixed(3)}%;top:${vy.toFixed(3)}%;width:${tw.toFixed(3)}%;height:${tw.toFixed(3)}%;`;
+                d.style.cssText = `position:absolute;left:${vx.toFixed(3)}%;top:${vy.toFixed(3)}%;width:${tw.toFixed(3)}%;height:${th.toFixed(3)}%;`;
                 if (emoji) d.innerText = emoji;
                 if (cls === 'tile-npc' && mapName !== 'lab') {
                     d.style.cursor = 'pointer';
@@ -2079,11 +2087,12 @@
             const grid = document.getElementById('map-grid');
             if (!grid) return;
             grid.innerHTML = '';
-            const MAP_W = curMap[0].length, MAP_H = curMap.length, VIEW = 9;
+            const MAP_W = curMap[0].length, MAP_H = curMap.length;
+            const { w: VIEW_W, h: VIEW_H } = getViewDims();
             grid.style.gridTemplateColumns = `repeat(${MAP_W}, 1fr)`;
             grid.style.gridTemplateRows    = `repeat(${MAP_H}, 1fr)`;
-            grid.style.width  = (MAP_W / VIEW * 100) + '%';
-            grid.style.height = (MAP_H / VIEW * 100) + '%';
+            grid.style.width  = (MAP_W / VIEW_W * 100) + '%';
+            grid.style.height = (MAP_H / VIEW_H * 100) + '%';
             const bgMap = { garden: '#d2b48c', pond: '#60a5fa', desert: '#fcd34d', polar: '#f0fdfa', lab: '#94a3b8', underground: '#3e2723', sea: '#1a237e', deepsea: '#04072e', carnivore: '#1a3d1a', jungle: '#14532d', hiddenMap: '#450a0a' };
             document.getElementById('map-bg').style.backgroundColor = bgMap[mapName];
             document.querySelector('.map-screen').dataset.map = mapName;
@@ -2821,6 +2830,19 @@
                 }, { passive: false });
             });
         }
+
+        // 가로/세로 전환 시 맵 그리드·뷰포트 재계산
+        window.addEventListener('resize', () => {
+            if (!curMap) return;
+            const { w: VIEW_W, h: VIEW_H } = getViewDims();
+            const grid = document.getElementById('map-grid');
+            if (grid) {
+                const MAP_W = curMap[0].length, MAP_H = curMap.length;
+                grid.style.width  = (MAP_W / VIEW_W * 100) + '%';
+                grid.style.height = (MAP_H / VIEW_H * 100) + '%';
+            }
+            updateVisualPos();
+        });
 
         window.addEventListener('keydown', (e) => {
             const battleView = document.getElementById('battle-view');

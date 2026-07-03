@@ -186,6 +186,18 @@
 
         /* ================= D-PAD 조이스틱 ================= */
         #dpad { position: fixed; bottom: calc(clamp(120px, 20vmin, 175px) + 3vmin + env(safe-area-inset-bottom, 20px) + 10px); left: 3vmin; width: min(28vmin, 160px); height: min(28vmin, 160px); z-index: 150; display: grid; grid-template-areas: ". up ." "left . right" ". down ."; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 3px; opacity: 0.85; pointer-events: auto; }
+
+        /* ================= 가로모드 레이아웃 ================= */
+        @media (orientation: landscape) and (max-height: 500px) {
+            #map-view { padding-bottom: 0; padding-right: calc(min(22vh, 130px) + 6vmin + env(safe-area-inset-right, 0px)); display: flex; align-items: center; justify-content: center; height: 100dvh; }
+            .map-wrapper { width: min(92dvh, 92dvh); max-width: none; height: min(92dvh, 92dvh); }
+            .map-ui-bottom { flex-direction: column-reverse; align-items: flex-end; bottom: auto; left: auto; right: calc(env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); width: auto; max-width: none; gap: 1.5vmin; }
+            .message-box-map { width: min(22vh, 130px); height: calc(100dvh - min(22vh, 130px) - 5vmin - 60px); font-size: clamp(11px, 1.8vh, 16px); padding: 6px 8px; }
+            .ui-buttons-container { flex-direction: column; gap: 1vmin; }
+            .btn-ui { font-size: clamp(11px, 1.8vh, 15px); padding: 1vmin 2vmin; }
+            #dpad { position: fixed; bottom: 50%; right: calc(env(safe-area-inset-right, 0px) + 1vmin); left: auto; transform: translateY(50%); width: min(22vh, 130px); height: min(22vh, 130px); }
+            .status-bar { font-size: clamp(9px, 1.6vh, 14px); padding: 3px 6px; }
+        }
         .dpad-btn { display: flex; align-items: center; justify-content: center; background: rgba(20,20,20,0.65); border: 3px solid rgba(255,255,255,0.55); border-radius: 8px; color: white; font-size: min(6vmin, 28px); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: none; box-shadow: 0 3px 8px rgba(0,0,0,0.5); transition: background 0.1s, transform 0.1s; }
         .dpad-btn:active { background: rgba(255,255,255,0.35); transform: scale(0.88); }
         .dpad-up { grid-area: up; }
@@ -763,7 +775,7 @@
                     <div class="player-status" id="player-hp-panel">
                         <span id="player-name-level" style="font-size:clamp(14px,2.8vmin,24px); font-weight:bold;">학생 Lv.1</span>
                         <div class="hp-container"><span class="hp-label">HP</span>
-                            <div class="hp-bar-bg"><div class="hp-fill" style="width: 100%;"></div></div>
+                            <div class="hp-bar-bg"><div class="hp-fill" id="player-hp" style="width: 100%;"></div></div>
                         </div>
                         <div class="exp-container"><span class="exp-label">EXP</span>
                             <div class="exp-bar-bg"><div class="exp-fill" id="player-exp"></div></div>
@@ -1092,7 +1104,7 @@
         let earnedBadges = [];
         let inventory = { "모종삽": 0, "뜰채": 3, "영양제": 10, "관찰 노트": 10, "전문 채집도구": 0 };
         let pLevel = 1, pExp = 0, maxExp = 100;
-        let mapName = 'lab', px = 7, py = 12, locked = false, wait = false, curA, stg, hp, inQuizMode = false;
+        let mapName = 'lab', px = 7, py = 12, locked = false, wait = false, curA, stg, hp, playerHp = 100, inQuizMode = false;
         let hardMode = false, quizTimer = null, currentHardModeCorrectQ = -1;
         let reEncounterMode = true; // true=일반(재조우 허용), false=안전(잡은 동물 미출현)
         let isBossEncounter = false;
@@ -2518,7 +2530,9 @@
             clearBattleRuntimeState();
             isBossEncounter = !!(animalDB[a] && animalDB[a].isBoss); // ← 플래시/흔들림 전에 먼저 설정
             const thisBattleSession = battleSessionId;
-            locked = true; curA = a; stg = 0; hp = 100;
+            locked = true; curA = a; stg = 0; hp = 100; playerHp = 100;
+            const phBar = document.getElementById('player-hp');
+            if (phBar) { phBar.style.width = '100%'; phBar.style.background = '#22c55e'; }
             const fl = document.getElementById('encounter-flash');
             if (fl) {
                 fl.style.background = isBossEncounter ? '#dc2626' : '#fff';
@@ -2994,15 +3008,27 @@
                 comboCount = 0;
                 const comboEl2 = document.getElementById('combo-display');
                 if (comboEl2) comboEl2.classList.add('combo-hidden');
-                document.getElementById('battle-text').innerText = i === -1 ? "⏱️ 시간 초과!" : "틀렸어!";
+                // 플레이어 HP 감소
+                playerHp = Math.max(0, playerHp - 25);
+                const phBar = document.getElementById('player-hp');
+                if (phBar) {
+                    phBar.style.width = playerHp + '%';
+                    phBar.style.background = playerHp > 50 ? '#22c55e' : playerHp > 25 ? '#f59e0b' : '#ef4444';
+                }
+                document.getElementById('battle-text').innerText = i === -1 ? "⏱️ 시간 초과! (-25HP)" : "틀렸어! (-25HP)";
                 setTimeout(() => {
+                    if (playerHp <= 0) {
+                        document.getElementById('battle-text').innerText = "기력이 다해서 도망쳤다...";
+                        setTimeout(() => res(false), 1000);
+                        return;
+                    }
                     if (isReviewBattle) {
                         document.getElementById('battle-text').innerText = "아쉽다! 도망쳐 버렸다...";
                         setTimeout(() => exitB(), 1000);
                         return;
                     }
-                    let runAwayRate = Math.max(0.05, 0.30 - (pLevel * 0.02));
-                    if (hardMode) runAwayRate = Math.min(runAwayRate + 0.1, 0.4);
+                    let runAwayRate = Math.max(0.03, 0.15 - (pLevel * 0.01));
+                    if (hardMode) runAwayRate = Math.min(runAwayRate + 0.05, 0.25);
                     if (Math.random() < runAwayRate) res(false);
                     else {
                         document.getElementById('battle-text').innerText = "다시 해봐!";

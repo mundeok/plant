@@ -681,7 +681,7 @@
                 if (!user) return;
             }
             // ② 점수 유효성 검사 (조작 방지)
-            if (!entry.name || entry.score > 50000 || entry.caught > 75 || entry.quizScore > 70 || entry.shinyCount > 50) return;
+            if (!entry.name || entry.score > 50000 || entry.caught > 95 || entry.quizScore > 70 || entry.shinyCount > 95) return;
             try {
                 const ref = doc(db, "plant_rankings", entry.name);
                 const existing = await getDoc(ref);
@@ -1090,7 +1090,12 @@
             "한계령풀": { id: 86, icon: "🌿", isCaught: false, isBoss: true, habitat: "극지", look: "넓은 초록 잎, 작고 노란 꽃", move: "씨앗이 바람에 날아 퍼짐", trait: "설악산 한계령에서 처음 발견된 한국 특산식물로 멸종위기 2급입니다. 이른 봄 눈 녹은 자리에서 노란 꽃을 피웁니다.", q: [{ q: "한계령풀이 처음 발견된 곳은?", o: ["지리산", "설악산 한계령", "한라산"], a: 1 }, { q: "한계령풀은 언제 꽃을 피울까?", o: ["한여름", "이른 봄 눈 녹은 자리", "늦가을"], a: 1 }, { q: "한계령풀의 꽃 색깔은?", o: ["흰색", "보라색", "노란색"], a: 2 }, { q: "한계령풀은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "한계령풀처럼 우리나라에만 있는 식물을?", o: ["외래 식물", "한국 특산 식물", "귀화 식물"], a: 1 }] },
             "자주땅귀개": { id: 87, icon: "🌸", isCaught: false, isBoss: true, habitat: "식충식물원", look: "자주빛 작은 꽃, 땅속에 포충낭", move: "씨앗이 물에 떠서 퍼짐", trait: "통발과의 식충식물로 땅속 작은 주머니(포충낭)로 토양 속 미소동물을 잡아 영양분을 얻습니다. 멸종위기 2급.", q: [{ q: "자주땅귀개가 먹이를 잡는 곳은?", o: ["꽃잎 위", "땅속 포충낭", "줄기에 붙은 털"], a: 1 }, { q: "자주땅귀개는 어느 과 식물일까?", o: ["파리지옥과", "통발과", "국화과"], a: 1 }, { q: "자주땅귀개 꽃의 색깔은?", o: ["흰색", "노란색", "자주색"], a: 2 }, { q: "자주땅귀개가 식충식물인 이유는?", o: ["물속에 살아서", "질소가 부족한 땅에서 살아 곤충으로 보충해서", "꽃이 예뻐서"], a: 1 }, { q: "자주땅귀개는 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }] },
             "나도풍란": { id: 88, icon: "🌺", isCaught: false, isBoss: true, habitat: "바닷가", look: "납작한 공기 뿌리, 흰 꽃잎에 붉은 입술", move: "씨앗이 바람에 날려 퍼짐", trait: "제주도·남해안 바위나 나무에 붙어 자라는 착생 난초로 멸종위기 1급입니다. 봄에 향기로운 흰 꽃을 피웁니다.", q: [{ q: "나도풍란이 사는 방법은?", o: ["땅에 뿌리를 내리고 삶", "바위나 나무에 붙어 삶(착생)", "물속에 잠겨 삶"], a: 1 }, { q: "나도풍란은 어디서 주로 볼 수 있을까?", o: ["강원도 설악산", "제주도와 남해안", "경기도 도심"], a: 1 }, { q: "나도풍란 꽃의 특징은?", o: ["파란 꽃잎에 노란 반점", "흰 꽃잎에 붉은 입술꽃잎", "노란 꽃잎에 보라 줄무늬"], a: 1 }, { q: "나도풍란은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 0 }, { q: "나도풍란의 뿌리는 무엇을 흡수할까?", o: ["토양 속 영양분", "공기 중 수분과 산소", "물속 미네랄"], a: 1 }] },
-            "매화마름": { id: 89, icon: "🌼", isCaught: false, isBoss: true, habitat: "들판", look: "물 위에 뜨는 흰 꽃, 실처럼 가는 잎", move: "씨앗이 물에 떠서 퍼짐", trait: "논밭 주변 물웅덩이에 자라는 멸종위기 2급 식물로, 봄에 흰 꽃을 피웁니다. 농약과 개발로 급격히 줄어들고 있습니다.", q: [{ q: "매화마름이 사는 곳은?", o: ["높은 산 정상", "논밭 주변 물웅덩이", "깊은 바닷속"], a: 1 }, { q: "매화마름 꽃의 색깔은?", o: ["노란색", "파란색", "흰색"], a: 2 }, { q: "매화마름이 씨앗을 퍼뜨리는 방법은?", o: ["바람", "동물 털에 붙어", "물에 떠서"], a: 2 }, { q: "매화마름은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "매화마름이 줄어드는 주된 이유는?", o: ["천적이 많아서", "농약 사용과 서식지 개발로", "씨앗이 없어서"], a: 1 }] }
+            "매화마름": { id: 89, icon: "🌼", isCaught: false, isBoss: true, habitat: "들판", look: "물 위에 뜨는 흰 꽃, 실처럼 가는 잎", move: "씨앗이 물에 떠서 퍼짐", trait: "논밭 주변 물웅덩이에 자라는 멸종위기 2급 식물로, 봄에 흰 꽃을 피웁니다. 농약과 개발로 급격히 줄어들고 있습니다.", q: [{ q: "매화마름이 사는 곳은?", o: ["높은 산 정상", "논밭 주변 물웅덩이", "깊은 바닷속"], a: 1 }, { q: "매화마름 꽃의 색깔은?", o: ["노란색", "파란색", "흰색"], a: 2 }, { q: "매화마름이 씨앗을 퍼뜨리는 방법은?", o: ["바람", "동물 털에 붙어", "물에 떠서"], a: 2 }, { q: "매화마름은 멸종위기 몇 급일까?", o: ["1급", "2급", "3급"], a: 1 }, { q: "매화마름이 줄어드는 주된 이유는?", o: ["천적이 많아서", "농약 사용과 서식지 개발로", "씨앗이 없어서"], a: 1 }] },
+            // ══ 신규 추가 종 (교과 연계: 줄기 생김새·건조지 적응·동물 전파·식충 방식) ══
+            "나팔꽃": { id: 90, icon: "🌺", isCaught: false, habitat: "들판", look: "나팔 모양 꽃, 다른 물체를 감아 오르는 줄기", move: "열매(꼬투리)가 익어 갈라지며 씨앗이 퍼짐", trait: "줄기가 다른 물체를 감으며 위로 올라가는 '감는 줄기' 식물입니다. 아침에 피었다가 한낮에 지는 꽃으로 유명합니다.", q: [{ q: "나팔꽃 줄기의 특별한 생김새는?", o: ["곧게 서는 줄기", "다른 물체를 감아 오르는 줄기", "땅속으로만 자라는 줄기"], a: 1 }, { q: "나팔꽃 꽃의 모양은?", o: ["별 모양", "나팔(깔때기) 모양", "동그란 공 모양"], a: 1 }, { q: "나팔꽃은 하루 중 언제 꽃이 필까?", o: ["아침", "한밤중", "저녁 늦게"], a: 0 }, { q: "나팔꽃처럼 '감는 줄기'를 가진 식물은?", o: ["해바라기", "강낭콩 덩굴", "소나무"], a: 1 }, { q: "줄기 생김새를 바르게 짝지은 것은?", o: ["해바라기-곧은 줄기, 나팔꽃-감는 줄기", "해바라기-감는 줄기, 나팔꽃-곧은 줄기", "둘 다 감는 줄기"], a: 0 }] },
+            "용설란": { id: 91, icon: "🪴", isCaught: false, habitat: "사막", look: "두껍고 큰 잎, 잎 끝과 가장자리에 날카로운 가시", move: "여러 해 뒤 큰 꽃대에서 씨앗이 바람에 날아감", trait: "두껍고 즙이 많은 잎에 물을 저장하며, 잎 끝의 날카로운 가시로 몸을 보호하는 건조 지역 식물입니다.", q: [{ q: "용설란 잎이 두꺼운 이유는?", o: ["빨리 자라려고", "잎 속에 물을 저장하려고", "햇빛을 막으려고"], a: 1 }, { q: "용설란 잎 끝에 있는 것은?", o: ["부드러운 솜털", "날카로운 가시", "끈끈한 액체"], a: 1 }, { q: "용설란이 잘 자라는 환경은?", o: ["깊은 물속", "덥고 건조한 곳", "추운 극지방"], a: 1 }, { q: "용설란과 선인장의 공통점은?", o: ["잎이 넓고 얇다", "건조한 곳에서 물을 저장한다", "물 위에 떠서 산다"], a: 1 }, { q: "용설란처럼 물을 저장하는 식물이 아닌 것은?", o: ["알로에", "선인장", "연꽃"], a: 2 }] },
+            "밤나무": { id: 92, icon: "🌰", isCaught: false, habitat: "숲", look: "길쭉한 잎, 가시로 덮인 밤송이 열매", move: "동물이 밤을 먹거나 옮겨 씨앗이 퍼짐", trait: "열매인 밤이 가시투성이 밤송이에 싸여 씨앗을 보호하며, 다람쥐 등이 밤을 옮겨 땅에 묻으며 퍼뜨립니다.", q: [{ q: "밤나무 열매(밤)를 싸고 있는 것은?", o: ["부드러운 솜털", "가시로 덮인 밤송이", "얇은 날개"], a: 1 }, { q: "밤송이에 가시가 많은 까닭은?", o: ["빨리 자라려고", "동물로부터 씨앗을 보호하려고", "물에 뜨려고"], a: 1 }, { q: "밤나무 씨앗은 어떻게 퍼질까?", o: ["바람에 날아서", "동물이 먹거나 옮겨서", "열매가 스스로 터져서"], a: 1 }, { q: "밤나무처럼 동물이 씨앗을 퍼뜨리는 식물은?", o: ["참나무(도토리)", "민들레", "소나무"], a: 0 }, { q: "밤나무는 어떤 종류의 나무일까?", o: ["잎이 지는 낙엽수", "잎이 안 지는 침엽수", "물에 사는 나무"], a: 0 }] },
+            "벌레잡이제비꽃": { id: 93, icon: "🪻", isCaught: false, habitat: "식충식물원", look: "끈끈한 넓은 잎(로제트), 보라빛 꽃", move: "씨앗이 바람에 날아감", trait: "잎 표면 전체에서 끈끈한 액을 내어 곤충을 붙잡는 식충식물로, 끈끈이주걱과 달리 넓은 잎 전체가 끈끈이 역할을 합니다.", q: [{ q: "벌레잡이제비꽃이 곤충을 잡는 방법은?", o: ["잎이 순식간에 닫혀서", "잎 표면의 끈끈한 액으로 붙잡아서", "병 속에 빠뜨려서"], a: 1 }, { q: "벌레잡이제비꽃이 곤충을 잡아먹는 까닭은?", o: ["심심해서", "영양분이 부족한 땅에 살아서", "물이 너무 많아서"], a: 1 }, { q: "벌레잡이제비꽃 잎의 특징은?", o: ["바늘처럼 뾰족하다", "넓은 잎 표면이 끈끈하다", "가시가 잔뜩 있다"], a: 1 }, { q: "벌레잡이제비꽃과 같은 식충식물이 아닌 것은?", o: ["파리지옥", "네펜데스", "해바라기"], a: 2 }, { q: "끈끈이로 곤충을 잡는 식물끼리 묶은 것은?", o: ["벌레잡이제비꽃-끈끈이주걱", "파리지옥-통발", "네펜데스-파리지옥"], a: 0 }] }
         };
         const fullFileMap = {
             "돼지풀": "ragweed.png", "단풍잎돼지풀": "glant_ragweed.png", "가시박": "bur_cucumber.png",
@@ -1113,21 +1118,22 @@
             "대청부채": "daecheongfan.png", "섬개야광나무": "ulleungcotoneaster.png",
             "금호선인장": "geumho.png", "한계령풀": "hangyetyeong.png",
             "자주땅귀개": "utricularia.png", "나도풍란": "nadopungran.png",
-            "매화마름": "maehwamarum.png"
+            "매화마름": "maehwamarum.png",
+            "나팔꽃": "morningglory.png", "용설란": "agave.png", "밤나무": "chestnut.png", "벌레잡이제비꽃": "butterwort.png"
         };
 
         const badgeDB = {
             "newbie": { icon: "🌱", name: "꼬마 탐구자", check: () => Object.values(animalDB).some(d => d.isCaught) },
-            "garden": { icon: "🌼", name: "들판 탐구 완료", check: () => ["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수"].every(name => animalDB[name]?.isCaught) },
+            "garden": { icon: "🌼", name: "들판 탐구 완료", check: () => ["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수","나팔꽃"].every(name => animalDB[name]?.isCaught) },
             "underground": { icon: "🌿", name: "물속 탐구 완료", check: () => ["나사말","검정말","물수세미","붕어마름"].every(name => animalDB[name]?.isCaught) },
             "pond": { icon: "🪷", name: "물가 탐구 완료", check: () => ["연꽃","수련","부레옥잠","개구리밥","갈대","물상추","마름","부들","창포","생이가래"].every(name => animalDB[name]?.isCaught) },
-            "desert": { icon: "🏜️", name: "사막 탐구 완료", check: () => ["선인장","알로에","바오바브 나무"].every(name => animalDB[name]?.isCaught) },
+            "desert": { icon: "🏜️", name: "사막 탐구 완료", check: () => ["선인장","알로에","바오바브 나무","용설란"].every(name => animalDB[name]?.isCaught) },
             "polar": { icon: "🏔️", name: "고산 탐구 완료", check: () => ["눈향나무","한라솜다리","주목","구상나무"].every(name => animalDB[name]?.isCaught) },
             "sea": { icon: "🌊", name: "바닷가 탐구 완료", check: () => ["해당화","갯메꽃","순비기나무","퉁퉁마디","나문재"].every(name => animalDB[name]?.isCaught) },
             "deepsea": { icon: "🌴", name: "열대 탐구 완료", check: () => ["야자나무","열대 수련","바나나","맹그로브"].every(n => animalDB[n]?.isCaught) },
-            "carnivore": { icon: "🪴", name: "식충식물원 탐구 완료", check: () => ["파리지옥","끈끈이주걱","네펜데스","통발"].every(n => animalDB[n]?.isCaught) },
+            "carnivore": { icon: "🪴", name: "식충식물원 탐구 완료", check: () => ["파리지옥","끈끈이주걱","네펜데스","통발","벌레잡이제비꽃"].every(n => animalDB[n]?.isCaught) },
             "master": { icon: "👑", name: "식물 박사", check: () => Object.values(animalDB).filter(d => !d.isBoss && d.isCaught).length >= 50 },
-            "jungle": { icon: "🌲", name: "숲 탐구 완료", check: () => ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"].every(n => animalDB[n]?.isCaught) },
+            "jungle": { icon: "🌲", name: "숲 탐구 완료", check: () => ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무","밤나무"].every(n => animalDB[n]?.isCaught) },
             "allmaster": { icon: "🌟", name: "완전한 식물 박사", check: () => Object.values(animalDB).every(d => d.isCaught) },
             "hardcatch": { icon: "🔬", name: "박사 모드 첫 발견", check: () => (parseInt(localStorage.getItem('hardModeCatch')||'0')) >= 1 },
             "hardmaster": { icon: "💎", name: "박사 모드 마스터", check: () => (parseInt(localStorage.getItem('hardModeCatch')||'0')) >= 10 },
@@ -1479,6 +1485,14 @@
                   story:'식용유 연구소에서 일해요! <b>해바라기 씨앗</b>에서 짜낸 해바라기유는 올리브유처럼 건강에 좋은 기름이에요. 해바라기를 채집해다 줄 수 있어요?',
                   rewardStory:'감사합니다! 🌻 해바라기유는 불포화지방산이 풍부해서 심장 건강에 좋아요. 씨앗 하나에서 이런 유용한 자원이 나온다니 식물은 정말 대단하죠!',
                   type:'catch', target:'해바라기', count:1, exp:150, rewardItem:{'모종삽':5} },
+                { id:'g4', label:'감는 줄기 탐구 — 나팔꽃 채집',
+                  story:'식물 줄기 연구소예요! 줄기는 생김새가 다양해요 — 해바라기처럼 <b>곧은 줄기</b>, 토끼풀처럼 <b>기는 줄기</b>, 그리고 <b>나팔꽃</b>처럼 다른 물체를 감고 오르는 <b>감는 줄기</b>! 나팔꽃을 채집해다 줄 수 있어요?',
+                  rewardStory:'고마워요! 🌺 나팔꽃은 줄기가 다른 물체를 감으며 햇빛을 향해 올라가요. 같은 감는 줄기라도 식물마다 감는 방향이 정해져 있답니다!',
+                  type:'catch', target:'나팔꽃', count:1, exp:200, rewardItem:{'영양제':3} },
+                { id:'g5', label:'줄기 생김새 3종 비교 — 곧은·감는·기는',
+                  story:'과학 교과서에 실을 <b>줄기 생김새 표본</b>을 모으고 있어요! 곧은 줄기(해바라기), 감는 줄기(나팔꽃), 기는 줄기(토끼풀) — 3종을 채집해 비교해 볼까요?',
+                  rewardStory:'완벽해요! 📚 줄기는 식물이 사는 환경에 맞게 다양한 모습으로 자라요. 곧게 서서 햇빛을 받고, 감아 오르고, 땅을 기며 넓게 퍼진답니다!',
+                  type:'catch_any', targets:["해바라기","나팔꽃","토끼풀"], count:3, exp:350, rewardItem:{'관찰 노트':4} },
             ],
             pond: [
                 { id:'p1', label:'수질 정화 실험 — 부레옥잠 채집',
@@ -1513,6 +1527,10 @@
                   story:'건축 연구소에서 물 절약 건물을 설계 중이에요! 선인장·알로에·바오바브처럼 <b>물을 저장하는 식물의 구조</b>를 건물 설계에 응용하려 해요. 3종을 채집해다 줄 수 있어요?',
                   rewardStory:'완벽해요! 🏗️ 선인장의 주름진 몸통은 물이 차면 팽창하는 구조예요. 이 원리로 물 탱크 건물을 설계한 건축가도 있답니다!',
                   type:'catch_any', targets:["선인장","알로에","바오바브 나무"], count:3, exp:400, rewardItem:{'모종삽':5,'영양제':2} },
+                { id:'d3', label:'사막 물탱크 식물 — 용설란 채집',
+                  story:'건조 지역 연구소예요! <b>용설란</b>은 두꺼운 잎에 물을 저장하고 잎 끝 가시로 몸을 지켜요. 잎에서 뽑은 섬유는 밧줄·바구니로도 쓰인답니다. 용설란을 채집해다 줄 수 있어요?',
+                  rewardStory:'감사해요! 🪴 용설란 섬유(사이잘)는 튼튼해서 밧줄과 매트를 만드는 데 쓰여요. 건조한 곳에 사는 식물의 지혜가 생활에 활용되는 예랍니다!',
+                  type:'catch', target:'용설란', count:1, exp:220, rewardItem:{'모종삽':4} },
             ],
             polar: [
                 { id:'po1', label:'크리스마스트리 원조 탐구 — 구상나무 채집',
@@ -1557,6 +1575,10 @@
                   story:'식충식물 박물관을 만들고 있어요! 파리지옥·끈끈이주걱·네펜데스·통발 — 4종을 모두 채집해다 줄 수 있어요? 전시 표본이 필요해요!',
                   rewardStory:'완벽해요! 🏛️ 식충식물들은 질소가 부족한 땅에서 곤충을 잡아 영양분을 보충해요. 각자 다른 방법으로 곤충을 잡는 지혜가 정말 대단하죠!',
                   type:'catch_any', targets:["파리지옥","끈끈이주걱","네펜데스","통발"], count:4, exp:500, rewardItem:{'전문 채집도구':1} },
+                { id:'c4', label:'다섯 번째 덫 — 벌레잡이제비꽃 채집',
+                  story:'식충식물 연구소예요! 파리지옥(닫기), 끈끈이주걱(끈끈이 털), 네펜데스(함정), 통발(빨아들이기)에 이어 <b>벌레잡이제비꽃</b>은 넓은 잎 전체가 끈끈이가 되는 다섯 번째 방식이에요. 채집해다 줄 수 있어요?',
+                  rewardStory:'완벽해요! 🪻 같은 식충식물이라도 곤충을 잡는 방법이 이렇게 다양해요. 모두 영양분이 부족한 땅에서 살아남기 위한 저마다의 지혜랍니다!',
+                  type:'catch', target:'벌레잡이제비꽃', count:1, exp:220, rewardItem:{'관찰 노트':4} },
             ],
             jungle: [
                 { id:'j1', label:'친환경 빨대 제작 — 대나무 채집',
@@ -1571,6 +1593,10 @@
                   story:'생태 교육 연구소에서 숲 도감을 만들고 있어요! 소나무·단풍나무·고사리·참나무·벚나무·감나무 등 6종을 채집해다 줄 수 있어요?',
                   rewardStory:'훌륭해요! 🌲 숲속 식물들은 서로 뿌리와 균사로 연결돼 영양분을 나누는 "균근 네트워크"를 이루고 있어요. 숲은 살아있는 하나의 생명체랍니다!',
                   type:'catch_any', targets:["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"], count:6, exp:400, rewardItem:{'관찰 노트':5} },
+                { id:'j4', label:'가시로 지킨 씨앗 — 밤나무 채집',
+                  story:'숲 생태 연구소예요! <b>밤나무</b>는 씨앗(밤)을 가시투성이 밤송이로 감싸 동물로부터 보호해요. 그런데도 다람쥐가 밤을 옮겨 심어 새 나무가 자란답니다. 밤나무를 채집해다 줄 수 있어요?',
+                  rewardStory:'고마워요! 🌰 다람쥐가 겨울 먹이로 묻어둔 밤 중 잊어버린 것이 이듬해 싹을 틔워요. 동물과 식물이 서로 돕는 멋진 관계랍니다!',
+                  type:'catch', target:'밤나무', count:1, exp:200, rewardItem:{'영양제':3} },
             ],
             hiddenMap: [
                 { id:'h1', label:'생태 교란 식물 조사 — 3종 채집',
@@ -2529,7 +2555,11 @@
             if (bossName === '__sea__') bossName = Math.random() < 0.5 ? '풍란' : '나도풍란';
             if (bossName && animalDB[bossName] && (reEncounterMode || !animalDB[bossName].isCaught) && Math.random() < 0.001) { battle(bossName); return; }
 
-            if (mapName === 'garden') {
+            // ── 신규 추가 종: 기존 확률 체인을 건드리지 않는 pre-roll 방식 ──
+            const EXTRA_SPAWN = { garden:{t:[1,2],name:"나팔꽃"}, desert:{t:[12,13],name:"용설란"}, jungle:{t:[30],name:"밤나무"}, carnivore:{t:[1,2,9],name:"벌레잡이제비꽃"} };
+            const _ex = EXTRA_SPAWN[mapName];
+            if (_ex && _ex.t.indexOf(t) !== -1 && ran < 0.12) a = _ex.name;
+            else if (mapName === 'garden') {
                 if (t === 1)      a = ran < 0.11 ? "민들레" : (ran < 0.22 ? "강아지풀" : (ran < 0.33 ? "토끼풀" : (ran < 0.44 ? "봉선화" : (ran < 0.55 ? "제비꽃" : (ran < 0.66 ? "질경이" : (ran < 0.77 ? "쑥" : (ran < 0.88 ? "도꼬마리" : "무궁화")))))));
                 else if (t === 2) a = ran < 0.2 ? "해바라기" : (ran < 0.4 ? "봉선화" : (ran < 0.58 ? "질경이" : (ran < 0.72 ? "쑥" : (ran < 0.86 ? "무궁화" : "옥수수"))));
             }
@@ -2630,7 +2660,7 @@
             enemySprite.innerText = "";
             playerSprite.innerText = "";
 
-            enemySprite.style.backgroundImage = `url('static/${fullFileMap[a] || "ant.png"}')`;
+            plSetSprite(enemySprite, a);        // 이미지 없으면 식물 이모지로 자동 대체
             enemySprite.style.animation = '';   // 인라인 스타일 초기화
             enemySprite.style.opacity = '1';
             enemySprite.classList.remove('enemy-entrance', 'enemy-floating', 'monster-hit', 'monster-caught', 'boss-glow', 'boss-glow-gold');
@@ -3380,15 +3410,15 @@
 
         function updateMapProgress() { renderQuestPanel();
             const mapAnimals = {
-                'garden':     ["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수"],
+                'garden':     ["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수","나팔꽃"],
                 'underground':["나사말","검정말","물수세미","붕어마름"],
                 'pond':       ["연꽃","수련","부레옥잠","개구리밥","갈대","물상추","마름","부들","창포","생이가래"],
-                'desert':     ["선인장","알로에","바오바브 나무"],
+                'desert':     ["선인장","알로에","바오바브 나무","용설란"],
                 'polar':      ["눈향나무","한라솜다리","주목","구상나무"],
                 'sea':        ["해당화","갯메꽃","순비기나무","퉁퉁마디","나문재"],
                 'deepsea':    ["야자나무","열대 수련","바나나","맹그로브"],
-                'carnivore':  ["파리지옥","끈끈이주걱","네펜데스","통발"],
-                'jungle':     ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"],
+                'carnivore':  ["파리지옥","끈끈이주걱","네펜데스","통발","벌레잡이제비꽃"],
+                'jungle':     ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무","밤나무"],
                 'hiddenMap':  ["돼지풀","단풍잎돼지풀","가시박","서양등골나물","양미역취","환삼덩굴"]
             };
             const mapKo = {'garden':'들판','underground':'물속','pond':'물가','desert':'사막','polar':'고산','sea':'바닷가','deepsea':'열대','carnivore':'식충식물원','jungle':'숲','hiddenMap':'⚠️교란종 구역'};
@@ -3449,6 +3479,7 @@
                     ${d.q ? `<div class="dex-card-quiz-title">📝 학습 문제 (${d.q.length}개${wrongCount>0?' · ❌'+wrongCount+'개 오답':' · ✅ 완벽'})</div>${quizHTML}` : ''}
                 `;
             }
+            var _dci = document.querySelector('#dex-card-modal .dex-card-img'); if (_dci) plSetSprite(_dci, k);
             document.getElementById('dex-card-modal').classList.add('show');
         }
         function closeDexCard() {
@@ -3502,7 +3533,7 @@
             const d = animalDB[k];
             const quizSection = document.getElementById('dex-quiz-section');
             if (d.isCaught) {
-                document.getElementById('dex-image').style.backgroundImage = `url('static/${fullFileMap[k]}')`;
+                plSetSprite(document.getElementById('dex-image'), k);
                 document.getElementById('dex-no').innerText = `No. ${String(d.id).padStart(3, '0')}${d.isBoss ? '  ⚠️ 멸종위기종' : ''}`;
                 document.getElementById('dex-name').innerText = k;
                 document.getElementById('dex-habitat').innerText = `서식지: ${d.habitat}${d.isBoss ? ' · 🔴 희귀' : ''}`;
@@ -3531,6 +3562,7 @@
                 }
             } else {
                 document.getElementById('dex-image').style.backgroundImage = 'none';
+                document.getElementById('dex-image').textContent = '';
                 document.getElementById('dex-name').innerText = "???";
                 document.getElementById('dex-habitat').innerText = "데이터 없음";
                 document.getElementById('dex-look').innerText = "---";
@@ -3934,6 +3966,489 @@
                 bar.style.background = '#ff3b30';
             }
         }
+    </script>
+
+    <!-- ═══════════════ 🌿 생동감 리마스터 (그래픽·연출·학습 강화) ═══════════════
+         기존 게임 로직을 전혀 수정하지 않고, 맵 화면(.map-screen) 위에
+         ① 서식지별 대기 조명  ② 공중 파티클(씨앗·꽃잎·낙엽·물방울·꽃가루)
+         ③ 서식지 학습 캡션  ④ 배틀 필드 분위기 를 얹는 순수 추가 레이어입니다. -->
+    <style>
+        /* ── ① 대기 조명 & 비네트 (맵별 분위기) ── */
+        #pl-atmos { position:absolute; inset:0; pointer-events:none; z-index:25;
+            mix-blend-mode:soft-light; opacity:0; transition:opacity 1.4s ease;
+            background:radial-gradient(ellipse at 50% 36%, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.26) 100%); }
+        #pl-atmos.on { opacity:0.72; }
+        .map-screen[data-map="garden"] #pl-atmos, .map-screen[data-map="lab"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 28%, rgba(255,246,196,0.30) 0%, rgba(110,80,15,0.28) 100%),
+                       repeating-linear-gradient(58deg, rgba(255,255,220,0.11) 0 7px, transparent 7px 32px);
+            animation:pl-shine 16s linear infinite; }
+        .map-screen[data-map="pond"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 30%, rgba(200,240,255,0.30) 0%, rgba(10,60,120,0.30) 100%); }
+        .map-screen[data-map="underground"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 20%, rgba(120,200,180,0.18) 0%, rgba(0,20,15,0.55) 100%); }
+        .map-screen[data-map="desert"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 26%, rgba(255,235,170,0.34) 0%, rgba(150,90,20,0.30) 100%); }
+        .map-screen[data-map="polar"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 30%, rgba(235,248,255,0.34) 0%, rgba(120,150,190,0.28) 100%); }
+        .map-screen[data-map="sea"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 28%, rgba(200,225,255,0.28) 0%, rgba(20,40,110,0.34) 100%); }
+        .map-screen[data-map="deepsea"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 24%, rgba(255,240,180,0.30) 0%, rgba(20,70,30,0.34) 100%),
+                       repeating-linear-gradient(62deg, rgba(255,255,200,0.10) 0 8px, transparent 8px 36px);
+            animation:pl-shine 18s linear infinite; }
+        .map-screen[data-map="carnivore"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 26%, rgba(170,255,160,0.20) 0%, rgba(10,40,10,0.42) 100%); }
+        .map-screen[data-map="jungle"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 22%, rgba(220,255,170,0.24) 0%, rgba(10,45,15,0.40) 100%),
+                       repeating-linear-gradient(66deg, rgba(220,255,180,0.10) 0 6px, transparent 6px 30px);
+            animation:pl-shine 15s linear infinite; }
+        .map-screen[data-map="hiddenMap"] #pl-atmos {
+            background:radial-gradient(ellipse at 50% 30%, rgba(255,180,150,0.20) 0%, rgba(90,10,10,0.44) 100%); }
+        @keyframes pl-shine { from { background-position:0 0, 0 0; } to { background-position:0 0, 240px 0; } }
+
+        /* ── ② 공중 파티클 레이어 ── */
+        #pl-particles { position:absolute; inset:0; pointer-events:none; z-index:26; overflow:hidden; }
+        .pl-p { position:absolute; top:-10%; line-height:1; will-change:top, transform, opacity; }
+        .pl-dot { border-radius:50%; }
+        @keyframes pl-fall-y { from { top:-12%; } to { top:112%; } }
+        @keyframes pl-rise-y { from { top:112%; } to { top:-12%; } }
+        @keyframes pl-wind-x { from { left:-8%; } to { left:108%; } }
+        @keyframes pl-swayrot {
+            0%   { transform:translateX(calc(var(--sway) * -1)) rotate(0deg); }
+            50%  { transform:translateX(var(--sway)) rotate(var(--spin)); }
+            100% { transform:translateX(calc(var(--sway) * -1)) rotate(calc(var(--spin) * 2)); } }
+        @keyframes pl-fade { 0%,100% { opacity:0; } 15%,85% { opacity:var(--op, 0.85); } }
+        .pl-fall { animation:pl-fall-y var(--dur) linear both, pl-swayrot var(--sdur) ease-in-out infinite, pl-fade var(--dur) linear both; }
+        .pl-rise { animation:pl-rise-y var(--dur) linear both, pl-swayrot var(--sdur) ease-in-out infinite, pl-fade var(--dur) linear both; }
+        .pl-wind { animation:pl-wind-x var(--dur) linear both, pl-fade var(--dur) linear both; }
+
+        /* ── ③ 서식지 학습 캡션 (씨앗의 이동·식물 특징) ── */
+        #pl-caption { position:absolute; left:50%; bottom:8px; transform:translateX(-50%) translateY(8px);
+            background:rgba(0,0,0,0.62); color:#fff; font-size:clamp(10px,1.9vmin,14px);
+            padding:5px 13px; border-radius:14px; border:1px solid rgba(255,255,255,0.28);
+            z-index:29; white-space:nowrap; opacity:0; transition:opacity .5s ease, transform .5s ease;
+            pointer-events:none; max-width:94%; overflow:hidden; text-overflow:ellipsis; }
+        #pl-caption.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+        /* ── ④ 배틀 필드 분위기 (은은한 빛 흐름) ── */
+        .pl-battle-sheen { position:absolute; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+        .pl-battle-sheen::before { content:''; position:absolute; inset:-30%;
+            background:radial-gradient(ellipse at 30% 18%, rgba(255,255,255,0.30), transparent 62%);
+            animation:pl-battle-drift 9s ease-in-out infinite alternate; }
+        @keyframes pl-battle-drift { from { transform:translate(-6%,-4%) scale(1); } to { transform:translate(8%,5%) scale(1.14); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pl-p, #pl-atmos, .pl-battle-sheen::before { animation:none !important; }
+        }
+    </style>
+    <script>
+    /* 🖼️ 스프라이트 이미지 폴백 — PNG가 없거나 파일명이 달라도 식물 이모지로 자동 대체
+       (새 식물 종을 추가해도 이미지 누락으로 게임이 깨지지 않게 하는 안전장치) */
+    window.plSetSprite = function (elem, key) {
+        if (!elem) return;
+        var d = (typeof animalDB !== 'undefined') ? animalDB[key] : null;
+        var file = (typeof fullFileMap !== 'undefined' && fullFileMap[key]) ? fullFileMap[key] : 'ant.png';
+        var url = 'static/' + file;
+        elem.textContent = '';
+        elem.style.fontSize = '';
+        elem.style.display = '';
+        elem.style.backgroundImage = "url('" + url + "')";
+        var probe = new Image();
+        probe.onerror = function () {
+            elem.style.backgroundImage = 'none';
+            elem.textContent = (d && d.icon) ? d.icon : '🌱';
+            elem.style.display = 'flex';
+            elem.style.alignItems = 'center';
+            elem.style.justifyContent = 'center';
+            var sz = Math.max(28, Math.round((elem.clientHeight || 80) * 0.62));
+            elem.style.fontSize = sz + 'px';
+        };
+        probe.src = url;
+    };
+
+    /* 🌿 생동감 리마스터 엔진 — data-map 속성을 관찰해 자동 반응 (로직 비침습) */
+    (function () {
+        'use strict';
+        var mScreen, layer, atmos, caption, spawnTimer = null, active = 0, curMap = '';
+
+        // 서식지별: 파티클 종류 / 스폰 주기(ms) / 동시 상한 / 학습 캡션
+        var CFG = {
+            lab:        { kinds:['dust'],                rate:1500, cap:5,  cap2:'🔬 여러 식물이 씨앗을 퍼뜨리는 방법을 관찰해 보자!' },
+            garden:     { kinds:['seed','seed','petal'], rate:650,  cap:14, cap2:'🌬️ 민들레·강아지풀 — 씨앗이 바람을 타고 멀리 퍼져요' },
+            pond:       { kinds:['petal','seed'],        rate:800,  cap:12, cap2:'💧 연꽃·부레옥잠 — 물에 떠서 씨앗을 퍼뜨려요' },
+            underground:{ kinds:['bubble','spore'],      rate:700,  cap:12, cap2:'🫧 물속 식물이 산소 방울을 내뿜어요' },
+            desert:     { kinds:['sand','sand','seed'],  rate:520,  cap:14, cap2:'🏜️ 선인장 — 잎이 가시로 변해 물을 아껴요' },
+            polar:      { kinds:['snow','snow'],         rate:480,  cap:16, cap2:'❄️ 고산 식물은 낮게 자라 추위와 바람을 견뎌요' },
+            sea:        { kinds:['seed','petal'],        rate:760,  cap:12, cap2:'🌊 해당화·순비기나무 — 씨앗이 바닷물에 떠서 퍼져요' },
+            deepsea:    { kinds:['leaf','spore'],        rate:820,  cap:12, cap2:'🌴 열대 식물은 크고 넓은 잎으로 햇빛을 모아요' },
+            carnivore:  { kinds:['gnat','spore'],        rate:640,  cap:13, cap2:'🪲 식충식물이 곤충을 유혹해 잡아 영양분을 얻어요' },
+            jungle:     { kinds:['leaf','leaf','spore'], rate:720,  cap:13, cap2:'🍂 참나무·단풍나무 — 잎이 지고 동물·바람이 씨앗을 옮겨요' },
+            hiddenMap:  { kinds:['pollen','pollen'],     rate:560,  cap:14, cap2:'⚠️ 생태계 교란 식물의 꽃가루가 퍼지고 있어요!' }
+        };
+
+        function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+        function rand(a, b) { return a + Math.random() * (b - a); }
+        function pick(a) { return a[(Math.random() * a.length) | 0]; }
+
+        function build() {
+            mScreen = document.querySelector('.map-screen');
+            if (!mScreen) return false;
+            atmos = el('div'); atmos.id = 'pl-atmos'; mScreen.appendChild(atmos);
+            layer = el('div'); layer.id = 'pl-particles'; mScreen.appendChild(layer);
+            caption = el('div'); caption.id = 'pl-caption'; mScreen.appendChild(caption);
+            var bf = document.querySelector('.battle-field');
+            if (bf && !bf.querySelector('.pl-battle-sheen')) bf.insertBefore(el('div', 'pl-battle-sheen'), bf.firstChild);
+            return true;
+        }
+
+        function makeParticle(kind) {
+            var p = el('div', 'pl-p'), dir = 'pl-fall', op = 0.85, size = rand(6, 12);
+            p.style.setProperty('--sway', (rand(6, 22) | 0) + 'px');
+            p.style.setProperty('--spin', (rand(60, 320) | 0) + 'deg');
+            p.style.setProperty('--sdur', rand(1.8, 3.6).toFixed(2) + 's');
+            switch (kind) {
+                case 'seed':
+                    p.classList.add('pl-dot'); size = rand(5, 9);
+                    p.style.background = 'radial-gradient(circle, #fff 30%, rgba(255,255,255,0.35) 70%, transparent)';
+                    p.style.boxShadow = '0 0 6px rgba(255,255,255,0.7)';
+                    p.style.setProperty('--dur', rand(7, 12).toFixed(1) + 's'); op = 0.9; break;
+                case 'petal':
+                    p.textContent = pick(['🌸', '❀', '🌼']); size = rand(11, 17);
+                    p.style.setProperty('--dur', rand(6, 10).toFixed(1) + 's'); op = 0.92; break;
+                case 'leaf':
+                    p.textContent = pick(['🍃', '🍂', '🍁']); size = rand(13, 20);
+                    p.style.setProperty('--dur', rand(6, 10).toFixed(1) + 's'); op = 0.95; break;
+                case 'bubble':
+                    dir = 'pl-rise'; p.classList.add('pl-dot'); size = rand(6, 14);
+                    p.style.background = 'radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), rgba(180,230,255,0.25) 60%, transparent)';
+                    p.style.border = '1px solid rgba(255,255,255,0.5)';
+                    p.style.setProperty('--dur', rand(5, 9).toFixed(1) + 's'); op = 0.8; break;
+                case 'snow':
+                    p.classList.add('pl-dot'); size = rand(4, 9);
+                    p.style.background = '#fff'; p.style.boxShadow = '0 0 4px rgba(255,255,255,0.8)';
+                    p.style.setProperty('--dur', rand(6, 11).toFixed(1) + 's'); op = 0.9; break;
+                case 'sand':
+                    dir = 'pl-wind'; p.classList.add('pl-dot'); size = rand(3, 6);
+                    p.style.top = (rand(10, 80) | 0) + '%';
+                    p.style.background = 'rgba(230,200,140,0.9)';
+                    p.style.setProperty('--dur', rand(2.5, 4.5).toFixed(1) + 's'); op = 0.7; break;
+                case 'spore':
+                    p.classList.add('pl-dot'); size = rand(3, 6);
+                    p.style.background = 'rgba(200,255,190,0.9)'; p.style.boxShadow = '0 0 5px rgba(160,255,150,0.7)';
+                    p.style.setProperty('--dur', rand(8, 13).toFixed(1) + 's'); op = 0.8; break;
+                case 'gnat':
+                    p.classList.add('pl-dot'); size = rand(2, 4);
+                    p.style.background = '#2b2b2b';
+                    p.style.setProperty('--sway', (rand(18, 40) | 0) + 'px');
+                    p.style.setProperty('--dur', rand(6, 10).toFixed(1) + 's'); op = 0.65; break;
+                case 'pollen':
+                    p.classList.add('pl-dot'); size = rand(4, 8);
+                    p.style.background = 'rgba(220,210,90,0.9)'; p.style.boxShadow = '0 0 6px rgba(200,190,60,0.7)';
+                    p.style.setProperty('--dur', rand(6, 10).toFixed(1) + 's'); op = 0.85; break;
+                default:
+                    p.classList.add('pl-dot'); size = rand(3, 6);
+                    p.style.background = 'rgba(255,255,255,0.5)';
+                    p.style.setProperty('--dur', rand(9, 14).toFixed(1) + 's'); op = 0.5;
+            }
+            p.style.width = size + 'px';
+            if (p.textContent) { p.style.height = 'auto'; p.style.fontSize = size + 'px'; }
+            else { p.style.height = size + 'px'; }
+            if (dir !== 'pl-wind') p.style.left = (rand(2, 96) | 0) + '%';
+            p.style.setProperty('--op', op);
+            p.classList.add(dir);
+            p.addEventListener('animationend', function (ev) {
+                if (ev.animationName === 'pl-fall-y' || ev.animationName === 'pl-rise-y' || ev.animationName === 'pl-wind-x') {
+                    if (p.parentNode) p.parentNode.removeChild(p);
+                    active = Math.max(0, active - 1);
+                }
+            });
+            return p;
+        }
+
+        function spawn() {
+            var cfg = CFG[curMap];
+            if (!cfg || !layer) return;
+            if (active >= (cfg.cap || 14)) return;
+            layer.appendChild(makeParticle(pick(cfg.kinds)));
+            active++;
+        }
+
+        function applyMap(name) {
+            curMap = name;
+            var cfg = CFG[name] || CFG.garden;
+            if (layer) { layer.innerHTML = ''; active = 0; }   // ★ 서식지 전환 시 이전 파티클 정리 → 새 연출 즉시 시작
+            if (atmos) atmos.classList.add('on');
+            if (caption && cfg.cap2) {
+                caption.innerHTML = cfg.cap2;
+                caption.classList.add('show');
+                clearTimeout(caption._t);
+                caption._t = setTimeout(function () { caption.classList.remove('show'); }, 4400);
+            }
+            if (spawnTimer) clearInterval(spawnTimer);
+            spawnTimer = setInterval(spawn, cfg.rate || 800);
+        }
+
+        function init(retry) {
+            try {
+                if (!build()) {
+                    if ((retry || 0) < 40) return setTimeout(function () { init((retry || 0) + 1); }, 300);
+                    return;
+                }
+                new MutationObserver(function () {
+                    var m = mScreen.dataset.map;
+                    if (m && m !== curMap) applyMap(m);
+                }).observe(mScreen, { attributes: true, attributeFilter: ['data-map'] });
+                applyMap(mScreen.dataset.map || (typeof mapName !== 'undefined' ? mapName : 'garden'));
+            } catch (e) { /* 리마스터 레이어는 실패해도 게임 진행에 영향 없음 */ }
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(0); });
+        else init(0);
+    })();
+    </script>
+
+    <!-- ═══════════════ 💡 식물 발명 도감 (생체모방 연계) ═══════════════
+         ① 도감 카드에 "생활 속 발명" 한 줄 추가  ② 생체모방 퀘스트 추가
+         ③ 식물↔발명 짝맞추기 미니 화면. 모두 기존 로직을 감싸는 추가 방식. -->
+    <style>
+        .dex-card-invent { margin-top:8px; padding:8px 12px; background:#eef7ff; border:2px solid #93c5fd;
+            border-radius:8px; font-size:clamp(12px,2vmin,17px); line-height:1.55; color:#1e3a5f; }
+        #dex-invent-side { margin-top:8px; padding:7px 11px; background:#eef7ff; border:2px solid #93c5fd;
+            border-radius:8px; font-size:clamp(11px,2vmin,16px); line-height:1.5; color:#1e3a5f; }
+        #bio-open-btn { padding:4px 12px; background:#0ea5e9; color:#fff; border:none; border-radius:6px;
+            cursor:pointer; font-family:'NeoDunggeunmo',monospace; font-size:clamp(12px,2.2vmin,18px); white-space:nowrap; }
+
+        #bio-view { position:fixed; inset:0; background:rgba(5,13,26,0.94); z-index:900; display:none;
+            justify-content:center; align-items:center; }
+        .bio-box { width:min(720px,95vw); height:min(640px,92vh); background:#0f5132; border:8px solid #14532d;
+            border-radius:18px; display:flex; flex-direction:column; padding:14px; box-shadow:0 0 40px rgba(0,0,0,0.7); }
+        .bio-header { display:flex; justify-content:space-between; align-items:center; color:#fff;
+            font-size:clamp(16px,3.2vmin,24px); font-weight:bold; padding:4px 6px 10px; }
+        .bio-close { cursor:pointer; background:#1a1a1a; color:#fff; border-radius:6px; padding:4px 12px; font-size:0.8em; }
+        .bio-tabs { display:flex; gap:8px; margin-bottom:8px; }
+        .bio-tab { flex:1; padding:8px; border:3px solid #14532d; background:#dcfce7; color:#14532d; font-weight:bold;
+            border-radius:8px; cursor:pointer; font-family:'NeoDunggeunmo',monospace; font-size:clamp(13px,2.5vmin,18px); }
+        .bio-tab.active { background:#facc15; border-color:#a16207; color:#713f12; }
+        .bio-body { flex:1; background:#fff; border:4px solid #14532d; border-radius:10px; overflow-y:auto; padding:10px; }
+        .bio-card { display:flex; align-items:center; gap:10px; padding:9px 11px; margin-bottom:8px;
+            background:#f0fdf4; border:2px solid #bbf7d0; border-radius:10px; }
+        .bio-card.locked { opacity:0.55; filter:grayscale(0.6); }
+        .bio-ic { font-size:clamp(24px,5vmin,36px); flex-shrink:0; width:1.4em; text-align:center; }
+        .bio-card .bio-txt { font-size:clamp(12px,2.1vmin,17px); line-height:1.5; color:#1a1a1a; }
+        .bio-card .bio-inv { color:#0369a1; font-weight:bold; }
+        .bio-card .bio-how { color:#4b5563; font-size:0.86em; }
+        .bio-q-invent { font-size:clamp(16px,3.2vmin,23px); font-weight:bold; text-align:center; color:#1a1a1a;
+            background:#eff6ff; border:3px solid #60a5fa; border-radius:10px; padding:14px; margin-bottom:6px; line-height:1.5; }
+        .bio-q-sub { text-align:center; color:#64748b; font-size:clamp(12px,2.2vmin,16px); margin-bottom:10px; }
+        .bio-opt { display:flex; align-items:center; gap:10px; padding:11px 14px; margin-bottom:9px; background:#f0f9ff;
+            border:3px solid #1a1a1a; border-radius:10px; cursor:pointer; box-shadow:0 3px 0 #1a1a1a;
+            font-size:clamp(14px,2.6vmin,20px); font-weight:bold; color:#1a1a1a; font-family:'NeoDunggeunmo',monospace; }
+        .bio-opt:active { transform:translateY(3px); box-shadow:0 0 #1a1a1a; }
+        .bio-opt.correct { background:#dcfce7 !important; border-color:#16a34a !important; }
+        .bio-opt.wrong { background:#fee2e2 !important; border-color:#dc2626 !important; }
+        .bio-feedback { text-align:center; font-weight:bold; font-size:clamp(14px,2.8vmin,20px); min-height:26px; margin:8px 0; }
+        .bio-next { display:block; width:100%; padding:12px; background:#22c55e; color:#fff; border:4px solid #14532d;
+            border-radius:10px; font-family:'NeoDunggeunmo',monospace; font-size:clamp(15px,3vmin,20px); font-weight:bold;
+            cursor:pointer; margin-top:4px; }
+        .bio-score { text-align:center; color:#fff; font-size:clamp(13px,2.4vmin,18px); margin-bottom:8px; }
+    </style>
+    <script>
+    /* 💡 식물 발명 도감 (생체모방) — 순수 추가 모듈 */
+    (function () {
+        // ── 식물 → 발명품·아이디어 데이터 ──
+        var INVENT_DB = {
+            "연꽃":        { invent:"방수·자기세정 표면(연잎 효과)", how:"잎의 미세한 돌기가 물방울을 튕겨냄 → 방수 옷·안 더러워지는 유리" },
+            "수련":        { invent:"물에 뜨는 잎 구조 연구", how:"잎·줄기 속 공기 통로 → 가벼우면서 물에 뜨는 소재" },
+            "열대 수련":   { invent:"수정궁 같은 대형 유리 건축", how:"거대한 잎을 받치는 방사형 잎맥 → 큰 지붕의 뼈대 구조" },
+            "도꼬마리":    { invent:"벨크로(찍찍이)", how:"갈고리 모양 가시가 털·옷에 착 달라붙음" },
+            "파리지옥":    { invent:"초고속 로봇 집게(그리퍼)", how:"0.1초 만에 닫히는 잎 → 빠르게 무는 로봇 손" },
+            "네펜데스":    { invent:"안 묻는 미끄럼 표면(SLIPS)", how:"통 안쪽의 미끄러운 막 → 케첩병·피 안 묻는 의료 표면" },
+            "끈끈이주걱":  { invent:"의료용 생체 접착제", how:"곤충을 붙잡는 끈끈한 점액 → 상처 붙이는 접착제" },
+            "벌레잡이제비꽃": { invent:"끈끈이 포집 표면", how:"잎 전체의 끈끈한 액 → 벌레·먼지를 붙잡는 표면" },
+            "단풍나무":    { invent:"한 날개 드론·헬리콥터", how:"빙글빙글 도는 씨앗(자동회전) → 날개 하나로 나는 드론" },
+            "민들레":      { invent:"친환경 타이어 고무 · 초소형 비행 센서", how:"줄기 속 하얀 즙(라텍스) / 솜털이 바람에 뜸" },
+            "소나무":      { invent:"땀 차면 통풍구 열리는 옷", how:"습도에 따라 열리고 닫히는 솔방울 비늘" },
+            "해바라기":    { invent:"해 따라 도는 태양광 패널", how:"꽃이 해를 따라 돎 / 씨앗의 나선 배열" },
+            "선인장":      { invent:"안개에서 물 모으는 그물", how:"가시가 안개 속 물방울을 모아 흘려보냄" },
+            "나팔꽃":      { invent:"감아 오르는 덩굴 로봇", how:"줄기가 지지대를 감아 오름(감는 줄기)" },
+            "밤나무":      { invent:"충격 흡수 보호 포장", how:"가시 밤송이가 씨앗을 감싸 보호함" },
+            "대나무":      { invent:"가볍고 강한 건축·내진 구조", how:"마디가 있는 속 빈 줄기 → 튼튼하고 잘 안 부러짐" },
+            "부레옥잠":    { invent:"물 정화 장치", how:"뿌리가 물속 오염물질을 흡수해 물을 맑게 함" },
+            "갈대":        { invent:"지붕·돗자리·방음재", how:"속이 빈 질긴 줄기" },
+            "은행나무":    { invent:"혈액순환 돕는 약(징코)", how:"잎에서 뽑은 성분" },
+            "바나나":      { invent:"친환경 옷감(바나나 섬유)", how:"줄기에서 뽑은 튼튼한 섬유" },
+            "맹그로브":    { invent:"바닷물 거르기(담수화 영감)·해안 방파", how:"뿌리가 소금기를 걸러냄" },
+            "이끼":        { invent:"단열·방음 벽", how:"공기층을 품어 열·소리를 막음" },
+            "용설란":      { invent:"밧줄·매트 섬유(사이잘)", how:"질기고 튼튼한 잎 섬유" },
+            "알로에":      { invent:"화장품·화상 치료제", how:"잎 속 투명한 젤" }
+        };
+
+        // ── ② 생체모방 퀘스트 추가 (런타임 push — 각 맵에서 잡을 때 진행) ──
+        function addQuest(map, quest) {
+            try {
+                if (typeof QUESTS === 'undefined' || !QUESTS[map]) return;
+                if (QUESTS[map].some(function (q) { return q.id === quest.id; })) return;
+                QUESTS[map].push(quest);
+            } catch (e) {}
+        }
+        addQuest('garden', { id:'bio_garden3', label:'💡 자연을 모방한 발명 3종 — 도꼬마리·해바라기·나팔꽃',
+            story:'발명 연구소예요! 자연은 발명의 보물창고랍니다. <b>도꼬마리</b>(벨크로), <b>해바라기</b>(태양광), <b>나팔꽃</b>(덩굴 로봇)의 주인공 식물 3종을 채집해다 줄 수 있어요?',
+            rewardStory:'💡 도꼬마리→벨크로(찍찍이), 해바라기→해 따라 도는 태양광 패널, 나팔꽃→감아 오르는 덩굴 로봇! 자연을 본떠 만드는 걸 <b>생체모방</b>이라고 해요.',
+            type:'catch_any', targets:['도꼬마리','해바라기','나팔꽃'], count:3, exp:350, rewardItem:{'관찰 노트':4} });
+        addQuest('pond', { id:'bio_lotus', label:'☔ 연잎 방수의 비밀 — 연꽃 채집',
+            story:'방수 소재 연구소예요! <b>연꽃 잎</b>은 물방울이 굴러 떨어지는 방수 효과가 있어요. 이 원리를 연구하려고 하는데 연꽃을 채집해다 줄 수 있어요?',
+            rewardStory:'☔ 연잎의 미세한 돌기가 물을 튕겨내는 <b>연잎 효과</b>로 방수 옷, 안 더러워지는 유리·페인트가 만들어졌어요!',
+            type:'catch', target:'연꽃', count:1, exp:200, rewardItem:{'뜰채':2} });
+        addQuest('desert', { id:'bio_cactus', label:'💧 안개에서 물 모으기 — 선인장 채집',
+            story:'사막 물 부족 연구소예요! <b>선인장 가시</b>는 안개 속 물방울을 모아 뿌리로 흘려보내요. 이 원리로 물 모으는 그물을 연구 중이에요. 선인장을 채집해다 줄 수 있어요?',
+            rewardStory:'💧 선인장 가시가 안개를 물로 바꾸는 원리로, 물이 부족한 지역에서 <b>안개 포집 그물</b>이 실제로 쓰이고 있어요!',
+            type:'catch', target:'선인장', count:1, exp:200, rewardItem:{'영양제':2} });
+        addQuest('jungle', { id:'bio_maplepine', label:'🚁 씨앗이 준 발명 — 단풍나무·소나무 채집',
+            story:'항공·소재 연구소예요! <b>단풍나무</b> 씨앗의 회전 원리와 <b>솔방울</b>의 습도 반응 원리를 연구해요. 두 식물을 채집해다 줄 수 있어요?',
+            rewardStory:'🚁 단풍 씨앗의 자동회전으로 <b>한 날개 드론</b>이, 솔방울이 습도에 따라 열리는 원리로 <b>땀 차면 통풍되는 옷</b>이 만들어졌어요!',
+            type:'catch_any', targets:['단풍나무','소나무'], count:2, exp:300, rewardItem:{'관찰 노트':3} });
+        addQuest('deepsea', { id:'bio_lily', label:'🏛️ 수정궁의 비밀 — 열대 수련 채집',
+            story:'건축 연구소예요! 1851년 세계 최대 유리 건물 <b>수정궁</b>은 거대한 <b>열대 수련</b> 잎의 구조를 본떠 지었어요. 열대 수련을 채집해다 줄 수 있어요?',
+            rewardStory:'🏛️ 거대한 수련 잎을 받치는 잎맥 구조를 본떠 큰 지붕의 뼈대를 만들었어요. "자연이 엔지니어였다"는 유명한 이야기랍니다!',
+            type:'catch', target:'열대 수련', count:1, exp:250, rewardItem:{'영양제':3} });
+        addQuest('carnivore', { id:'bio_slips', label:'🧪 안 묻는 표면 SLIPS — 네펜데스 채집',
+            story:'표면 소재 연구소예요! <b>네펜데스(벌레잡이통풀)</b> 안쪽의 미끄러운 막을 본떠 아무것도 안 묻는 표면을 연구해요. 네펜데스를 채집해다 줄 수 있어요?',
+            rewardStory:'🧪 벌레잡이통풀을 본뜬 미끄럼 표면 <b>SLIPS</b>는 케첩이 잘 나오는 병, 피·기름이 안 묻는 의료 표면에 쓰여요!',
+            type:'catch', target:'네펜데스', count:1, exp:220, rewardItem:{'관찰 노트':3} });
+
+        // ── ① 도감에 "생활 속 발명" 줄 추가 (기존 함수 감싸기) ──
+        function inventHTML(info) {
+            return '🔧 <b>생활 속 발명</b>: <span style="color:#0369a1;font-weight:bold">' + info.invent +
+                   '</span><br><span style="font-size:0.9em;color:#4b5563">— ' + info.how + '</span>';
+        }
+        if (typeof window.showDexCard === 'function') {
+            var _origCard = window.showDexCard;
+            window.showDexCard = function (k) {
+                _origCard.call(this, k);
+                try {
+                    var info = INVENT_DB[k], d = (typeof animalDB !== 'undefined') ? animalDB[k] : null;
+                    var content = document.getElementById('dex-card-content');
+                    if (info && d && d.isCaught && content && !content.querySelector('.dex-card-invent')) {
+                        var div = document.createElement('div');
+                        div.className = 'dex-card-invent';
+                        div.innerHTML = inventHTML(info);
+                        var traitEl = content.querySelector('.dex-card-trait');
+                        if (traitEl) traitEl.insertAdjacentElement('afterend', div); else content.appendChild(div);
+                    }
+                } catch (e) {}
+            };
+        }
+        if (typeof window.showDex === 'function') {
+            var _origDex = window.showDex;
+            window.showDex = function (k) {
+                _origDex.call(this, k);
+                try {
+                    var box = document.querySelector('#dex-detail .dex-description-box') || document.querySelector('.dex-description-box');
+                    if (!box) return;
+                    var old = document.getElementById('dex-invent-side');
+                    if (old) old.remove();
+                    var info = INVENT_DB[k], d = (typeof animalDB !== 'undefined') ? animalDB[k] : null;
+                    if (info && d && d.isCaught) {
+                        var p = document.createElement('p');
+                        p.id = 'dex-invent-side';
+                        p.innerHTML = inventHTML(info);
+                        box.appendChild(p);
+                    }
+                } catch (e) {}
+            };
+        }
+
+        // ── ③ 식물↔발명 짝맞추기 미니 화면 ──
+        function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+        var view;
+        function buildView() {
+            view = el('div'); view.id = 'bio-view';
+            view.innerHTML =
+                '<div class="bio-box">' +
+                  '<div class="bio-header"><span>💡 식물 발명 도감</span><span class="bio-close">✕ 닫기</span></div>' +
+                  '<div class="bio-tabs">' +
+                    '<button class="bio-tab active" data-tab="gallery">📖 갤러리</button>' +
+                    '<button class="bio-tab" data-tab="quiz">🎯 짝맞추기</button>' +
+                  '</div>' +
+                  '<div class="bio-body" id="bio-body"></div>' +
+                '</div>';
+            document.body.appendChild(view);
+            view.querySelector('.bio-close').addEventListener('click', closeView);
+            view.addEventListener('click', function (e) { if (e.target === view) closeView(); });
+            view.querySelectorAll('.bio-tab').forEach(function (t) {
+                t.addEventListener('click', function () {
+                    view.querySelectorAll('.bio-tab').forEach(function (x) { x.classList.remove('active'); });
+                    t.classList.add('active');
+                    if (t.dataset.tab === 'gallery') renderGallery(); else renderQuiz();
+                });
+            });
+        }
+        function openView() { if (!view) buildView(); view.style.display = 'flex'; renderGallery();
+            view.querySelectorAll('.bio-tab').forEach(function (x, i) { x.classList.toggle('active', i === 0); }); }
+        function closeView() { if (view) view.style.display = 'none'; }
+
+        function renderGallery() {
+            var body = document.getElementById('bio-body'); if (!body) return;
+            var html = '';
+            Object.keys(INVENT_DB).forEach(function (k) {
+                var info = INVENT_DB[k], d = (typeof animalDB !== 'undefined') ? animalDB[k] : null;
+                var caught = d && d.isCaught, icon = d ? d.icon : '🌱';
+                html += '<div class="bio-card' + (caught ? '' : ' locked') + '">' +
+                    '<span class="bio-ic">' + (caught ? icon : '❓') + '</span>' +
+                    '<div class="bio-txt"><b>' + (caught ? k : '???') + '</b> → <span class="bio-inv">' + info.invent + '</span>' +
+                    '<br><span class="bio-how">' + info.how + '</span></div></div>';
+            });
+            body.innerHTML = html;
+        }
+
+        var quizAnswered = false;
+        function renderQuiz() {
+            var body = document.getElementById('bio-body'); if (!body) return;
+            var keys = Object.keys(INVENT_DB);
+            var answer = keys[(Math.random() * keys.length) | 0];
+            var opts = [answer];
+            while (opts.length < 3) { var c = keys[(Math.random() * keys.length) | 0]; if (opts.indexOf(c) === -1) opts.push(c); }
+            for (var i = opts.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0; var t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+            quizAnswered = false;
+            var html = '<div class="bio-score" id="bio-score">🎯 이 발명은 어떤 식물에서 아이디어를 얻었을까요?</div>' +
+                '<div class="bio-q-invent">' + INVENT_DB[answer].invent + '</div>' +
+                '<div class="bio-q-sub">' + INVENT_DB[answer].how + '</div>';
+            opts.forEach(function (k) {
+                var d = (typeof animalDB !== 'undefined') ? animalDB[k] : null;
+                html += '<div class="bio-opt" data-k="' + k + '"><span>' + (d ? d.icon : '🌱') + '</span><span>' + k + '</span></div>';
+            });
+            html += '<div class="bio-feedback" id="bio-feedback"></div>';
+            body.innerHTML = html;
+            body.querySelectorAll('.bio-opt').forEach(function (o) {
+                o.addEventListener('click', function () {
+                    if (quizAnswered) return; quizAnswered = true;
+                    var fb = document.getElementById('bio-feedback');
+                    if (o.dataset.k === answer) {
+                        o.classList.add('correct'); fb.style.color = '#16a34a'; fb.textContent = '⭕ 정답! ' + answer;
+                    } else {
+                        o.classList.add('wrong'); fb.style.color = '#dc2626'; fb.textContent = '❌ 정답은 ' + answer + ' 예요';
+                        body.querySelectorAll('.bio-opt').forEach(function (x) { if (x.dataset.k === answer) x.classList.add('correct'); });
+                    }
+                    var next = el('button', 'bio-next'); next.textContent = '다음 문제 ▶';
+                    next.addEventListener('click', renderQuiz);
+                    body.appendChild(next);
+                });
+            });
+        }
+
+        // ── 도감 헤더에 "💡 발명" 버튼 주입 ──
+        function injectButton(retry) {
+            var header = document.querySelector('#pokedex-view .dex-header');
+            if (!header) { if ((retry || 0) < 40) return setTimeout(function () { injectButton((retry || 0) + 1); }, 400); return; }
+            if (header.querySelector('#bio-open-btn')) return;
+            var btn = el('button'); btn.id = 'bio-open-btn'; btn.textContent = '💡 발명';
+            btn.addEventListener('click', openView);
+            var closeBtn = header.querySelector('button');
+            if (closeBtn) header.insertBefore(btn, closeBtn); else header.appendChild(btn);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { injectButton(0); });
+        else injectButton(0);
+    })();
     </script>
 </body>
 </html>

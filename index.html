@@ -1124,16 +1124,16 @@
 
         const badgeDB = {
             "newbie": { icon: "🌱", name: "꼬마 탐구자", check: () => Object.values(animalDB).some(d => d.isCaught) },
-            "garden": { icon: "🌼", name: "들판 탐구 완료", check: () => ["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수","나팔꽃"].every(name => animalDB[name]?.isCaught) },
+            "garden": { icon: "🌼", name: "들판 탐구 완료", check: () => ["민들레","강아지풀","봉선화","해바라기","토끼풀","제비꽃","질경이","쑥","도꼬마리","무궁화","옥수수"].every(name => animalDB[name]?.isCaught) },
             "underground": { icon: "🌿", name: "물속 탐구 완료", check: () => ["나사말","검정말","물수세미","붕어마름"].every(name => animalDB[name]?.isCaught) },
             "pond": { icon: "🪷", name: "물가 탐구 완료", check: () => ["연꽃","수련","부레옥잠","개구리밥","갈대","물상추","마름","부들","창포","생이가래"].every(name => animalDB[name]?.isCaught) },
             "desert": { icon: "🏜️", name: "사막 탐구 완료", check: () => ["선인장","알로에","바오바브 나무","용설란"].every(name => animalDB[name]?.isCaught) },
             "polar": { icon: "🏔️", name: "고산 탐구 완료", check: () => ["눈향나무","한라솜다리","주목","구상나무"].every(name => animalDB[name]?.isCaught) },
             "sea": { icon: "🌊", name: "바닷가 탐구 완료", check: () => ["해당화","갯메꽃","순비기나무","퉁퉁마디","나문재"].every(name => animalDB[name]?.isCaught) },
             "deepsea": { icon: "🌴", name: "열대 탐구 완료", check: () => ["야자나무","열대 수련","바나나","맹그로브"].every(n => animalDB[n]?.isCaught) },
-            "carnivore": { icon: "🪴", name: "식충식물원 탐구 완료", check: () => ["파리지옥","끈끈이주걱","네펜데스","통발","벌레잡이제비꽃"].every(n => animalDB[n]?.isCaught) },
+            "carnivore": { icon: "🪴", name: "식충식물원 탐구 완료", check: () => ["파리지옥","끈끈이주걱","네펜데스","통발"].every(n => animalDB[n]?.isCaught) },
             "master": { icon: "👑", name: "식물 박사", check: () => Object.values(animalDB).filter(d => !d.isBoss && d.isCaught).length >= 50 },
-            "jungle": { icon: "🌲", name: "숲 탐구 완료", check: () => ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무","밤나무"].every(n => animalDB[n]?.isCaught) },
+            "jungle": { icon: "🌲", name: "숲 탐구 완료", check: () => ["소나무","단풍나무","고사리","참나무","은행나무","벚나무","떡갈나무","산철쭉","이끼","진달래","감나무","대나무"].every(n => animalDB[n]?.isCaught) },
             "allmaster": { icon: "🌟", name: "완전한 식물 박사", check: () => Object.values(animalDB).every(d => d.isCaught) },
             "hardcatch": { icon: "🔬", name: "박사 모드 첫 발견", check: () => (parseInt(localStorage.getItem('hardModeCatch')||'0')) >= 1 },
             "hardmaster": { icon: "💎", name: "박사 모드 마스터", check: () => (parseInt(localStorage.getItem('hardModeCatch')||'0')) >= 10 },
@@ -2558,7 +2558,7 @@
             // ── 신규 추가 종: 기존 확률 체인을 건드리지 않는 pre-roll 방식 ──
             const EXTRA_SPAWN = { garden:{t:[1,2],name:"나팔꽃"}, desert:{t:[12,13],name:"용설란"}, jungle:{t:[30],name:"밤나무"}, carnivore:{t:[1,2,9],name:"벌레잡이제비꽃"} };
             const _ex = EXTRA_SPAWN[mapName];
-            if (_ex && _ex.t.indexOf(t) !== -1 && ran < 0.12) a = _ex.name;
+            if (_ex && _ex.t.indexOf(t) !== -1 && ran < 0.20) a = _ex.name;
             else if (mapName === 'garden') {
                 if (t === 1)      a = ran < 0.11 ? "민들레" : (ran < 0.22 ? "강아지풀" : (ran < 0.33 ? "토끼풀" : (ran < 0.44 ? "봉선화" : (ran < 0.55 ? "제비꽃" : (ran < 0.66 ? "질경이" : (ran < 0.77 ? "쑥" : (ran < 0.88 ? "도꼬마리" : "무궁화")))))));
                 else if (t === 2) a = ran < 0.2 ? "해바라기" : (ran < 0.4 ? "봉선화" : (ran < 0.58 ? "질경이" : (ran < 0.72 ? "쑥" : (ran < 0.86 ? "무궁화" : "옥수수"))));

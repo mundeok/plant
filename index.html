@@ -2582,7 +2582,7 @@
             // ── 신규 추가 종: 기존 확률 체인을 건드리지 않는 pre-roll 방식 ──
             const EXTRA_SPAWN = { garden:{t:[1,2],name:"나팔꽃"}, desert:{t:[12,13],name:"용설란"}, jungle:{t:[30],name:"밤나무"}, carnivore:{t:[1,2,9],name:"벌레잡이제비꽃"} };
             const _ex = EXTRA_SPAWN[mapName];
-            if (_ex && _ex.t.indexOf(t) !== -1 && ran < 0.20) a = _ex.name;
+            if (_ex && _ex.t.indexOf(t) !== -1 && Math.random() < 0.20) a = _ex.name;
             else if (mapName === 'garden') {
                 if (t === 1)      a = ran < 0.11 ? "민들레" : (ran < 0.22 ? "강아지풀" : (ran < 0.33 ? "토끼풀" : (ran < 0.44 ? "봉선화" : (ran < 0.55 ? "제비꽃" : (ran < 0.66 ? "질경이" : (ran < 0.77 ? "쑥" : (ran < 0.88 ? "도꼬마리" : "무궁화")))))));
                 else if (t === 2) a = ran < 0.2 ? "해바라기" : (ran < 0.4 ? "봉선화" : (ran < 0.58 ? "질경이" : (ran < 0.72 ? "쑥" : (ran < 0.86 ? "무궁화" : "옥수수"))));
@@ -2634,6 +2634,8 @@
             isBossEncounter = !!(animalDB[a] && animalDB[a].isBoss); // ← 플래시/흔들림 전에 먼저 설정
             const thisBattleSession = battleSessionId;
             locked = true; curA = a; stg = 0; hp = 100; playerHp = 100;
+            runAwayConfirm = false;
+            if (actionItems[3]) { actionItems[3].innerText = '4. 도망치다'; actionItems[3].style.color = ''; }
             const phBar = document.getElementById('player-hp');
             if (phBar) { phBar.style.width = '100%'; phBar.style.background = '#22c55e'; }
             const fl = document.getElementById('encounter-flash');
@@ -2905,7 +2907,26 @@
         if (actionItems[0]) actionItems[0]._touchFn = () => startQuiz(battleEvent());
         if (actionItems[1]) actionItems[1]._touchFn = () => openBag(battleEvent());
         if (actionItems[2]) actionItems[2]._touchFn = () => observeAnimal(battleEvent());
-        if (actionItems[3]) actionItems[3]._touchFn = () => runAway(battleEvent());
+        let runAwayConfirm = false;
+        if (actionItems[3]) actionItems[3]._touchFn = () => {
+            if (!runAwayConfirm) {
+                runAwayConfirm = true;
+                actionItems[3].innerText = '❗ 정말 도망?';
+                actionItems[3].style.color = '#ef4444';
+                setTimeout(() => {
+                    if (runAwayConfirm) {
+                        runAwayConfirm = false;
+                        actionItems[3].innerText = '4. 도망치다';
+                        actionItems[3].style.color = '';
+                    }
+                }, 2000);
+            } else {
+                runAwayConfirm = false;
+                actionItems[3].innerText = '4. 도망치다';
+                actionItems[3].style.color = '';
+                runAway(battleEvent());
+            }
+        };
 
         // 퀴즈 중 적 스프라이트(몬스터 그림)만 탭 → 도망치다
         // ★ 수정: battle-field 전체 → enemy-sprite 영역만으로 범위 축소

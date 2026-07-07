@@ -683,7 +683,7 @@
             // ② 점수 유효성 검사 (조작 방지)
             if (!entry.name || entry.score > 50000 || entry.caught > 95 || entry.quizScore > 70 || entry.shinyCount > 95) return;
             try {
-                const ref = doc(db, "plant_rankings", entry.name);
+                const ref = doc(db, "plant_rankings", playerUID);
                 const existing = await getDoc(ref);
                 // ③ 기존 최고 점수보다 낮으면 덮어쓰지 않음
                 if (existing.exists() && existing.data().score >= entry.score) return;
@@ -785,6 +785,7 @@
                     <div class="btn-ui" id="hard-mode-btn" onclick="toggleHardMode()">🔬 박사</div>
                     <div class="btn-ui" id="reenc-btn" onclick="toggleReEncounter()">🔁 재조우</div>
                     <div class="btn-ui" style="background:#92400e !important;" onclick="openRanking()">🏆 랭킹</div>
+                    <div class="btn-ui" style="background:#0369a1 !important;" onclick="showMyScore()">📊 내 점수</div>
                     <div class="btn-ui reset-btn" onclick="resetGame()">🔄 리셋</div>
                     <div class="btn-ui fs-btn" id="fs-btn" onclick="toggleFullscreen()">⛶ 전체</div>
                 </div>
@@ -1150,6 +1151,9 @@
         let earnedBadges = [];
         let inventory = { "모종삽": 0, "뜰채": 3, "영양제": 10, "관찰 노트": 10, "전문 채집도구": 0 };
         let pLevel = 1, pExp = 0, maxExp = 100;
+        // 동명이인 구분용 고유 ID (첫 실행 시 생성 후 localStorage에 영구 저장)
+        let playerUID = localStorage.getItem('plantGame_uid');
+        if (!playerUID) { playerUID = Date.now().toString(36) + Math.random().toString(36).slice(2,7); localStorage.setItem('plantGame_uid', playerUID); }
         let mapName = 'lab', px = 7, py = 12, locked = false, wait = false, curA, stg, hp, playerHp = 100, inQuizMode = false;
         let hardMode = false, quizTimer = null, currentHardModeCorrectQ = -1;
         let reEncounterMode = true; // true=일반(재조우 허용), false=안전(잡은 동물 미출현)
@@ -1274,6 +1278,26 @@
         }
 
         /* ========== 랭킹 시스템 ========== */
+        function showMyScore() {
+            const caught = Object.values(animalDB).filter(d => d.isCaught).length;
+            const totalAnimals = Object.values(animalDB).length;
+            const allCaught = caught === totalAnimals;
+            const shinyCount = Object.keys(shinyDB || {}).length;
+            const score = calcTotalScore();
+            const lines = [
+                `👤 ${playerName}  Lv.${pLevel}`,
+                ``,
+                `📊 총 점수: ${score.toLocaleString()}점`,
+                ``,
+                `🌿 채집 식물: ${caught} / ${totalAnimals}종  (+${caught*100}점)`,
+                `⭐ 레벨 보너스: Lv.${pLevel}  (+${pLevel*50}점)`,
+                `📝 최종 퀴즈: ${finalQuizBestScore}점  (+${finalQuizBestScore*200}점)`,
+                shinyCount > 0 ? `✨ 빛나는 식물: ${shinyCount}종  (+${shinyCount*50}점)` : `✨ 빛나는 식물: 0종`,
+                allCaught ? `👑 전체 채집 보너스: +1000점` : `👑 전체 채집 보너스: 미달성`,
+            ];
+            alert(lines.join('\n'));
+        }
+
         function calcTotalScore() {
             const caught = Object.values(animalDB).filter(d => d.isCaught).length;
             const totalAnimals = Object.values(animalDB).length;

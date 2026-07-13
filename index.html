@@ -2891,24 +2891,8 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
             document.getElementById('msg-box-battle').classList.remove('split');
 
             // ★ 색다른 표본 판정 (기본 1/200, 야간 1/50, 히든맵 1/30)
-// 1. 기본 서식지/시간별 확률 세팅
-let _shinyRate = mapName === 'hiddenMap' ? 0.033 : isNightTime() ? 0.02 : 0.005;[cite: 1]
-
-// 💡 [조건 1] 레벨 10 이상 숙련자 보너스 (일반 식물 기준)
-if (pLevel >= 10 && !isBossEncounter) {[cite: 1]
-    // 낮(clear)일 때는 확실하게 3%로 고정, 밤이나 히든맵은 기존 확률의 3배 버프!
-    _shinyRate = (currentWeather === 'clear' && !isNightTime()) ? 0.03 : (_shinyRate * 3);[cite: 1]
-}
-
-// 2. 최종 샤이니 배틀 여부 결정 (주사위는 여기서 딱 한 번만!)
-if (isBossEncounter) {[cite: 1]
-    // 💡 [조건 2] 멸종위기종(보스) 전용 확률 세팅 (처음 5% / 다시 만남 10%)
-    let bossShinyRate = isReviewBattle ? 0.10 : 0.05; [cite: 1]
-    isShinyBattle = Math.random() < bossShinyRate;[cite: 1]
-} else {
-    // 일반 식물은 서식지/레벨 버프가 반영된 확률 적용
-    isShinyBattle = Math.random() < _shinyRate;[cite: 1]
-}
+            const _shinyRate = mapName === 'hiddenMap' ? 0.033 : isNightTime() ? 0.02 : 0.005;
+            isShinyBattle = !isBossEncounter && Math.random() < _shinyRate;
             if (isShinyBattle) {
                 enemySprite.classList.add('shiny-enemy');
                 // ✨ 별 파티클 연출

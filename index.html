@@ -659,6 +659,7 @@
         .rank-row.rank-2 { border-color:#94a3b8; background:linear-gradient(135deg,#151a20,#1e2530); }
         .rank-row.rank-3 { border-color:#c97c2c; background:linear-gradient(135deg,#1a1208,#231908); }
         .rank-row.rank-me { outline:3px solid #3b82f6; outline-offset:2px; }
+        .my-rank-banner { position:sticky; top:0; z-index:5; background:#1e3a5f; color:#e0f2fe; border:2px solid #3b82f6; border-radius:10px; padding:10px 14px; margin-bottom:8px; font-size:clamp(14px,3vmin,18px); text-align:center; box-shadow:0 3px 12px rgba(0,0,0,0.55); }
         .rank-num { font-size:clamp(18px,4.5vmin,26px); text-align:center; }
         .rank-name { font-size:clamp(14px,3.5vmin,18px); color:#f8fafc; font-weight:700; }
         .rank-detail { font-size:11px; color:#64748b; margin-top:3px; line-height:1.5; }
@@ -703,7 +704,11 @@
             // ② 점수 유효성 검사 (조작 방지)
             if (!entry.name || entry.score > 50000 || entry.caught > 95 || entry.quizScore > 70 || entry.shinyCount > 95) return;
             try {
-                const ref = doc(db, "plant_rankings", playerUID);
+                // 이름을 문서 ID로 사용 → 기기가 바뀌어도 한 사람 = 한 문서 (랜덤 ID 중복 방지)
+                // Firestore 문서 ID 금지 문자(/ \ . # $ [ ] * 제어문자) 제거
+                const _safeName = (entry.name || '').replace(/[\/\\.#$\[\]* -]/g, '').trim().slice(0, 60);
+                if (!_safeName) return;
+                const ref = doc(db, "plant_rankings", _safeName);
                 const existing = await getDoc(ref);
                 // ③ 기존 최고 점수보다 낮으면 덮어쓰지 않음
                 if (existing.exists() && existing.data().score >= entry.score) return;
@@ -714,13 +719,24 @@
         // Firestore에서 랭킹 불러오기
         window._fbLoadRanking = async function() {
             try {
-                const q = query(collection(db, "plant_rankings"), orderBy("score", "desc"), limit(20));
+                const q = query(collection(db, "plant_rankings"), orderBy("score", "desc"), limit(100));
                 const snap = await getDocs(q);
                 return snap.docs.map(d => d.data());
             } catch(e) {
                 console.warn("랭킹 로드 실패:", e);
                 return [];
             }
+        };
+
+        // 이름(문서 ID) 중복 여부 확인 — 저장과 동일한 정규화 사용
+        window._fbNameExists = async function(name) {
+            try {
+                await _authReady.catch(() => {});
+                const _safeName = (name || '').replace(/[\/\\.#$\[\]* -]/g, '').trim().slice(0, 60);
+                if (!_safeName) return false;
+                const snap = await getDoc(doc(db, "plant_rankings", _safeName));
+                return snap.exists();
+            } catch(e) { return false; }
         };
     </script>
 </head>
@@ -1295,6 +1311,11 @@
 
         function closeEnding() {
             document.getElementById('ending-screen').style.display = 'none';
+            // ★ 엔딩 종료 → 과학실로 확실히 복귀
+            mapName = 'lab'; curMap = lab; px = 7; py = 12; charDir = 3;
+            draw(); updateMapProgress();
+            if (typeof setPlayerFrame === 'function') setPlayerFrame(0, charDir);
+            document.getElementById('map-view').style.display = 'flex';
         }
 
         /* ========== 랭킹 시스템 ========== */
@@ -1343,32 +1364,58 @@
 
         function renderRankingList(rankings) {
             const list = document.getElementById('ranking-list');
+            // ① 이름별 최고점만 남기고 점수 내림차순 정렬 (버전 변경으로 생긴 UID 중복 문서 제거)
+            rankings = (rankings || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0));
+            const _seen = new Set();
+            rankings = rankings.filter(r => {
+                const k = (r.name || '').trim();
+                if (_seen.has(k)) return false;
+                _seen.add(k); return true;
+            });
             if (rankings.length === 0) {
                 list.innerHTML = '<div class="rank-empty">아직 기록이 없습니다.<br>게임을 진행하면 여기에 순위가 나타납니다! 🌟</div>';
                 return;
             }
+            // ② 내 순위 계산 + 배너
+            let myRank = -1, myScore = null;
+            rankings.forEach((r, i) => { if (myRank === -1 && isTutorialDone && r.name === playerName) { myRank = i + 1; myScore = r.score; } });
+            let banner = '';
+            if (myRank > 0) {
+                banner = `<div class="my-rank-banner">🙋 <b>내 순위 ${myRank}위</b> <span style="opacity:.8">/ 전체 ${rankings.length}명</span> · <b style="color:#fbbf24">${(myScore || 0).toLocaleString()}점</b></div>`;
+            } else if (isTutorialDone && playerName) {
+                const _ls = (typeof calcTotalScore === 'function') ? calcTotalScore() : null;
+                banner = `<div class="my-rank-banner">🙋 <b>${playerName}</b> — 아직 순위에 없어요${_ls != null ? ` · 현재 <b style="color:#fbbf24">${_ls.toLocaleString()}점</b>` : ''}</div>`;
+            }
+            // ③ 순위 목록 (내 행에 id + 하이라이트)
             const medals = ['👑','🥈','🥉'];
-            list.innerHTML = rankings.map((r, i) => {
-                const isMe = isTutorialDone && r.name === playerName;
+            let meShown = false;
+            const rowsHTML = rankings.map((r, i) => {
+                const isMe = isTutorialDone && r.name === playerName && !meShown;
+                if (isMe) meShown = true;
                 const medalClass = i < 3 ? `rank-${i+1}` : '';
                 const meClass = isMe ? ' rank-me' : '';
+                const rowId = isMe ? ' id="my-rank-row"' : '';
                 const medal = i < 3 ? medals[i] : `${i+1}위`;
                 const tags = [];
                 if (r.allCaught) tags.push('🏅완주');
                 if (r.quizScore > 0) tags.push(`퀴즈 ${r.quizScore}점`);
                 if (r.shinyCount > 0) tags.push(`✨×${r.shinyCount}`);
-                return `<div class="rank-row ${medalClass}${meClass}">
+                return `<div class="rank-row ${medalClass}${meClass}"${rowId}>
                     <div class="rank-num">${medal}</div>
                     <div>
                         <div class="rank-name">${r.name}${isMe ? ' 👈나' : ''}</div>
                         <div class="rank-detail">Lv.${r.level} · ${r.caught}/${Object.keys(animalDB).length}종${tags.length ? ' · ' + tags.join(' · ') : ''}<br>${r.date}</div>
                     </div>
                     <div>
-                        <div class="rank-score">${r.score.toLocaleString()}</div>
+                        <div class="rank-score">${(r.score || 0).toLocaleString()}</div>
                         <div class="rank-score-label">점</div>
                     </div>
                 </div>`;
             }).join('<hr class="rank-divider">');
+            list.innerHTML = banner + rowsHTML;
+            // ④ 내 순위로 자동 스크롤
+            const myRow = document.getElementById('my-rank-row');
+            if (myRow) setTimeout(() => { try { myRow.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch(e) {} }, 250);
         }
 
         function openRanking() {
@@ -2690,7 +2737,12 @@
             const bossEncMap = {'underground':'물부추','pond':'가시연꽃','sea':'__sea__','jungle':'광릉요강꽃','deepsea':'한란','desert':'금호선인장','polar':'한계령풀','carnivore':'자주땅귀개','garden':'매화마름'};
             let bossName = bossEncMap[mapName];
             if (bossName === '__sea__') bossName = Math.random() < 0.5 ? '풍란' : '나도풍란';
-            if (bossName && animalDB[bossName] && (reEncounterMode || !animalDB[bossName].isCaught) && Math.random() < 0.001) { battle(bossName); return; }
+            // ★ 그 맵의 일반종을 모두 잡으면 희귀종 보스 등장 확률 대폭 상승 (0.1% → 4%)
+            const _habKoBoss = { garden:'들판', underground:'물속', pond:'물가', desert:'사막', polar:'고산', sea:'바닷가', deepsea:'열대', carnivore:'식충식물원', jungle:'숲' }[mapName];
+            const _mapNormalsDone = _habKoBoss && Object.values(animalDB).filter(d => d.habitat === _habKoBoss && !d.isBoss).every(d => d.isCaught);
+            const _bossNotCaught = bossName && animalDB[bossName] && !animalDB[bossName].isCaught;
+            const _bossRate = (_mapNormalsDone && _bossNotCaught) ? 0.04 : 0.001;
+            if (bossName && animalDB[bossName] && (reEncounterMode || !animalDB[bossName].isCaught) && Math.random() < _bossRate) { battle(bossName); return; }
 
             // ── 신규 추가 종: 기존 확률 체인을 건드리지 않는 pre-roll 방식 ──
             const EXTRA_SPAWN = { garden:{t:[1,2],name:"나팔꽃"}, desert:{t:[12,13],name:"용설란"}, jungle:{t:[30],name:"밤나무"}, carnivore:{t:[1,2,9],name:"벌레잡이제비꽃"} };
@@ -2700,7 +2752,7 @@
                 if (t === 1)      a = ran < 0.11 ? "민들레" : (ran < 0.22 ? "강아지풀" : (ran < 0.33 ? "토끼풀" : (ran < 0.44 ? "봉선화" : (ran < 0.55 ? "제비꽃" : (ran < 0.66 ? "질경이" : (ran < 0.77 ? "쑥" : (ran < 0.88 ? "도꼬마리" : "무궁화")))))));
                 else if (t === 2) a = ran < 0.2 ? "해바라기" : (ran < 0.4 ? "봉선화" : (ran < 0.58 ? "질경이" : (ran < 0.72 ? "쑥" : (ran < 0.86 ? "무궁화" : "옥수수"))));
             }
-            else if (mapName === 'underground' && (t === 6 || t === 28)) {
+            else if (mapName === 'underground' && (t === 24 || t === 25)) {   // ★ 물속 맵 타일은 24(바닥)·25(뿌리) — 기존 6/28은 맵에 없어 조우가 안 됐음
                 a = ran < 0.3 ? "나사말" : (ran < 0.6 ? "검정말" : (ran < 0.8 ? "물수세미" : "붕어마름"));
             }
             else if (mapName === 'pond') {
@@ -3431,12 +3483,16 @@
                 msg(`👨‍🔬 박사: 아직 일반 식물이 남아있군!<br>현재 <b>${caughtN} / ${totalN}종</b> 채집 완료.<br>일반 식물을 전부 채집한 후에 던전에 도전할 수 있다네!`);
                 return;
             }
+            // ★ 이미 잡은 던전 보스는 유지하고, 아직 못 잡은 종만 도전
+            const remaining = DUNGEON_BOSSES.filter(n => !animalDB[n]?.isCaught);
+            if (remaining.length === 0) {
+                msg("👨‍🔬 박사: 이미 5종의 전설 특산식물을 모두 채집했네! 🏆<br>더는 도전할 게 없군. <b>최종 탐구 시험</b>에 도전해보게!");
+                return;
+            }
             isDungeonMode = true;
-            dungeonQueue = [...DUNGEON_BOSSES];
+            dungeonQueue = remaining;
             dungeonIndex = 0;
-            // 던전 보스 채집 초기화 (재도전 시)
-            DUNGEON_BOSSES.forEach(n => { if (animalDB[n]) animalDB[n].isCaught = false; });
-            msg("👨‍🔬 박사: 드디어 <b>한국 특산식물 도전 던전</b>에 도전하는군!<br>⚠️ 도망 불가! 5종의 전설 식물을 연속으로 채집하라!<br>🏆 전부 채집하면 특별 배지를 주겠네!");
+            msg(`👨‍🔬 박사: <b>한국 특산식물 도전 던전</b>!<br>⚠️ 도망 불가! 남은 <b>${remaining.length}종</b>의 전설 식물을 채집하라!<br>🏆 5종을 모두 채집하면 특별 배지를 주겠네!`);
             setTimeout(() => nextDungeonBattle(), 2500);
         }
 
@@ -3445,11 +3501,16 @@
                 isDungeonMode = false;
                 if (!earnedBadges.includes('dungeon_clear')) earnedBadges.push('dungeon_clear');
                 saveGame(); checkBadges();
-                // 배틀 화면 닫기
-                exitB();
+                // ★ 던전(보스 대전) 종료 → 과학실로 페이드 복귀
+                const _fadeLab = document.getElementById('fade-overlay');
+                if (_fadeLab) _fadeLab.style.opacity = 1;
+                mapName = 'lab'; curMap = lab; px = 7; py = 12; charDir = 3;
+                exitB(); // 배틀 닫고 과학실 맵 다시 그림
+                if (typeof setPlayerFrame === 'function') setPlayerFrame(0, charDir);
+                if (_fadeLab) setTimeout(() => { _fadeLab.style.opacity = 0; }, 220);
                 showQuestToast("🏆 던전 클리어!<br><span style='font-size:0.8em'>한국 특산식물 5종 채집 완료!</span><br>✨ 전설의 탐구자 배지 획득!");
                 setTimeout(() => {
-                    msg("👨‍🔬 박사: 믿기 힘들군…! 5종의 전설 특산식물을 전부 채집하다니!<br>자네야말로 진정한 <span style='color:#fbbf24;font-weight:bold'>[전설의 식물 탐구자]</span>일세!! 🏆<br><br>📜 이제 <b>최종 탐구 시험</b>에 도전해보게! 박사에게 다시 말을 걸어보게나!");
+                    msg("👨‍🔬 박사: 과학실로 돌아왔군! 믿기 힘들군…! 5종의 전설 특산식물을 전부 채집하다니!<br>자네야말로 진정한 <span style='color:#fbbf24;font-weight:bold'>[전설의 식물 탐구자]</span>일세!! 🏆<br><br>📜 이제 <b>최종 탐구 시험</b>에 도전해보게! 박사에게 다시 말을 걸어보게나!");
                 }, 2500);
                 return;
             }
@@ -3892,8 +3953,8 @@
             setTimeout(() => {
                 titleEl.style.display = 'none';
                 if (isNew) {
-                    showNamePrompt("과학실에 오신 것을 환영합니다!\n당신의 탐구자 이름을 입력하세요!", "홍길동", (nameInput) => {
-                        playerName = (nameInput && nameInput.trim()) ? nameInput.trim() : "지우";
+                    const _finishName = (nm) => {
+                        playerName = nm;
                         // 캐릭터 선택 모달
                         const charModal = document.createElement('div');
                         charModal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.88);z-index:10000;display:flex;justify-content:center;align-items:center;';
@@ -3918,7 +3979,15 @@
                         </div>`;
                         window._selChar = 'm';
                         document.body.appendChild(charModal);
+                    };
+                    const _askName = (promptMsg) => showNamePrompt(promptMsg, "홍길동", (nameInput) => {
+                        const _nm = (nameInput && nameInput.trim()) ? nameInput.trim() : "지우";
+                        // ★ 중복 이름(id) 방지: 이미 등록된 이름이면 다시 입력 (오프라인/오류 시엔 그냥 진행)
+                        Promise.resolve(window._fbNameExists ? window._fbNameExists(_nm) : false)
+                            .then((exists) => { if (exists) _askName(`⚠️ "${_nm}" 이름은 이미 사용 중이에요.\n다른 이름을 입력해주세요!`); else _finishName(_nm); })
+                            .catch(() => _finishName(_nm));
                     });
+                    _askName("과학실에 오신 것을 환영합니다!\n당신의 탐구자 이름을 입력하세요!");
                 } else {
                     const _areas = { lab:'과학실', garden:'들판', underground:'물속', pond:'물가', desert:'사막', polar:'고산', sea:'바닷가', deepsea:'열대', carnivore:'식충식물원', jungle:'숲' };
                     renderQuestPanel(); msg(`👦 <b>${playerName}</b> 탐구자님, 환영합니다! 현재 위치: <b>${_areas[mapName] || '과학실'}</b>`);

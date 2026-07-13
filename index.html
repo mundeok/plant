@@ -706,8 +706,7 @@
             try {
                 // 이름을 문서 ID로 사용 → 기기가 바뀌어도 한 사람 = 한 문서 (랜덤 ID 중복 방지)
                 // Firestore 문서 ID 금지 문자(/ \ . # $ [ ] * 제어문자) 제거
-                const _safeName = (entry.name || '').replace(/[\/\\.#$\[\]* -]/g, '').trim().slice(0, 60);
-                if (!_safeName) return;
+const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slice(0, 60);                if (!_safeName) return;
                 const ref = doc(db, "plant_rankings", _safeName);
                 const existing = await getDoc(ref);
                 // ③ 기존 최고 점수보다 낮으면 덮어쓰지 않음
@@ -732,7 +731,7 @@
         window._fbNameExists = async function(name) {
             try {
                 await _authReady.catch(() => {});
-                const _safeName = (name || '').replace(/[\/\\.#$\[\]* -]/g, '').trim().slice(0, 60);
+                const _safeName = (name || '').replace(/[-/\\.#$\[\]*]/g, '').trim().slice(0, 60);
                 if (!_safeName) return false;
                 const snap = await getDoc(doc(db, "plant_rankings", _safeName));
                 return snap.exists();

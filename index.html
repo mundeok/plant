@@ -1196,6 +1196,7 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
         let isShinyBattle   = false;
         let isReviewBattle  = false; // ★ 복습 배틀 (이미 잡은 동물)
         let shinyDB = {};            // { "동물명": true } 색다른 표본 포획 기록
+        let battleStartedAsCaught = false; // 배틀 시작 시점에 이미 잡은 상태였는지
         let battleCorrectCount = 0;
         let comboCount = 0; comboCount = 0; // 현재 배틀에서 맞힌 퀴즈 수 (완벽한 배틀 배지용)
         let charFrame = 0, charDir = 0;
@@ -2796,6 +2797,7 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
         function battle(a) {
             clearBattleRuntimeState();
             isBossEncounter = !!(animalDB[a] && animalDB[a].isBoss); // ← 플래시/흔들림 전에 먼저 설정
+            battleStartedAsCaught = !!animalDB[a]?.isCaught; // ★ 배틀 시작 시 포획 여부 기록
             const thisBattleSession = battleSessionId;
             locked = true; curA = a; stg = 0; hp = 100; playerHp = 100;
             runAwayConfirm = false;
@@ -2891,8 +2893,24 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
             document.getElementById('msg-box-battle').classList.remove('split');
 
             // ★ 색다른 표본 판정 (기본 1/200, 야간 1/50, 히든맵 1/30)
-            const _shinyRate = mapName === 'hiddenMap' ? 0.033 : isNightTime() ? 0.02 : 0.005;
-            isShinyBattle = !isBossEncounter && Math.random() < _shinyRate;
+let _shinyRate;
+
+if (pLevel >= 11) {
+    _shinyRate = mapName === 'hiddenMap' ? 0.10 : isNightTime() ? 0.15 : 0.10;
+} else {
+    _shinyRate = mapName === 'hiddenMap' ? 0.05 : isNightTime() ? 0.03 : 0.01;
+}
+
+if (isBossEncounter) {
+    const bossShinyRate = isReviewBattle ? 0.10 : 0.05;
+    isShinyBattle = Math.random() < bossShinyRate;
+} else {
+    isShinyBattle = Math.random() < _shinyRate;
+}
+// 이미 잡은 개체라도 shiny로 등장하면 포획 가능한 배틀로 전환
+if (isReviewBattle && isShinyBattle) {
+    isReviewBattle = false;
+}
             if (isShinyBattle) {
                 enemySprite.classList.add('shiny-enemy');
                 // ✨ 별 파티클 연출
@@ -2915,10 +2933,11 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
             }
 
             const j = (a.charCodeAt(a.length - 1) - 44032) % 28 > 0 ? '이' : '가';
-            const introMsg = isBossEncounter ? `🚨 희귀식물\n${a}을(를)\n발견했다!`
-                           : isShinyBattle   ? `✨ 꽃 핀 모습의\n${a}을(를)\n발견했다!`
-                           : isReviewBattle  ? `🔍 ${a}을(를)\n다시 관찰한다!\n4문제 도전!`
-                           :                   `🌿 풀숲에서\n${a}을(를)\n발견했다!`;
+            const introMsg = (isBossEncounter && isShinyBattle) ? `✨🚨 빛나는 희귀식물\n${a}을(를)\n발견했다!\n(퀴즈 후 채집 가능!)`
+                           : isBossEncounter  ? `🚨 희귀식물\n${a}을(를)\n발견했다!`
+                           : isShinyBattle    ? `✨ 꽃 핀 모습의\n${a}을(를)\n발견했다!\n(퀴즈 후 채집 가능!)`
+                           : isReviewBattle   ? `🔍 ${a}을(를)\n다시 관찰한다!\n4문제 도전!`
+                           :                    `🌿 풀숲에서\n${a}을(를)\n발견했다!`;
             type(introMsg, () => {
                 if (thisBattleSession !== battleSessionId || document.getElementById('battle-view').style.display !== 'flex') return;
                 document.getElementById('battle-text').innerHTML += '<br><span class="blink-cursor">▼</span><span style="display:block;text-align:center;font-size:14px;color:#888;margin-top:6px;">화면을 탭하세요</span>';
@@ -3029,6 +3048,7 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
             battleSessionId++;
             isShinyBattle  = false;
             isReviewBattle = false;
+            battleStartedAsCaught = false;
             // ★ shiny-enemy CSS 클래스 제거 (다음 배틀에 황금빛 잔류 방지)
             const _es = document.getElementById('enemy-sprite');
             if (_es) _es.classList.remove('shiny-enemy');
@@ -3291,7 +3311,7 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
                             setTimeout(() => reviewVictory(), 800);
                             return;
                         }
-                        document.getElementById('battle-text').innerText = "지쳤다! 가방을 열자!";
+                        document.getElementById('battle-text').innerText = isShinyBattle ? "✨ 꽃 핀 표본! 채집 기회!" : "지쳤다! 가방을 열자!";
                         hp = 30;
                         updateHpBar(enemyHpBar, hp);
                         resetBattleMenu();
@@ -3536,21 +3556,26 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
                 }
                 setTimeout(() => checkQuestOnCatch(curA), 1500); // 퀘스트 체크 (결과 오버레이 후)
                 const hardBonus  = hardMode        ? '<br><span style="color:#a78bfa;font-size:16px">[🔬 박사 모드 채집!]</span>' : '';
-                const bossBonus  = isBossEncounter ? '<br><span style="color:#dc2626;font-size:16px">[⚠️ 희귀식물 기록 완료!]</span>' : '';
+                const bossBonus  = (isBossEncounter && !battleStartedAsCaught) ? '<br><span style="color:#dc2626;font-size:16px">[⚠️ 희귀식물 기록 완료!]</span>' : '';
                 const shinyBonus = isShinyBattle   ? '<br><span style="color:#ffd700;font-size:16px">✨ 꽃 핀 표본 획득!</span>' : '';
                 if (isShinyBattle) shinyDB[curA] = true;
-                m.innerHTML = `${isShinyBattle ? '✨ 꽃 핀 표본!' : '발견!'}<br>${curA} 채집 완료!<br><span style="color:#4ade80;font-size:20px">[도감 기록]</span>${hardBonus}${bossBonus}${shinyBonus}`;
+                const catchLabel = isShinyBattle && battleStartedAsCaught ? '✨ 꽃 핀 표본 추가!' : isShinyBattle ? '✨ 꽃 핀 표본!' : '발견!';
+                const dexLabel   = battleStartedAsCaught && !isShinyBattle ? '' : '<br><span style="color:#4ade80;font-size:20px">[도감 기록]</span>';
+                m.innerHTML = `${catchLabel}<br>${curA} 채집 완료!${dexLabel}${hardBonus}${bossBonus}${shinyBonus}`;
                 if (enemySprite) enemySprite.style.opacity = "0";
                 if (hardMode) {
                     const cnt = parseInt(localStorage.getItem('hardModeCatch') || '0') + 1;
                     localStorage.setItem('hardModeCatch', String(cnt));
                 }
-                if (isBossEncounter) {
+                if (isBossEncounter && !battleStartedAsCaught) {
                     const bcnt = parseInt(localStorage.getItem('bossCatch') || '0') + 1;
                     localStorage.setItem('bossCatch', String(bcnt));
                     inventory["전문 채집도구"] += 1;
                     setTimeout(() => msg(`🏆 희귀식물 기록 완료! <span style='color:#facc15;'>[전문 채집도구 ×1]</span> 획득!`), 1800);
                     saveGame();
+                } else if (isBossEncounter && battleStartedAsCaught && isShinyBattle) {
+                    // 이미 잡은 보스의 shiny 표본 → 소도구 대신 EXP 보너스 메시지
+                    setTimeout(() => msg(`✨ 빛나는 ${curA} 표본을 도감에 추가했습니다!`), 1800);
                 }
                 const baseExp = isBossEncounter ? 150 : (hardMode ? 80 : 50);
                 const _comboMult = comboCount >= 5 ? 1.6 : comboCount >= 3 ? 1.3 : 1.0;

@@ -849,6 +849,30 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
                 </div>
             </div>
             
+<div class="map-ui-bottom">
+                <div class="message-box-map" id="msg-box">맵 터치 또는 방향키로 이동하세요!</div>
+                <div class="ui-buttons-container">
+                    <div class="btn-ui pokedex-btn" onclick="openPokedex()">📖 도감</div>
+                    <div class="btn-ui" id="hard-mode-btn" onclick="toggleHardMode()">🔬 박사</div>
+                    <div class="btn-ui" id="reenc-btn" onclick="toggleReEncounter()">🔁 재조우</div>
+                    <div class="btn-ui" style="background:#92400e !important;" onclick="openRanking()">🏆 랭킹</div>
+                    <div class="btn-ui" style="background:#0369a1 !important;" onclick="showMyScore()">📊 내 점수</div>
+                    <div class="btn-ui reset-btn" onclick="resetGame()">🔄 리셋</div>
+                    <div class="btn-ui fs-btn" id="fs-btn" onclick="toggleFullscreen()">⛶ 전체</div>
+                </div>
+            </div>
+
+            <div id="dpad">
+                <div class="dpad-btn dpad-up" data-dir="up">▲</div>
+                <div class="dpad-btn dpad-left" data-dir="left">◀</div>
+                <div class="dpad-btn dpad-right" data-dir="right">▶</div>
+                <div class="dpad-btn dpad-down" data-dir="down">▼</div>
+            </div>
+        
+            </div>
+        </div>
+        <div id="quest-toast"></div>
+
     <!-- ===== 선배 배틀 화면 ===== -->
     <div id="senior-battle">
         <div class="battle-container" id="sb-container">
@@ -877,30 +901,6 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
         </div>
         </div>
     </div>
-
-<div class="map-ui-bottom">
-                <div class="message-box-map" id="msg-box">맵 터치 또는 방향키로 이동하세요!</div>
-                <div class="ui-buttons-container">
-                    <div class="btn-ui pokedex-btn" onclick="openPokedex()">📖 도감</div>
-                    <div class="btn-ui" id="hard-mode-btn" onclick="toggleHardMode()">🔬 박사</div>
-                    <div class="btn-ui" id="reenc-btn" onclick="toggleReEncounter()">🔁 재조우</div>
-                    <div class="btn-ui" style="background:#92400e !important;" onclick="openRanking()">🏆 랭킹</div>
-                    <div class="btn-ui" style="background:#0369a1 !important;" onclick="showMyScore()">📊 내 점수</div>
-                    <div class="btn-ui reset-btn" onclick="resetGame()">🔄 리셋</div>
-                    <div class="btn-ui fs-btn" id="fs-btn" onclick="toggleFullscreen()">⛶ 전체</div>
-                </div>
-            </div>
-
-            <div id="dpad">
-                <div class="dpad-btn dpad-up" data-dir="up">▲</div>
-                <div class="dpad-btn dpad-left" data-dir="left">◀</div>
-                <div class="dpad-btn dpad-right" data-dir="right">▶</div>
-                <div class="dpad-btn dpad-down" data-dir="down">▼</div>
-            </div>
-        
-            </div>
-        </div>
-        <div id="quest-toast"></div>
 
         <div id="battle-view" class="view-section">
             <div class="battle-container">

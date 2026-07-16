@@ -2737,11 +2737,11 @@ const _safeName = (entry.name || '').replace(/[-/\\.#$\[\]* ]/g, '').trim().slic
             const bossEncMap = {'underground':'물부추','pond':'가시연꽃','sea':'__sea__','jungle':'광릉요강꽃','deepsea':'한란','desert':'금호선인장','polar':'한계령풀','carnivore':'자주땅귀개','garden':'매화마름'};
             let bossName = bossEncMap[mapName];
             if (bossName === '__sea__') bossName = Math.random() < 0.5 ? '풍란' : '나도풍란';
-            // ★ 그 맵의 일반종을 모두 잡으면 희귀종 보스 등장 확률 대폭 상승 (0.1% → 4%)
+            // ★ 그 맵의 일반종을 모두 잡으면 희귀종 보스 등장 확률 대폭 상승 (0.1% → 10%)
             const _habKoBoss = { garden:'들판', underground:'물속', pond:'물가', desert:'사막', polar:'고산', sea:'바닷가', deepsea:'열대', carnivore:'식충식물원', jungle:'숲' }[mapName];
             const _mapNormalsDone = _habKoBoss && Object.values(animalDB).filter(d => d.habitat === _habKoBoss && !d.isBoss).every(d => d.isCaught);
             const _bossNotCaught = bossName && animalDB[bossName] && !animalDB[bossName].isCaught;
-            const _bossRate = (_mapNormalsDone && _bossNotCaught) ? 0.04 : 0.001;
+            const _bossRate = (_mapNormalsDone && _bossNotCaught) ? 0.10 : 0.001;
             if (bossName && animalDB[bossName] && (reEncounterMode || !animalDB[bossName].isCaught) && Math.random() < _bossRate) { battle(bossName); return; }
 
             // ── 신규 추가 종: 기존 확률 체인을 건드리지 않는 pre-roll 방식 ──
